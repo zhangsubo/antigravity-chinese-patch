@@ -1,52 +1,146 @@
 {
-  "captured_on": "2026-10-11",
+  "captured_on": "2026-11-30",
   "app": "Google Antigravity Desktop",
-  "version": "2.22.0",
-  "platform": "macOS 26.5.2 / Apple Silicon",
-  "capture": "Native app screenshots via Codex computer-use",
-  "comparison": "Same installed build, translation toggle off vs on; not a separate unpatched installation",
-  "processing": "Opaque account rectangle only; other decoded RGB pixels unchanged. Comparison labels are outside the screenshots. No AI redraw.",
-  "redaction": {
-    "x": 188,
-    "y": 743,
-    "width": 202,
-    "height": 67
-  },
+  "version": "2.36.0",
+  "tool_version": "3.0.7",
+  "mode": "cdp",
+  "platform": "macOS 27.2.1 / Apple Silicon",
+  "capture": "Native app screenshots via Chrome DevTools Protocol (1400x900 viewport, deviceScaleFactor=1)",
+  "comparison": "Same installed build and settings pages with translation toggled off vs on in CDP dynamic mode",
+  "processing": "Opaque rectangles over account card, private projects/chat backdrop, and Remote Control device name/QR only; other decoded RGB pixels unchanged. Comparison labels are outside the screenshots. No AI redraw.",
+  "redactions": [
+    {
+      "x": 440,
+      "y": 0,
+      "width": 520,
+      "height": 44,
+      "scope": "all",
+      "note": "titlebar project & conversation title"
+    },
+    {
+      "x": 0,
+      "y": 168,
+      "width": 187,
+      "height": 690,
+      "scope": "all",
+      "note": "outer sidebar projects & chat history"
+    },
+    {
+      "x": 187,
+      "y": 812,
+      "width": 265,
+      "height": 44,
+      "scope": "all",
+      "note": "outer sidebar bottom conversation row"
+    },
+    {
+      "x": 187,
+      "y": 45,
+      "width": 265,
+      "height": 44,
+      "scope": "all",
+      "note": "outer sidebar area above settings dialog"
+    },
+    {
+      "x": 452,
+      "y": 45,
+      "width": 947,
+      "height": 44,
+      "scope": "all",
+      "note": "background chat area above settings dialog"
+    },
+    {
+      "x": 1213,
+      "y": 89,
+      "width": 186,
+      "height": 759,
+      "scope": "all",
+      "note": "background chat area right of settings dialog"
+    },
+    {
+      "x": 194,
+      "y": 358,
+      "width": 190,
+      "height": 94,
+      "scope": "all",
+      "note": "settings sidebar private project names"
+    },
+    {
+      "x": 190,
+      "y": 745,
+      "width": 195,
+      "height": 63,
+      "scope": "all",
+      "note": "settings sidebar account name, avatar & email"
+    },
+    {
+      "x": 502,
+      "y": 483,
+      "width": 258,
+      "height": 22,
+      "scope": "application-zh",
+      "note": "remote control device name"
+    },
+    {
+      "x": 1006,
+      "y": 458,
+      "width": 88,
+      "height": 86,
+      "scope": "application-zh",
+      "note": "remote control QR code"
+    },
+    {
+      "x": 502,
+      "y": 499,
+      "width": 258,
+      "height": 22,
+      "scope": "application-en",
+      "note": "remote control device name"
+    },
+    {
+      "x": 1006,
+      "y": 470,
+      "width": 88,
+      "height": 90,
+      "scope": "application-en",
+      "note": "remote control QR code"
+    }
+  ],
   "images": [
     {
       "file": "application-en.png",
       "state": "translation disabled",
-      "sha256": "d82fa46424c77bcd92953e92a00e1b1f43dddece110b9741eb2233ac9117a4e3",
+      "sha256": "1066bedde1fb27582e7017fb9bac2d376e4838cad3acac0e29a8c2719bf63b10",
       "pixels_changed_outside_redaction": 0
     },
     {
       "file": "application-zh.png",
       "state": "translation enabled",
-      "sha256": "197121905fb9079afbf369fc9a4ccb1d007d940424f340c0a760b22fe598fee3",
+      "sha256": "18e99e3aacf0783067e597265271ac6e2940420f7ea8564436896738a22c10d7",
       "pixels_changed_outside_redaction": 0
     },
     {
       "file": "general-en.png",
       "state": "translation disabled",
-      "sha256": "d9db84cd4d73a5612dec750d3a53cb14dd4bfa59063359a02e1f9d8c396330d9",
+      "sha256": "57de650a54848bd0539d68ed908130d02359d9ba60b4a096b08279e79103acdb",
       "pixels_changed_outside_redaction": 0
     },
     {
       "file": "general-zh.png",
       "state": "translation enabled",
-      "sha256": "d8d882bb19050bc514dcfaf28ceb039c271f79d34b2001b9290065c13a417203",
+      "sha256": "a2ce6c250675adcb0d0b6ba08354eeb0227466a182f61c48906194b9bba4e411",
       "pixels_changed_outside_redaction": 0
     },
     {
       "file": "appearance-en.png",
       "state": "translation disabled",
-      "sha256": "4e3c1acb9d8236764082f01a34313bdb5411f07c3297144a36e77c6ec7921a8b",
+      "sha256": "0bd9baf23fe1121f0cbffcb9872ee95966bf5fe36c69c23378b8b6db6a66003d",
       "pixels_changed_outside_redaction": 0
     },
     {
       "file": "appearance-zh.png",
       "state": "translation enabled",
-      "sha256": "ad04db7b8d95d23101508ada754f4dd3b9b2b5e7496a130f9a2c245ee37114ee",
+      "sha256": "c04375182873212dfe334726efede81c45b0be34bb642255740db055ea8e36c5",
       "pixels_changed_outside_redaction": 0
     }
   ]

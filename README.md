@@ -5,7 +5,7 @@
 
 适用于 **Google Antigravity（反重力）Desktop** 的双模简体中文本地化工具，提供 **Rust 零外部依赖单文件可执行程序 `agy-zh`**（macOS arm64 Release 实测约 **1.6 MB**，无需 Python 或 Node.js 运行环境），支持**零改包 CDP 动态守护**与**静态 ASAR 安全补丁**两种模式，以及跨窗口中英文实时切换、内置 Swarm 面板隔离汉化和原版无损还原。
 
-本项目由 **[张小璋 / zhangsubo](https://github.com/zhangsubo)** 开发维护，采用 MIT 许可证开源，为非 Google 官方的社区项目。当前已验证支持 **macOS、Linux 与 Windows 上的 Antigravity Desktop**（精确指纹支持 **2.22.0 / 2.23.0 / 2.29.1 / 2.31.2 / 2.32.1 / 2.32.2 / 2.33.0 / 2.33.1 / 2.34.0 / 2.35.0 / 2.35.2 / 2.36.0**，其中 `2.36.0` 已在 macOS arm64、Linux x64 与 Windows 11 x64 三平台桌面实测验证；`2.35.2` 已在 Linux x64 与 Windows 11 x64 桌面实测验证；`2.33.1` 与 `2.34.0` 已在 macOS arm64 和 Linux x64 桌面验证。未收录新版本自动启用结构锚点弹性适配与零改包动态模式）。
+本项目由 **[张小璋 / zhangsubo](https://github.com/zhangsubo)** 开发维护，采用 MIT 许可证开源，为非 Google 官方的社区项目。当前已验证支持 **macOS、Linux 与 Windows 上的 Antigravity Desktop**（三平台实测至 **`2.36.0`**，未收录新版本自动启用结构锚点弹性适配与零改包动态模式，完整版本清单见[兼容性](#兼容性)）。
 
 **[仓库主页](https://github.com/zhangsubo/antigravity-chinese-patch) · [架构与双模对比](#architecture) · [安装与使用指南](#install) · [命令速查](#cli) · [自定义词表](#custom-dict) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/zhangsubo/antigravity-chinese-patch/issues)**
 
@@ -16,7 +16,7 @@
 ## 功能特性
 
 - **双模汉化架构（按需切换，互不冲突）**：
-  - **模式一（推荐）：零改包 CDP 动态守护（`agy-zh run` / `agy-zh shortcut`）**——完全不修改 `Antigravity.app` 原包，保留 Google 官方签名与 Apple 公证，客户端更新后可用中文快捷方式或 `agy-zh run` 重新启动汉化；在 Linux `/opt` 或 Windows `Program Files` 等系统目录安装原版时也**无需 `sudo` 或管理员权限**即可运行；支持一键生成 macOS `Antigravity 中文.app`、Windows 桌面 `.lnk` 或 Linux `.desktop` 快捷方式。
+  - **模式一（推荐）：零改包 CDP 动态守护（`agy-zh run` / `agy-zh shortcut`）**——完全不修改 `Antigravity.app` 原包，保留 Google 官方签名与 Apple 公证；在 Linux `/opt` 或 Windows `Program Files` 等系统目录安装原版时也**无需 `sudo` 或管理员权限**即可运行；支持一键生成 macOS `Antigravity 中文.app`、Windows 桌面 `.lnk` 或 Linux `.desktop` 快捷方式。由于不改动原版客户端，**当 Antigravity 彻底退出、客户端更新或重启系统后，后台守护会自动结束，需要重新执行 `agy-zh run` 或点击中文快捷方式（如 macOS 的 `Antigravity 中文.app`）启动汉化**。
   - **模式二：静态 ASAR 安全补丁（`agy-zh install` / `agy-zh restore`）**——内存级二进制 ASAR 分块 SHA-256 重写；macOS 升级为 APFS 写时复制秒级备份（失败回退 `ditto`）；除主界面与 Swarm 面板外，进一步覆盖 Electron 原生托盘、退出确认框、更新提示与会话右键菜单；支持存量 v2（`schema: 1` / `TeacherXuAI`）备份与状态记录 **100% 无损兼容还原**。
 - **跨平台一键安装与维护脚本（`agy-zh-manage`）**：
   - 提供 `agy-zh-manage.sh`（macOS / Linux）与 `agy-zh-manage.ps1` / `agy-zh-manage.cmd`（Windows），支持在线一行安装与 GitHub Releases 离线下载，内置交互式中文维护菜单与完整 CLI 参数双模式；
@@ -84,7 +84,7 @@ flowchart TB
 | 主界面 DOM / 悬浮球 / 自定义词表 | 完整支持 | 完整支持 |
 | 内置 Swarm 面板汉化 | 完整支持（CDP target 注入） | 完整支持（主进程 `did-frame-finish-load` 钩子） |
 | 原生退出确认框 / 托盘 / 右键菜单 | 不覆盖（受限不改包） | **完整覆盖**（含 2.32.1 `menu.js` / `updater.js` 锚点） |
-| 启动方式 | `agy-zh run` 或双击 `Antigravity 中文` 快捷方式 | 直接双击原版 `Antigravity` 图标 |
+| 启动方式（退出/重启后） | 每次彻底退出客户端或重启系统后，需重新运行 `agy-zh run` 或双击 `Antigravity 中文` 快捷方式（如 `Antigravity 中文.app`）；直接点原版图标不触发汉化 | 直接双击原版 `Antigravity` 图标（持久生效，直到官方更新覆盖） |
 
 ---
 
@@ -111,7 +111,7 @@ flowchart TB
 
 </details>
 
-截图采集于 2026-10-11，环境为 macOS 26.5.2 / Apple Silicon / Antigravity Desktop 2.22.0。完整窗口仅遮挡账号区域，未重绘或修改界面文字。
+截图采集于 2026-11-30，环境为 macOS 27.2.1 / Apple Silicon / Antigravity Desktop 2.36.0 / `agy-zh` 3.0.7（零改包 CDP 动态模式）。图片仅对账号、设备标识及背景私有信息作实色块遮挡，未重绘或修改界面文字。
 
 [查看完整图集与采集说明](docs/SCREENSHOTS.md) · [查看测试记录](docs/VALIDATION.md)
 
@@ -257,6 +257,7 @@ flowchart TB
   .\agy-zh.exe shortcut --remove
   ```
 
+- **彻底退出或重启系统后的启动方式**：由于零改包模式不修改原版应用，且后台守护会在客户端退出后自动结束，**当 Antigravity 彻底退出或重启系统后，直接打开原版图标不会自动汉化**；需重新执行 `agy-zh run`，或直接双击通过 `agy-zh shortcut` 生成的中文快捷方式（macOS `Antigravity 中文.app` / Windows 桌面 `Antigravity 中文.lnk` / Linux `Antigravity 中文`）重新启动汉化。
 - 自定义安装目录可通过 `--app <应用路径>` 指定；后台运行日志保存于 `~/Library/Logs/antigravity-chinese-patch.log`（macOS）、`${XDG_RUNTIME_DIR:-~/.cache}/antigravity-chinese-patch/antigravity-chinese-patch.log`（Linux）或 `%LOCALAPPDATA%\antigravity-chinese-patch\antigravity-chinese-patch.log`（Windows）。
 - 若此前使用静态补丁修改过应用，建议先运行 `agy-zh restore` 恢复 Google 原版签名，再使用动态模式。
 
