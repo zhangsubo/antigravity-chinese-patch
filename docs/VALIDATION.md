@@ -1,6 +1,6 @@
 # 验证记录
 
-## 2026-11-28 · Desktop 2.36.0 / agy-zh 3.0.7（Linux x64 与 macOS arm64 桌面实测通过；Windows 待主人手工验收）
+## 2026-11-28 · Desktop 2.36.0 / agy-zh 3.0.7（macOS arm64、Linux x64 与 Windows 11 x64 三平台桌面实测通过）
 
 ### 1. 测试环境、包指纹与本地离线门禁
 - **分支 / 工作区**：`compat/antigravity-2.36.0-auto`（提交 `45b789e`，已通过 PR #3 合并 `main` 并发布 `v3.0.7`）。
@@ -14,7 +14,7 @@
   - 主词库：**2,553** 条精确词条 + **77** 条动态规则；Swarm 词库：**156** 条专用精确词条 + **11** 条规则；`bundleFingerprint: "3.0.7-3526903892d6"`；内置 `payload_sha256`：`d9722005453848d49333ef839861a16efdc0817f43d97b5ca58537833130e666`。
   - **JS DOM / Swarm / 维护脚本 / 漂移测试**：**47 / 47** 通过；**Rust 单测 (`cargo test`)**：Linux **32 / 32** 通过（涵盖 3 平台 `is_native_ui_tested` 断言与 2.36.0 版本）。
   - **漂移检测 (`tools/drift-detector.mjs`)**：扫描 2.36.0 `app.asar`（`176` 文件 / `553` 候选 / `17` 精确命中 / `falsePositiveCount: 0`）与内嵌 Web UI `main.js`（`13,177,377` bytes / `9,305` 候选 / `1,896` 精确 + `6` 规则命中 / `falsePositiveCount: 0`）。
-  - **三平台离线 `agy-zh doctor`**：Linux（`native_ui_tested: true`）、macOS（`native_ui_tested: true`）、Windows（`native_ui_tested: false`）均报告 `version: "2.36.0"`、`compatibility_mode: "verified"`、`main_swarm_hook: true` 与 `12 core + 12 optional = 24` 锚点命中。
+  - **三平台离线 `agy-zh doctor`**：Linux（`native_ui_tested: true`）、macOS（`native_ui_tested: true`）、Windows（`native_ui_tested: true`）均报告 `version: "2.36.0"`、`compatibility_mode: "verified"`、`main_swarm_hook: true` 与 `12 core + 12 optional = 24` 锚点命中。
 
 ### 2. Linux x64 真实桌面实测结果（Instabox `box-856891` · Debian 13 x86_64 · XFCE · `DISPLAY=:1`）
 - **远程构建与单测**：在 `box-856891` 上同步补丁源码至 `/data/workspace/agy-login-2.32.2.g1d3Bn/patch`，执行 `npm ci --ignore-scripts`、`npm test`（47 JS + 32 Rust 全通过，退出码 `0`）与 `npm run build`（`agy-zh 3.0.7`，退出码 `0`）。
@@ -40,8 +40,10 @@
 - **CDP 动态挂载模式**：`agy-zh run` 启动（端口 `52231`），`doctor` 确认 `patched: false`、`cdp_daemon_running: true`、`cdp_endpoint_reachable: true`；主界面（`apiVersion: "3.0.7"`、`apiMode: "cdp"`）与内置 Swarm iframe（`plugin://swarm--swarm_board-52318/...`、`swarmVersion: "3.0.7"`）均正常汉化且双向实时切换正常、全程零 JS/控制台报错；`agy-zh stop` 退出码 `0`。
 - **静态 ASAR 模式与还原**：`agy-zh install --acknowledge-signature-change --allow-local-library-loading` 安装后 `app.asar` SHA-256 `1104ffdcc8a446d348bd0d454399b711b8007b2d01d98879df1547d582bf9342`，独立临时配置启动核验主界面与 Swarm iframe（`swarmVersion: "3.0.7"`）均正常汉化且重启保持 `中文 · 开`；运行态 `agy-zh restore` 被正确拦截；安全退出后执行 `agy-zh restore` 逐字节恢复原版 `app.asar`（`d2bc25eab00f2ff6f14395e45f13347eef605af5a63f28db7edbfd2ab42a7571`），`codesign --verify --deep --strict` 与 `spctl --assess --type execute` 全部通过并恢复 `Authority=Developer ID Application: Google LLC (EQHXZ8M8AV)`。
 
-### 4. Windows 平台状态（待主人手工测试验收）
-- **Windows**：已完成官方 `2.36.0` 包指纹与离线 `agy-zh doctor` 校验；**未进行真机桌面实测**，`native_ui_tested_platforms` 不包含 `win32`（`native_ui_tested: false`），待主人手工测试验收。
+### 4. Windows 11 x64 实机验证（2026-11-30，`office-win` / `10.0.26300`）
+- **环境与工具升级**：Windows 11 专业版 `10.0.26300` x64；下载官方 `Antigravity-x64.exe`（`171538032` 字节，SHA-256 `8ccd8a7a7239b779703f9c3a549a14f74ea62bf7ecf70f4f0e783397c32b4587`）并静默安装，核验 `Antigravity.exe` 版本 `2.36.0`（SHA-256 `853362ad0b5de854c917e2b42de92da2ba5b65c8389a7ee3cf176b4b2a548859`）与 `resources\app.asar`（SHA-256 `d2bc25eab00f2ff6f14395e45f13347eef605af5a63f28db7edbfd2ab42a7571`）；执行 `agy-zh-manage.cmd -Update -Yes` 从 `3.0.6` 自动升级到 `agy-zh 3.0.7` 并校验 `agy-zh doctor` 全部 `12 core + 12 optional = 24` 锚点命中。
+- **静态 ASAR 模式与还原**：`agy-zh.exe install`（退出码 `0`）后 `app.asar` SHA-256 为 `1104ffdcc8a446d348bd0d454399b711b8007b2d01d98879df1547d582bf9342`（与 macOS / Linux 逐字节一致），`doctor` 显示 `patched: true`、`patch_generation: "v3"`、`state_present: true`。使用隔离临时 `--user-data-dir` 与 `--remote-debugging-port=45261` 启动后，CDP 检查 `https://127.0.0.1:.../onboarding?login=true` 确认 `[data-agy-zh-control]` 呈 `中文 · 开` 且界面渲染为中文（`欢迎使用 Antigravity！` 等）；运行态 `agy-zh.exe restore` 被正确拦截（退出码 `1`，`Stopped: Quit Antigravity completely before patching or restoring, then retry`）；安全退出进程后 `agy-zh.exe restore`（退出码 `0`）逐字节恢复原版 `app.asar`（`d2bc25eab00f2ff6f14395e45f13347eef605af5a63f28db7edbfd2ab42a7571`），`patched: false`、`state_present: false`。
+- **原生快捷方式与 CDP 动态守护模式**：`agy-zh.exe shortcut --output <temp>` 与 `--remove` 均返回 `0`，`WScript.Shell` COM 校验指向内嵌稳定副本 `agy-zh.exe run --app "C:\Users\zhang\AppData\Local\Programs\Antigravity"` 与 `Antigravity.exe,0` 图标；随后在原版未改包下以隔离配置和 `--remote-debugging-port=45262` 启动 `Antigravity.exe`，`agy-zh.exe run --port 45262` 立即返回 `0`（`pid: 11500`），`doctor` 确认 `cdp_daemon_running: true`、`cdp_endpoint_reachable: true`。CDP 实测 `window.__antigravity_chinese_patch__`（`version: "3.0.7"`、`mode: "cdp"`），点击 `[data-agy-zh-control]` 实测 `中文 · 开` ↔ `中文 · 关`（`欢迎使用 Antigravity！` ↔ `Welcome to Antigravity!`）双向切换正常；终止 `Antigravity.exe` 后等待 `9s` 复查 `doctor`，确认守护进程自动退出（`cdp_daemon_running: false`）且无残留进程。
 
 ## 2026-11-26 · Desktop 2.35.2 / agy-zh 3.0.5（Linux x64 与 Windows 11 x64 桌面实测通过；macOS 待主人手工验收）
 

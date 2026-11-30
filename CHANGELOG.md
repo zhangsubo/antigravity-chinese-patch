@@ -7,7 +7,7 @@
   - 侧边栏与主视图新增「动态（Feeds）」工作流（`feeds-button` / `feeds-view` / `feed-caught-up` / `feed-details` / `feed-reply`），严格保护卡片标题、正文、计划内容与回复文本；
   - 设置中心新增「凭据（Credentials）」（网络密钥与环境变量管理弹窗 `credential-modal`、`delete-credential-modal`、`chat-credential-card`）与设置搜索（`settings-search-input` / `settings-search-empty`），严格保护允许主机名与密钥值；
   - 补充左上角 `app-logo-menu` 的「文件 / 缩放」子菜单、模型选择器套餐提示与升级引导（保护锁定模型原名）、侧边栏智能体可见性筛选（保护智能体名称）、远程会话搜索（保护搜索命中消息片段）、辅助面板浮动输入框与对话分叉/附件提示词条。
-- macOS arm64（本机 `/Applications/Antigravity.app`）与 Linux x64（Instabox `box-856891` Debian 13 x86_64 + XFCE `DISPLAY=:1`）均已完成 `2.36.0` 静态补丁全生命周期（`doctor` / 权限与确认参数拦截 / `install` / 实机中英文切换 / 运行期还原拦截 / 重启保持中文 / `restore` 无损还原及 macOS `codesign` 与 `spctl` 公证恢复）与 `agy-zh run` 动态守护模式（含主界面与 Swarm 子帧双向实时同步、零控制台报错）真实桌面实测，`2.36.0` 的 `native_ui_tested_platforms` 启用 `["darwin", "linux"]`；Windows 已核验 2.36.0 官方包指纹与离线 `doctor`，真机桌面待手工测试验收。
+- macOS arm64（本机 `/Applications/Antigravity.app`）、Linux x64（Instabox `box-856891` Debian 13 x86_64 + XFCE `DISPLAY=:1`）与 Windows 11 x64（`office-win` / Windows 11 Pro `10.0.26300`）均已完成 `2.36.0` 静态补丁生命周期（`doctor` / 权限与确认参数拦截 / `install` / UI 汉化注入 / 运行期还原拦截 / `restore` 无损还原及 macOS `codesign` 与 `spctl` 公证恢复）与 `agy-zh run` 动态守护模式（双向中英文实时切换与自动退出）、Windows `shortcut` COM 快捷方式生成/移除实机实测，`2.36.0` 的 `native_ui_tested` 全面启用为 `true`（`native_ui_tested_platforms: ["darwin", "linux", "win32"]`）。
 
 ## [3.0.6] - 2026-11-27
 
