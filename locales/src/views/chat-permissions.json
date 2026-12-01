@@ -446,5 +446,18 @@
   "Untitled conversation": "未命名对话",
   "Upload failed": "上传失败",
   "Waiting for approval to grant administrator access": "等待批准授予管理员权限",
-  "Waiting for attachments to finish uploading…": "正在等待附件上传完成…"
+  "Waiting for attachments to finish uploading…": "正在等待附件上传完成…",
+  "From settings": "来自设置",
+  "Copy thread link": "复制对话链接",
+  "Copied thread link": "已复制对话链接",
+  "Thread link copied": "对话链接已复制",
+  "Remove your reaction": "移除你的回应",
+  "1 person": "1 人",
+  "Thinking…": "思考中…",
+  "Antigravity Starter Quota": "Antigravity 入门额度",
+  "Starter Quota": "入门额度",
+  "Higher limits on AI Pro": "AI Pro 享更高额度",
+  "Higher limits on AI Ultra": "AI Ultra 享更高额度",
+  "Upgrade for highest rate limits": "升级以获取最高速率额度",
+  "Upgrade to AI Ultra": "升级至 AI Ultra"
 }

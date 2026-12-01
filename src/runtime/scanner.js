@@ -480,7 +480,10 @@ export function createScanner(translator, options = {}) {
     for (const el of document.querySelectorAll(
       '[data-testid="chat-composer-attachments-disabled-notice"],[data-testid="chat-composer-error"],' +
       '[data-testid="chat-composer-retry"],[data-testid="session-card-delivery-error"],' +
-      '[data-testid="session-card-retry"]'
+      '[data-testid="session-card-retry"],[data-testid="composer-connectors-browse"],' +
+      '[data-testid="composer-connectors-manage"],[data-testid="session-copy-thread-link"],' +
+      '[data-testid="session-reaction-details-toggle"],[data-testid="session-reaction-overflow"],' +
+      '[data-testid="permissions-default-tag"],[data-testid="session-live-thinking"] > button'
     )) {
       translateTree(el);
       translateAttrs(el);
@@ -550,12 +553,15 @@ export function createScanner(translator, options = {}) {
         '[data-testid="sidecar-list-empty"],[data-testid="automation-group"],' +
         '[data-testid="cloud-trigger-renew-all-credentials"],[data-testid="sidecar-create-with-prompt"],' +
         '[data-testid="sidecar-new-button"],[data-testid="sidecar-detail-run-now"],' +
-        '[data-testid="cloud-trigger-detail-run-now"],[data-testid="automation-instructions-edit"],' +
+        '[data-testid="cloud-trigger-detail-run-now"],[data-testid="cloud-trigger-detail-edit-in-chat"],' +
+        '[data-testid="remote-automation-chat-card"],[data-testid="remote-automation-chat-setup"],' +
+        '[data-testid="automation-instructions-edit"],' +
         '[data-testid="automation-settings-edit"],[data-testid="automation-settings-save"],' +
         '[data-testid="automation-settings-cancel"],[data-testid="automation-runs-all"],' +
         '[data-testid="schedule-editor-panel"],[data-testid="cloud-trigger-editor-panel"]'
       )) {
         translateTree(sub);
+        translateAttrs(sub);
       }
       for (const inp of view.querySelectorAll('input[placeholder],textarea[placeholder]')) {
         translatePlaceholder(inp);

@@ -460,5 +460,65 @@
     "regex": "^Environment Variable · (.+)$",
     "flags": "",
     "replacement": "环境变量 · $1"
+  },
+  {
+    "id": "reaction-react-with",
+    "regex": "^React with (.+)$",
+    "flags": "",
+    "replacement": "使用 $1 回应"
+  },
+  {
+    "id": "reaction-and-others",
+    "regex": "^and (\\d+) others?$",
+    "flags": "",
+    "replacement": "以及其他 $1 人"
+  },
+  {
+    "id": "reaction-people-count",
+    "regex": "^(\\d+) people$",
+    "flags": "",
+    "replacement": "$1 人"
+  },
+  {
+    "id": "live-thinking-seconds",
+    "regex": "^Thinking for (\\d+)s…$",
+    "flags": "",
+    "replacement": "正在思考（$1 秒）…"
+  },
+  {
+    "id": "retry-loading-sign-in",
+    "regex": "^Retry loading sign-in for (.+)$",
+    "flags": "",
+    "replacement": "重试加载 $1 的登录"
+  },
+  {
+    "id": "add-label-for",
+    "regex": "^Add label for (.+)$",
+    "flags": "",
+    "replacement": "为 $1 添加标签"
+  },
+  {
+    "id": "credential-env-conflict-delete-var",
+    "regex": "^Environment variable \"([^\"]+)\" is already used by (.+) in this scope\\. Choose a different environment variable or delete the existing credential\\.$",
+    "flags": "",
+    "replacement": "环境变量“$1”已被此作用域中的$2占用。请更换其他环境变量，或删除现有凭据。"
+  },
+  {
+    "id": "credential-env-conflict-delete-secret",
+    "regex": "^Environment variable \"([^\"]+)\" is already used by (.+) in this scope\\. Choose a different network secret or delete the existing credential\\.$",
+    "flags": "",
+    "replacement": "环境变量“$1”已被此作用域中的$2占用。请更换其他网络密钥，或删除现有凭据。"
+  },
+  {
+    "id": "credential-env-conflict-replace-var",
+    "regex": "^Environment variable \"([^\"]+)\" is already used by (.+) in this scope\\. Choose a different environment variable or replace the existing credential\\.$",
+    "flags": "",
+    "replacement": "环境变量“$1”已被此作用域中的$2占用。请更换其他环境变量，或替换现有凭据。"
+  },
+  {
+    "id": "credential-env-conflict-replace-secret",
+    "regex": "^Environment variable \"([^\"]+)\" is already used by (.+) in this scope\\. Choose a different network secret or replace the existing credential\\.$",
+    "flags": "",
+    "replacement": "环境变量“$1”已被此作用域中的$2占用。请更换其他网络密钥，或替换现有凭据。"
   }
 ]

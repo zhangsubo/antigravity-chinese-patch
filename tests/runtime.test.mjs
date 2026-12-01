@@ -2347,3 +2347,96 @@ test('v3.0.7 translates 2.36.0 Feeds, Credentials, Settings Search, App Logo Sub
  w.__antigravity_chinese_patch__.dispose();
  dom.window.close();
 });
+
+test('Desktop 2.37.0: 远程自动化对话卡片、连接器、回应详情、实时思考及套餐锁定结构汉化并保护隐私内容', () => {
+ const body = `
+  <div data-testid="sidecars-view">
+   <section data-testid="remote-automation-chat-card" aria-label="Set up remote automation in chat">
+    <div>
+     <p id="ra-title">Set up or change a remote automation in chat</p>
+     <p id="ra-desc">Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.</p>
+    </div>
+    <button data-testid="remote-automation-chat-setup">Set up in chat</button>
+   </section>
+  </div>
+  <div data-testid="automation-detail-page">
+   <button data-testid="cloud-trigger-detail-edit-in-chat">Edit in chat</button>
+  </div>
+  <div data-popover-popup="">
+   <button data-testid="composer-connectors-browse">Browse Connectors</button>
+   <button data-testid="composer-connectors-manage">Manage</button>
+   <div data-testid="model-selector-plan-locked-group">
+    <div data-testid="model-selector-plan-locked-header">Not available on your plan</div>
+    <div data-testid="model-selector-plan-locked-item">
+     <span>Gemini Ultra Pro</span>
+     <span><span>Upgrade to AI Ultra</span></span>
+    </div>
+   </div>
+   <div id="starter-quota">Antigravity Starter Quota</div>
+   <div id="starter-sub">Higher limits on AI Ultra</div>
+   <div data-testid="permissions-default-tag"><span>From settings</span></div>
+  </div>
+  <div>
+   <button data-testid="session-copy-thread-link" aria-label="Copy thread link"></button>
+   <button data-testid="session-message-quote-block"><span>Settings</span><span>Quoted message</span></button>
+   <div data-testid="session-live-thinking" data-status="running">
+    <button type="button" id="live-think-btn">Thinking for 5s…</button>
+    <div data-testid="session-live-thinking-body">Settings</div>
+   </div>
+   <div data-testid="session-live-step" data-status="running"><span>Settings</span><span>General</span></div>
+   <span data-testid="session-reaction-tooltip"><span>👍</span><span>Settings</span></span>
+   <div data-popover-popup="">
+    <div data-testid="session-reaction-details" data-reaction-emoji="👍">
+     <ul data-testid="session-reaction-details-list">
+      <li data-testid="session-reaction-reactor-row"><span>Settings</span><span>General</span></li>
+      <li data-testid="session-reaction-overflow">and 2 others</li>
+      <li id="rx-one" data-testid="session-reaction-overflow">1 person</li>
+     </ul>
+     <button data-testid="session-reaction-details-toggle">Remove your reaction</button>
+     <button id="rx-add" data-testid="session-reaction-details-toggle">React with 👍</button>
+    </div>
+   </div>
+  </div>
+ `;
+ const dom = create(body);
+ const w = dom.window;
+ const d = w.document;
+
+ assert.equal(d.querySelector('[data-testid="remote-automation-chat-card"]').getAttribute('aria-label'), '在对话中设置远程自动化');
+ assert.equal(d.querySelector('#ra-title').textContent, '在对话中设置或修改远程自动化');
+ assert.equal(d.querySelector('#ra-desc').textContent, '描述需要运行的内容和时间——智能体会提出必要的补充问题并为你配置计划任务。');
+ assert.equal(d.querySelector('[data-testid="remote-automation-chat-setup"]').textContent, '在对话中设置');
+ assert.equal(d.querySelector('[data-testid="cloud-trigger-detail-edit-in-chat"]').textContent, '在对话中编辑');
+
+ assert.equal(d.querySelector('[data-testid="composer-connectors-browse"]').textContent, '浏览连接器');
+ assert.equal(d.querySelector('[data-testid="composer-connectors-manage"]').textContent, '管理');
+ assert.equal(d.querySelector('[data-testid="model-selector-plan-locked-item"] > span:first-child').textContent, 'Gemini Ultra Pro');
+ assert.equal(d.querySelector('[data-testid="model-selector-plan-locked-item"] > span:last-child').textContent, '升级至 AI Ultra');
+ assert.equal(d.querySelector('#starter-quota').textContent, 'Antigravity 入门额度');
+ assert.equal(d.querySelector('#starter-sub').textContent, 'AI Ultra 享更高额度');
+ assert.equal(d.querySelector('[data-testid="permissions-default-tag"]').textContent, '来自设置');
+
+ assert.equal(d.querySelector('[data-testid="session-copy-thread-link"]').getAttribute('aria-label'), '复制对话链接');
+ assert.equal(d.querySelector('[data-testid="session-message-quote-block"]').textContent, 'SettingsQuoted message');
+ assert.equal(d.querySelector('#live-think-btn').textContent, '正在思考（5 秒）…');
+ assert.equal(d.querySelector('[data-testid="session-live-thinking-body"]').textContent, 'Settings');
+ assert.equal(d.querySelector('[data-testid="session-live-step"]').textContent, 'SettingsGeneral');
+
+ assert.equal(d.querySelector('[data-testid="session-reaction-tooltip"]').textContent, '👍Settings');
+ assert.equal(d.querySelector('[data-testid="session-reaction-reactor-row"]').textContent, 'SettingsGeneral');
+ assert.equal(d.querySelector('[data-testid="session-reaction-overflow"]').textContent, '以及其他 2 人');
+ assert.equal(d.querySelector('#rx-one').textContent, '1 人');
+ assert.equal(d.querySelector('[data-testid="session-reaction-details-toggle"]').textContent, '移除你的回应');
+ assert.equal(d.querySelector('#rx-add').textContent, '使用 👍 回应');
+
+ w.__antigravity_chinese_patch__.setEnabled(false);
+ assert.equal(d.querySelector('[data-testid="remote-automation-chat-card"]').getAttribute('aria-label'), 'Set up remote automation in chat');
+ assert.equal(d.querySelector('[data-testid="remote-automation-chat-setup"]').textContent, 'Set up in chat');
+ assert.equal(d.querySelector('[data-testid="session-copy-thread-link"]').getAttribute('aria-label'), 'Copy thread link');
+ assert.equal(d.querySelector('#live-think-btn').textContent, 'Thinking for 5s…');
+ assert.equal(d.querySelector('[data-testid="session-reaction-overflow"]').textContent, 'and 2 others');
+ assert.equal(d.querySelector('#rx-add').textContent, 'React with 👍');
+ assert.equal(d.querySelector('[data-testid="permissions-default-tag"]').textContent, 'From settings');
+ w.__antigravity_chinese_patch__.dispose();
+ dom.window.close();
+});
