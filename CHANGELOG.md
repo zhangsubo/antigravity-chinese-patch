@@ -7,7 +7,7 @@
   - 新增「在对话中设置/编辑远程自动化」（`remote-automation-chat-card`、`remote-automation-chat-setup`、`cloud-trigger-detail-edit-in-chat`）与输入框连接器入口（`composer-connectors-browse`、`composer-connectors-manage`）词条；
   - 适配对话内消息回应详情弹窗（`session-reaction-details-toggle`、`session-reaction-overflow`，严格保护 `session-reaction-reactor-row` 与 `session-reaction-tooltip` 中的成员名称）、复制对话链接（`session-copy-thread-link`）、实时思考标题（`session-live-thinking > button`，保护 `session-live-thinking-body`、`session-live-step` 与引用块 `session-message-quote-block`）；
   - 适配模型选择器新版两列套餐锁定结构（`model-selector-plan-locked-item > span:first-child` 保护模型名、右侧升级标签正常汉化）与 Starter/AI Ultra 额度提示、`permissions-default-tag`（`From settings`）、Windows/Linux 快捷键方案说明与凭据环境变量冲突提示。
-- Linux x64 已在 Instabox `box-57bcb3`（Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）完成 `2.37.0` 静态补丁全生命周期（`doctor` / 非特权拦截 / `install` / 登录引导页中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 无损还原）与 `agy-zh run` 动态守护模式（`run` / `doctor` / 中英文双向切换 / `stop` / 重连）真实桌面实测，`2.37.0` 的 `native_ui_tested_platforms` 启用 `["linux"]`；macOS 与 Windows 已核验官方 `2.37.0` 包指纹与离线 `doctor`，真机桌面待主人手工测试验收。
+- macOS arm64（本机 `/Applications/Antigravity.app`）与 Linux x64（Instabox `box-57bcb3`，Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）均已完成 `2.37.0` 静态补丁全生命周期（`doctor` / 权限与确认参数拦截 / `install` / UI 与内置 Swarm iframe 中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 无损还原及 macOS `codesign` 与 `spctl` 公证恢复）与 `agy-zh run` 动态守护模式（`run` / `doctor` / 中英文双向实时切换 / `stop`）真实桌面实测，`2.37.0` 的 `native_ui_tested_platforms` 启用 `["darwin", "linux"]`；Windows 已核验官方 `2.37.0` 包指纹与离线 `doctor`，真机桌面待主人手工测试验收。
 
 ## [3.0.7] - 2026-11-28
 

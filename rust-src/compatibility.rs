@@ -389,7 +389,7 @@ mod tests {
         assert!(v2360.is_native_ui_tested(Platform::Win32));
         let v2370 = &m.verified_versions["2.37.0"];
         assert!(v2370.is_native_ui_tested(Platform::Linux));
-        assert!(!v2370.is_native_ui_tested(Platform::Darwin));
+        assert!(v2370.is_native_ui_tested(Platform::Darwin));
         assert!(!v2370.is_native_ui_tested(Platform::Win32));
         assert_eq!(m.anchor_rules.entry, "dist/preload.js");
     }
