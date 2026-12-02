@@ -1,5 +1,5 @@
 {
-  "version": "3.0.8",
+  "version": "3.0.9",
   "exact": {
     "(ADC)": "（应用默认凭据 ADC）",
     "(tell the agent what to do instead)": "（告诉智能体改用什么方式处理）",
@@ -27,6 +27,7 @@
     "A comma-separated list like org-a, org-b, or * for all.": "以逗号分隔的列表（如 org-a, org-b），输入 * 表示全部。",
     "A comma-separated list like repo-a, repo-b, or * for all.": "以逗号分隔的列表（如 repo-a, repo-b），输入 * 表示全部。",
     "A few things to know, and a couple settings to review.": "了解几项重要说明，并确认相关设置。",
+    "A group with this name already exists.": "已存在同名的分组。",
     "A high-risk mode that disables all safety barriers. The agent operates with full system access, auto-executes all terminal commands, and reads or writes to all local files without review prompts.": "关闭所有安全防护的高风险模式。智能体拥有完整系统访问权限，会自动执行所有终端命令并读写任意本地文件，且不弹出审核提示。",
     "A host can't contain spaces.": "主机名不能包含空格。",
     "A label for this computer when you connect from another device. Changing it reconnects.": "从其他设备连接时显示的本机名称，修改后会重新连接。",
@@ -187,6 +188,7 @@
     "Archive conversation": "归档对话",
     "Archived": "已归档",
     "Archived Only": "仅已归档",
+    "Are you sure you want to delete this conversation? This action cannot be undone.": "确定要删除此对话吗？此操作无法撤销。",
     "Are you sure you want to delete this side question? This action cannot be undone.": "确定要删除这条旁路提问吗？此操作无法撤销。",
     "Artifact Review Policy": "产物审核策略",
     "Artifacts": "产物",
@@ -513,6 +515,7 @@
     "Conversation Telemetry": "当前对话遥测",
     "Conversation Unarchived": "对话已取消归档",
     "Conversation Width": "对话宽度",
+    "Conversation name": "对话名称",
     "Conversation resolved": "对话已解决",
     "Conversation steps": "对话执行步骤",
     "Conversation unavailable": "对话不可用",
@@ -1016,6 +1019,7 @@
     "Granted ✓": "已授权 ✓",
     "Grid": "网格",
     "Group By": "分组方式",
+    "Group name": "分组名称",
     "Guidelines for interacting with GitHub and request permissions from the user when commands fail due to restrictions in the agent environment.": "与 GitHub 交互的指南，当命令因智能体环境限制而失败时向用户请求权限。",
     "HTML viewer": "HTML 查看器",
     "Having trouble signing in?": "登录遇到问题？",

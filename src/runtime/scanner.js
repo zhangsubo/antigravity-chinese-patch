@@ -708,7 +708,9 @@ export function createScanner(translator, options = {}) {
       '[data-testid="plugin-source-caution-modal"],[data-testid="command-hook-warning"],' +
       '[data-testid="post-onboarding-terms-body"],[data-testid="post-onboarding-welcome-modal"],' +
       '[data-testid="customize-sidebar-modal"],[data-testid="vcs-commit-message"],' +
-      '[data-testid="confirm-move-conversation-project"],[data-testid="plugin-permission-revoke-all-modal"],' +
+      '[data-testid="confirm-move-conversation-project"],[data-testid="confirm-delete-conversation"],' +
+      '[data-testid="rename-conversation-input"],[data-testid="group-name-input"],' +
+      '[data-testid="plugin-permission-revoke-all-modal"],' +
       '[data-testid="dictation-languages-popover"],[data-testid="credential-modal"],[data-testid="delete-credential-modal"]'
     )) {
       const dialog = marker.closest('[role="dialog"],[role="group"]');

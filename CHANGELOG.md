@@ -1,5 +1,11 @@
 # 更新日志
 
+## [3.0.9] - 2026-12-02
+
+- 补充「删除对话（Delete Conversation）」、「重命名对话（Rename Conversation）」与「新建分组（New Group）」弹窗精确汉化及 `MutationObserver` 动态挂载支持（主界面精确词条增至 **2,580 条**，动态规则保持 **87 条**；Swarm 面板保持 **156 条**精确词条 + **11 条**规则）：
+  - 在 `src/runtime/guards.js` 与 `src/runtime/scanner.js` 注册 `confirm-delete-conversation`、`rename-conversation-input`、`group-name-input` 精确白名单，翻译弹窗标题、提示文案、占位符与按钮，严格保护用户输入框已有内容不被误译，并支持切换关闭后完整还原英文原文；
+  - 在 `tests/runtime.test.mjs` 补充上述三类弹窗的静态/动态挂载、输入值保护与开关还原回归测试。
+
 ## [3.0.8] - 2026-12-02
 
 - 新增 Antigravity Desktop **2.37.0**（Build `2.37.0-6712985268387840`）三平台精确指纹（跨平台 `resources/app.asar` SHA-256 `7781b2aa00300902a2a3e2e5f6722eedc32216c290f426b47b767c7ce8c08e5f`；适配更新后的 `dist/preload.js` 与 `dist/main.js` 及原有 `dist/tray.js`、`dist/cablev2.js`、`dist/menu.js`、`dist/updater.js` 共 24 条规则）。

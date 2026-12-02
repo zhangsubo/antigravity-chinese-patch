@@ -2440,3 +2440,98 @@ test('Desktop 2.37.0: 远程自动化对话卡片、连接器、回应详情、�
  w.__antigravity_chinese_patch__.dispose();
  dom.window.close();
 });
+
+test('translates conversation delete, rename, and group dialogs while preserving input values and restoring cleanly', async () => {
+ const dom = create(`
+  <div id="del-dlg" role="dialog">
+   <div><h2>Delete Conversation</h2><button id="del-close" aria-label="Close">×</button></div>
+   <div>
+    <p>Are you sure you want to delete this conversation? This action cannot be undone.</p>
+    <div>
+     <button id="del-cancel">Cancel</button>
+     <button data-testid="confirm-delete-conversation">Delete</button>
+    </div>
+   </div>
+  </div>
+  <div id="ren-dlg" role="dialog">
+   <div><h2>Rename Conversation</h2><button id="ren-close" aria-label="Close">×</button></div>
+   <div>
+    <input data-testid="rename-conversation-input" value="Settings" placeholder="Conversation name" aria-label="Conversation name">
+    <div>
+     <button id="ren-cancel">Cancel</button>
+     <button data-testid="rename-conversation-submit">Rename<span>↵</span></button>
+    </div>
+   </div>
+  </div>
+  <div id="grp-dlg" role="dialog">
+   <div><h2>New Group</h2><button id="grp-close" aria-label="Close">×</button></div>
+   <div>
+    <input data-testid="group-name-input" value="General" placeholder="Group name" aria-label="Group name">
+    <p id="grp-err">A group with this name already exists.</p>
+    <div>
+     <button data-testid="group-name-submit">Create Group</button>
+    </div>
+   </div>
+  </div>
+ `);
+ const w = dom.window;
+ const d = w.document;
+
+ // 1. Delete Conversation dialog
+ assert.equal(d.querySelector('#del-dlg h2').textContent, '删除对话');
+ assert.equal(d.querySelector('#del-close').getAttribute('aria-label'), '关闭');
+ assert.equal(d.querySelector('#del-dlg p').textContent, '确定要删除此对话吗？此操作无法撤销。');
+ assert.equal(d.querySelector('#del-cancel').textContent, '取消');
+ assert.equal(d.querySelector('[data-testid="confirm-delete-conversation"]').textContent, '删除');
+
+ // 2. Rename Conversation dialog (preserve input value)
+ assert.equal(d.querySelector('#ren-dlg h2').textContent, '重命名对话');
+ assert.equal(d.querySelector('#ren-close').getAttribute('aria-label'), '关闭');
+ const renInput = d.querySelector('[data-testid="rename-conversation-input"]');
+ assert.equal(renInput.getAttribute('placeholder'), '对话名称');
+ assert.equal(renInput.getAttribute('aria-label'), '对话名称');
+ assert.equal(renInput.value, 'Settings');
+ assert.equal(d.querySelector('#ren-cancel').textContent, '取消');
+ assert.equal(d.querySelector('[data-testid="rename-conversation-submit"]').textContent, '重命名↵');
+
+ // 3. New Group dialog (preserve input value)
+ assert.equal(d.querySelector('#grp-dlg h2').textContent, '新建分组');
+ const grpInput = d.querySelector('[data-testid="group-name-input"]');
+ assert.equal(grpInput.getAttribute('placeholder'), '分组名称');
+ assert.equal(grpInput.getAttribute('aria-label'), '分组名称');
+ assert.equal(grpInput.value, 'General');
+ assert.equal(d.querySelector('#grp-err').textContent, '已存在同名的分组。');
+ assert.equal(d.querySelector('[data-testid="group-name-submit"]').textContent, '创建分组');
+
+ // 4. Dynamically mounted Delete Conversation dialog via MutationObserver
+ const dynDlg = d.createElement('div');
+ dynDlg.setAttribute('role', 'dialog');
+ dynDlg.id = 'dyn-del-dlg';
+ dynDlg.innerHTML = '<div><h2>Delete Conversation</h2><button aria-label="Close">×</button></div><div><p>Are you sure you want to delete this conversation? This action cannot be undone.</p><div><button>Cancel</button><button data-testid="confirm-delete-conversation">Delete</button></div></div>';
+ d.body.append(dynDlg);
+ await wait();
+ assert.equal(dynDlg.querySelector('h2').textContent, '删除对话');
+ assert.equal(dynDlg.querySelector('p').textContent, '确定要删除此对话吗？此操作无法撤销。');
+ assert.equal(dynDlg.querySelector('[data-testid="confirm-delete-conversation"]').textContent, '删除');
+
+ // 5. Toggle off restores exact English text and attributes
+ w.__antigravity_chinese_patch__.setEnabled(false);
+ assert.equal(d.querySelector('#del-dlg h2').textContent, 'Delete Conversation');
+ assert.equal(d.querySelector('#del-close').getAttribute('aria-label'), 'Close');
+ assert.equal(d.querySelector('#del-dlg p').textContent, 'Are you sure you want to delete this conversation? This action cannot be undone.');
+ assert.equal(d.querySelector('#del-cancel').textContent, 'Cancel');
+ assert.equal(d.querySelector('[data-testid="confirm-delete-conversation"]').textContent, 'Delete');
+ assert.equal(d.querySelector('#ren-dlg h2').textContent, 'Rename Conversation');
+ assert.equal(renInput.getAttribute('placeholder'), 'Conversation name');
+ assert.equal(renInput.getAttribute('aria-label'), 'Conversation name');
+ assert.equal(d.querySelector('[data-testid="rename-conversation-submit"]').textContent, 'Rename↵');
+ assert.equal(d.querySelector('#grp-dlg h2').textContent, 'New Group');
+ assert.equal(grpInput.getAttribute('placeholder'), 'Group name');
+ assert.equal(grpInput.getAttribute('aria-label'), 'Group name');
+ assert.equal(d.querySelector('#grp-err').textContent, 'A group with this name already exists.');
+ assert.equal(d.querySelector('[data-testid="group-name-submit"]').textContent, 'Create Group');
+ assert.equal(dynDlg.querySelector('h2').textContent, 'Delete Conversation');
+
+ w.__antigravity_chinese_patch__.dispose();
+ dom.window.close();
+});

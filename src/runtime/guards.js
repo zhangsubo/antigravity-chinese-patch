@@ -141,6 +141,7 @@ export const UI_TARGETS =
   '[data-testid="window-control-maximize"],[data-testid="window-control-close"],' +
   '[data-testid="customize-sidebar-menu"],[data-testid="coordinators-more-button"],[data-testid="new-agent-menu"],' +
   '[data-testid="conversation-resolve-button"],[data-testid="confirm-move-conversation-project"],' +
+  '[data-testid="confirm-delete-conversation"],[data-testid="rename-conversation-input"],[data-testid="group-name-input"],' +
   '[data-testid="coordinator-hover-card"],[data-testid="sidebar-agent-hover-card"],' +
   '[data-testid="inline-card-settled-label"],[data-testid="inline-card-freeform-input"],[data-testid="inline-card-freeform-submit"],' +
   '[data-testid="permission-trigger-command"],[data-testid="plugin-grant-card"],' +
