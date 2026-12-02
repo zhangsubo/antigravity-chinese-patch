@@ -1,5 +1,14 @@
 # 更新日志
 
+## [3.0.8] - 2026-12-02
+
+- 新增 Antigravity Desktop **2.37.0**（Build `2.37.0-6712985268387840`）三平台精确指纹（跨平台 `resources/app.asar` SHA-256 `7781b2aa00300902a2a3e2e5f6722eedc32216c290f426b47b767c7ce8c08e5f`；适配更新后的 `dist/preload.js` 与 `dist/main.js` 及原有 `dist/tray.js`、`dist/cablev2.js`、`dist/menu.js`、`dist/updater.js` 共 24 条规则）。
+- 适配 Desktop 2.37.0 新增界面与防误译边界保护（主界面精确词条增至 **2,576 条**，动态规则增至 **87 条**；Swarm 面板保持 **156 条**精确词条 + **11 条**规则）：
+  - 新增「在对话中设置/编辑远程自动化」（`remote-automation-chat-card`、`remote-automation-chat-setup`、`cloud-trigger-detail-edit-in-chat`）与输入框连接器入口（`composer-connectors-browse`、`composer-connectors-manage`）词条；
+  - 适配对话内消息回应详情弹窗（`session-reaction-details-toggle`、`session-reaction-overflow`，严格保护 `session-reaction-reactor-row` 与 `session-reaction-tooltip` 中的成员名称）、复制对话链接（`session-copy-thread-link`）、实时思考标题（`session-live-thinking > button`，保护 `session-live-thinking-body`、`session-live-step` 与引用块 `session-message-quote-block`）；
+  - 适配模型选择器新版两列套餐锁定结构（`model-selector-plan-locked-item > span:first-child` 保护模型名、右侧升级标签正常汉化）与 Starter/AI Ultra 额度提示、`permissions-default-tag`（`From settings`）、Windows/Linux 快捷键方案说明与凭据环境变量冲突提示。
+- macOS arm64（本机 `/Applications/Antigravity.app`）、Linux x64（Instabox `box-57bcb3`，Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）与 Windows 11 x64（`bobo` / `10.0.26300.0`，`C:\Users\zhang\AppData\Local\Programs\Antigravity`）均已完成 `2.37.0` 静态补丁全生命周期（`doctor` / 权限与确认参数拦截 / `install` / UI 与内置 Swarm iframe 中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 无损还原及 macOS `codesign` 与 `spctl` 公证恢复、Windows `.lnk` 与 `agy-zh-manage.cmd` 验证）与 `agy-zh run` 动态守护模式（`run` / `doctor` / 中英文双向实时切换 / `stop` / 自动退出）真实桌面实测，`2.37.0` 的 `native_ui_tested_platforms` 启用全三平台 `["darwin", "linux", "win32"]`（`native_ui_tested: true`）。
+
 ## [3.0.7] - 2026-11-28
 
 - 新增 Antigravity Desktop **2.36.0**（Build `2.36.0-5596661662220288`）三平台精确指纹（跨平台 `resources/app.asar` SHA-256 `d2bc25eab00f2ff6f14395e45f13347eef605af5a63f28db7edbfd2ab42a7571`；`dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/menu.js`、`dist/updater.js` 共 24 条规则）。

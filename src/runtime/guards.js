@@ -50,7 +50,10 @@ export const SKIP =
   '[data-testid="session-ref-hover-messages"],[data-testid="session-speaker-label"],' +
   '[data-testid="feed-card-body"],[data-testid="feed-card-plan"],[data-testid="feed-card-latest-reply"],' +
   '[data-testid="feed-card-gdoc"],[data-testid="feed-details-plan-content"],[data-testid="feed-details-step-plan"],' +
-  '[data-testid="model-selector-plan-locked-item"] > span > span:first-child';
+  '[data-testid="model-selector-plan-locked-item"] > span:first-child,' +
+  '[data-testid="session-reaction-reactor-row"],[data-testid="session-reaction-tooltip"],' +
+  '[data-testid="session-message-quote-block"],[data-testid="session-live-thinking-body"],' +
+  '[data-testid="session-live-step"]';
 
 // Model/user data nodes, even when rendered inside a UI popup.
 export const CONTENT =
@@ -164,6 +167,12 @@ export const UI_TARGETS =
   '[data-testid="chat-composer-attachments-disabled-notice"],[data-testid="chat-composer-error"],[data-testid="chat-composer-retry"],' +
   '[data-testid="session-ref-hover-popover"],[data-testid="session-card-delivery-error"],[data-testid="session-card-retry"],' +
   '[data-testid="rc-qr-loading-placeholder"],' +
+  '[data-testid="remote-automation-chat-card"],[data-testid="remote-automation-chat-setup"],' +
+  '[data-testid="cloud-trigger-detail-edit-in-chat"],' +
+  '[data-testid="composer-connectors-browse"],[data-testid="composer-connectors-manage"],' +
+  '[data-testid="session-copy-thread-link"],' +
+  '[data-testid="session-reaction-details-toggle"],[data-testid="session-reaction-overflow"],' +
+  '[data-testid="permissions-default-tag"],' +
   'input[placeholder="Search conversations..."]';
 
 export const settingsNavIds = new Set([

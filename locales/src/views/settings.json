@@ -374,5 +374,9 @@
   "Your organization has run out of Antigravity funds. Prompt generation is paused until your administrator adds funds.": "你所在组织的 Antigravity 余额已耗尽。在管理员充值前，提示词生成将暂停。",
   "Your plan": "当前套餐",
   "Your plan:": "当前套餐：",
-  "Your quota for this model has been reached.": "已达到此模型的配额上限。"
+  "Your quota for this model has been reached.": "已达到此模型的配额上限。",
+  "Honors standard VS Code shortcuts without collisions (e.g. ⌘L Focus Input, ⌘⇧L New Conversation, ⌘⇧A Picker, ⌘⇧, Settings).": "保留无冲突的标准 VS Code 快捷键（例如 ⌘L 聚焦输入框、⌘⇧L 新建对话、⌘⇧A 选择器、⌘⇧, 设置）。",
+  "Honors standard VS Code shortcuts without collisions (e.g. Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings).": "保留无冲突的标准 VS Code 快捷键（例如 Ctrl+L 聚焦输入框、Ctrl+Shift+L 新建对话、Ctrl+Shift+A 选择器、Ctrl+Shift+, 设置）。",
+  "Uses standalone Antigravity chords (e.g. ⌘I Focus Input, ⌘⇧O New Conversation, ⌘K Picker in chat, ⌘, Settings, ⌘[/] History). Replaces Go to Symbol (⌘⇧O) and Trigger Suggest (⌘I), and rebinds VS Code Settings to ⌘⌥,.": "使用独立 Antigravity 组合键（例如 ⌘I 聚焦输入框、⌘⇧O 新建对话、⌘K 对话内选择器、⌘, 设置、⌘[/] 历史记录）。将替换“转到符号”(⌘⇧O) 与“触发建议”(⌘I)，并将 VS Code 设置重绑为 ⌘⌥,。",
+  "Uses standalone Antigravity chords (e.g. Ctrl+I Focus Input, Ctrl+Shift+O New Conversation, Ctrl+K Picker in chat, Ctrl+, Settings, Ctrl+[/] History). Replaces Go to Symbol (Ctrl+Shift+O) and Trigger Suggest (Ctrl+I), and rebinds VS Code Settings to Ctrl+Alt+,.": "使用独立 Antigravity 组合键（例如 Ctrl+I 聚焦输入框、Ctrl+Shift+O 新建对话、Ctrl+K 对话内选择器、Ctrl+, 设置、Ctrl+[/] 历史记录）。将替换“转到符号”(Ctrl+Shift+O) 与“触发建议”(Ctrl+I)，并将 VS Code 设置重绑为 Ctrl+Alt+,。"
 }
