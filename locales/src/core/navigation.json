@@ -464,5 +464,13 @@
   "Search projects...": "搜索项目...",
   "Select category to search...": "选择搜索分类...",
   "Sort and filter conversations": "排序与筛选对话",
-  "Zoom": "缩放"
+  "Zoom": "缩放",
+  "New workspace": "新建工作区",
+  "New project": "新建项目",
+  "New personal agent": "新建个人智能体",
+  "New team agent": "新建团队智能体",
+  "Open Workspaces": "打开工作区",
+  "Open Projects": "打开项目",
+  "Personal Agents": "个人智能体",
+  "Team Agents": "团队智能体"
 }

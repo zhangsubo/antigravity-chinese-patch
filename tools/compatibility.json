@@ -661,11 +661,10 @@
       }
     },
     "2.38.0": {
-      "platforms": ["darwin", "linux"],
-      "fallback_on_other_platforms": true,
+      "platforms": ["darwin", "linux", "win32"],
       "preload_sha256": "abd8d90687c5a680a4e7955b766720be6413ca9847d8aee7dbb8ba83fbcb83d9",
       "entry": "dist/preload.js",
-      "native_ui_tested": true,
+      "native_ui_tested": false,
       "native_ui_tested_platforms": ["darwin", "linux"],
       "main_swarm_hook": true,
       "text_patches": {

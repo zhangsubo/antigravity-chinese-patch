@@ -2560,3 +2560,234 @@ test('Desktop 2.38.0 delivery indicators and inline comment tooltips restore wit
   assert.equal(get('comment').title, 'Add inline comment');
   dom.window.close();
 });
+
+test('v3.0.10 translates Desktop 2.38.0 API keys, Banked Resets, Approved Sites, Computer Use policies & confirmation, Workspace Trust, Live Browser, Chrome Import, OAuth, Skills, Context Usage, Voice Feedback, and Onboarding errors while protecting user/agent data', async () => {
+  const dom = create(`
+    <section aria-label="Settings" class="settings-modal-container">
+      <h1>Settings</h1>
+      <h2>Approved Sites</h2>
+      <p id="approved-desc">One list for all websites the agent can visit or read. Accessible from both General → Permissions and Browser.</p>
+      <button id="add-site-btn">Add site</button>
+      <div data-testid="api-keys-section">
+        <h3 id="api-keys-title">API Keys</h3>
+        <div data-testid="gemini-api-key-row">
+          <span id="gemini-label">Gemini API Key</span>
+          <input data-testid="gemini-api-key-input" aria-label="Gemini API key" placeholder="Enter API key" value="" />
+          <button data-testid="gemini-api-key-visibility-toggle" aria-label="Show API key"></button>
+        </div>
+      </div>
+      <div data-testid="banked-resets-section">
+        <span data-testid="banked-resets-count">2 banked resets available</span>
+        <span data-testid="banked-resets-covered-badge">Covered by Banked Resets</span>
+        <button id="use-reset-btn">Use reset</button>
+      </div>
+      <div data-testid="computer-app-policies">
+        <h3 id="cua-title">Computer use: app permissions</h3>
+        <button data-testid="computer-app-policies-revoke-all">Revoke all Always</button>
+        <span class="flex min-w-0 items-center gap-2 font-medium"><span id="cua-app-name" class="truncate">Preview</span></span>
+        <button data-testid="computer-app-policy-select-com.apple.Preview" aria-label="Permission for Preview">Always</button>
+      </div>
+      <div data-testid="seasonal-touches-setting-row">
+        <span id="seasonal-lbl">Seasonal touches</span>
+        <span id="seasonal-desc">Small holiday details through Jan 1</span>
+      </div>
+    </section>
+
+    <div role="dialog">
+      <div data-testid="banked-reset-confirm-modal">
+        <h2 id="br-title">Use 1 banked reset?</h2>
+        <button data-testid="banked-reset-confirm-button">Reset Gemini usage</button>
+      </div>
+    </div>
+
+    <div data-testid="computer-confirmation-card">
+      <div id="cc-head" class="font-medium">Confirm before the agent continues</div>
+      <div class="flex gap-1.5"><span id="cc-lbl-action">Action:</span><span id="cc-val-action">Delete</span></div>
+      <div class="flex gap-1.5"><span id="cc-lbl-app">App:</span><span id="cc-val-app">Settings</span></div>
+      <div data-testid="computer-confirmation-agent">
+        <div id="cc-agent-hdr">Agent's description (not verified)</div>
+        <div id="cc-agent-body">Settings</div>
+      </div>
+      <button id="cc-takeover">Take over myself</button>
+      <button id="cc-deny">Deny &amp; Stop</button>
+    </div>
+
+    <div data-testid="workspace-trust-restricted-banner">
+      <span data-testid="workspace-trust-banner-text">This project is in Restricted Mode</span>
+      <button data-testid="workspace-trust-banner-trust-btn">Trust</button>
+    </div>
+
+    <div role="dialog">
+      <h2 id="wt-title">Trust folders in my-repo?</h2>
+      <div data-testid="workspace-trust-modal">
+        <ul data-testid="workspace-trust-folder-list" aria-label="Untrusted folders">
+          <li data-testid="workspace-trust-folder" title="/tmp/Settings">/tmp/Settings</li>
+        </ul>
+        <button data-testid="workspace-trust-stay-restricted-btn">Stay restricted</button>
+      </div>
+    </div>
+
+    <div data-testid="live-browser-view">
+      <div data-testid="live-browser-status"><span>Starting the browser…</span></div>
+      <button data-testid="live-browser-take-control">Take control</button>
+      <div data-testid="live-browser-tab-strip" aria-label="Browser agents">
+        <button data-testid="live-browser-tab">Settings</button>
+      </div>
+      <div data-testid="live-browser-tab-address" title="https://example.com/settings">
+        <span id="lb-page-title">Settings</span>
+        <span id="lb-page-url">https://example.com/settings</span>
+      </div>
+      <div data-testid="live-browser-starting"><div>The page shows here once the agent opens one.</div></div>
+    </div>
+
+    <div data-testid="url-security-chrome-import">
+      <button data-testid="url-security-chrome-import-button"><span id="chrome-import-span">Import cookies from Chrome (example.com)</span></button>
+      <button data-testid="url-security-chrome-import-copy-debug-url" aria-label="Copy Chrome remote debugging link">Copy</button>
+    </div>
+
+    <div role="dialog">
+      <div data-testid="dynamic-oauth-ready-modal">
+        <p id="oauth-body">Your sign-in page was opened in a new browser tab. If your browser blocked the popup, open it directly below.</p>
+        <a data-testid="dynamic-oauth-open-link">Open sign-in page</a>
+      </div>
+      <div data-testid="dynamic-oauth-callback-uri-hint">
+        <span id="oauth-hint">If your server requires an OAuth redirect URI, register:</span>
+        <button data-testid="dynamic-oauth-copy-callback-uri" aria-label="Copy OAuth redirect URI">Copy</button>
+        <code data-testid="dynamic-oauth-callback-uri">http://127.0.0.1:9999/callback</code>
+      </div>
+    </div>
+
+    <div data-testid="context-usage-panel">
+      <div id="ctx-title">Context Window</div>
+      <span id="ctx-pct">42% used</span>
+      <span id="ctx-tok">12k of 128k tokens</span>
+      <dt id="ctx-inst">Instructions and tools</dt>
+      <dt id="ctx-free">Free</dt>
+    </div>
+
+    <div data-testid="archived-chat-banner">This chat is archived.<button data-testid="archived-chat-restore-button">Restore</button></div>
+    <button data-testid="changed-files-show-more">Show 200 more (350 remaining)</button>
+    <div data-testid="voice-call-feedback">
+      <span id="vcf-rate">Rate call</span>
+      <button data-testid="voice-call-feedback-up" aria-label="Good voice call"></button>
+      <textarea data-testid="voice-call-feedback-text" aria-label="Additional voice call feedback" placeholder="What did you like about this call? (optional)"></textarea>
+    </div>
+    <div data-testid="sidecars-view">
+      <div data-testid="automation-command">
+        <span id="auto-runs-in">Runs in</span>
+        <code data-testid="automation-command-text">Settings --run</code>
+      </div>
+      <span data-testid="schedule-editor-conversation-mode-hint">Each run continues this automation’s latest unarchived conversation, or starts one if there is none.</span>
+    </div>
+    <button data-testid="holiday-frost-dismiss-button" aria-label="Hide Seasonal Touches">Hide snow</button>
+  `);
+  const d = dom.window.document;
+  const get = (id) => d.getElementById(id);
+
+  assert.equal(d.querySelector('h2').textContent, '已批准的网站');
+  assert.equal(get('add-site-btn').textContent, '添加网站');
+  assert.equal(get('api-keys-title').textContent, 'API 密钥');
+  assert.equal(get('gemini-label').textContent, 'Gemini API 密钥');
+  assert.equal(d.querySelector('[data-testid="gemini-api-key-input"]').getAttribute('placeholder'), '输入 API 密钥');
+  assert.equal(d.querySelector('[data-testid="gemini-api-key-visibility-toggle"]').getAttribute('aria-label'), '显示 API 密钥');
+  assert.equal(d.querySelector('[data-testid="banked-resets-count"]').textContent, '2 次储备重置可用');
+  assert.equal(d.querySelector('[data-testid="banked-resets-covered-badge"]').textContent, '支持储备额度重置');
+  assert.equal(get('use-reset-btn').textContent, '使用重置');
+  assert.equal(get('cua-title').textContent, '电脑操控：应用权限');
+  assert.equal(d.querySelector('[data-testid="computer-app-policies-revoke-all"]').textContent, '撤销全部始终允许');
+  assert.equal(get('cua-app-name').textContent, 'Preview');
+  assert.equal(d.querySelector('[data-testid="computer-app-policy-select-com.apple.Preview"]').textContent, '始终允许');
+  assert.equal(d.querySelector('[data-testid="computer-app-policy-select-com.apple.Preview"]').getAttribute('aria-label'), 'Preview 的权限');
+  assert.equal(get('seasonal-lbl').textContent, '节日主题装饰');
+  assert.equal(get('seasonal-desc').textContent, '持续至 1 月 1 日的节日小装饰');
+
+  assert.equal(get('br-title').textContent, '使用 1 次储备重置？');
+  assert.equal(d.querySelector('[data-testid="banked-reset-confirm-button"]').textContent, '重置 Gemini 用量');
+
+  assert.equal(get('cc-head').textContent, '请先确认再让智能体继续');
+  assert.equal(get('cc-lbl-action').textContent, '操作：');
+  assert.equal(get('cc-val-action').textContent, 'Delete');
+  assert.equal(get('cc-lbl-app').textContent, '应用：');
+  assert.equal(get('cc-val-app').textContent, 'Settings');
+  assert.equal(get('cc-agent-hdr').textContent, '智能体说明（未经校验）');
+  assert.equal(get('cc-agent-body').textContent, 'Settings');
+  assert.equal(get('cc-takeover').textContent, '由我接管');
+  assert.equal(get('cc-deny').textContent, '拒绝并停止');
+
+  assert.equal(d.querySelector('[data-testid="workspace-trust-banner-text"]').textContent, '此项目处于受限模式');
+  assert.equal(d.querySelector('[data-testid="workspace-trust-banner-trust-btn"]').textContent, '信任');
+  assert.equal(get('wt-title').textContent, '信任 my-repo 中的文件夹？');
+  assert.equal(d.querySelector('[data-testid="workspace-trust-folder-list"]').getAttribute('aria-label'), '未受信任的文件夹');
+  assert.equal(d.querySelector('[data-testid="workspace-trust-folder"]').textContent, '/tmp/Settings');
+  assert.equal(d.querySelector('[data-testid="workspace-trust-folder"]').getAttribute('title'), '/tmp/Settings');
+  assert.equal(d.querySelector('[data-testid="workspace-trust-stay-restricted-btn"]').textContent, '保持受限');
+
+  assert.equal(d.querySelector('[data-testid="live-browser-status"]').textContent, '正在启动浏览器…');
+  assert.equal(d.querySelector('[data-testid="live-browser-take-control"]').textContent, '接管控制');
+  assert.equal(d.querySelector('[data-testid="live-browser-tab-strip"]').getAttribute('aria-label'), '浏览器智能体');
+  assert.equal(d.querySelector('[data-testid="live-browser-tab"]').textContent, 'Settings');
+  assert.equal(get('lb-page-title').textContent, 'Settings');
+  assert.equal(get('lb-page-url').textContent, 'https://example.com/settings');
+  assert.equal(d.querySelector('[data-testid="live-browser-starting"]').textContent, '智能体打开网页后将在此处显示。');
+
+  assert.equal(d.querySelector('[data-testid="url-security-chrome-import-button"]').textContent, '从 Chrome 导入此站点数据（example.com）');
+  assert.equal(d.querySelector('[data-testid="url-security-chrome-import-copy-debug-url"]').getAttribute('aria-label'), '复制 Chrome 远程调试链接');
+  assert.equal(d.querySelector('[data-testid="dynamic-oauth-open-link"]').textContent, '打开登录页面');
+  assert.equal(d.querySelector('[data-testid="dynamic-oauth-copy-callback-uri"]').getAttribute('aria-label'), '复制 OAuth 回调地址');
+  assert.equal(d.querySelector('[data-testid="dynamic-oauth-callback-uri"]').textContent, 'http://127.0.0.1:9999/callback');
+
+  assert.equal(get('ctx-title').textContent, '上下文窗口');
+  assert.equal(get('ctx-pct').textContent, '已使用 42%');
+  assert.equal(get('ctx-tok').textContent, '已用 12k / 共 128k');
+  assert.equal(get('ctx-inst').textContent, '指令与工具');
+  assert.equal(get('ctx-free').textContent, '剩余可用');
+
+  assert.equal(d.querySelector('[data-testid="archived-chat-banner"]').textContent, '此对话已归档。恢复');
+  assert.equal(d.querySelector('[data-testid="changed-files-show-more"]').textContent, '再显示 200 项（剩余 350 项）');
+  assert.equal(get('vcf-rate').textContent, '为通话评分');
+  assert.equal(d.querySelector('[data-testid="voice-call-feedback-up"]').getAttribute('aria-label'), '语音通话体验良好');
+  assert.equal(d.querySelector('[data-testid="voice-call-feedback-text"]').getAttribute('placeholder'), '你喜欢这次通话的哪些方面？（可选）');
+  assert.equal(get('auto-runs-in').textContent, '运行方式');
+  assert.equal(d.querySelector('[data-testid="automation-command-text"]').textContent, 'Settings --run');
+  assert.equal(d.querySelector('[data-testid="schedule-editor-conversation-mode-hint"]').textContent, '每次运行将接着此自动化最近一个未归档的对话继续；若不存在则新建对话。');
+  assert.equal(d.querySelector('[data-testid="holiday-frost-dismiss-button"]').textContent, '隐藏雪花特效');
+  assert.equal(d.querySelector('[data-testid="holiday-frost-dismiss-button"]').getAttribute('aria-label'), '隐藏节日装饰');
+
+  // Dynamic mutation test (replace-skill-modal)
+  const dynWrap = d.createElement('div');
+  dynWrap.setAttribute('role', 'dialog');
+  dynWrap.innerHTML = `<div data-testid="replace-skill-modal"><h2>Replace Skill</h2><button data-testid="confirm-replace-skill">Replace</button></div>`;
+  d.body.appendChild(dynWrap);
+  await wait();
+  assert.equal(dynWrap.querySelector('h2').textContent, '替换技能');
+  assert.equal(dynWrap.querySelector('[data-testid="confirm-replace-skill"]').textContent, '替换');
+
+  // Full restore on disable
+  dom.window.__antigravity_chinese_patch__.setEnabled(false);
+  assert.equal(get('api-keys-title').textContent, 'API Keys');
+  assert.equal(d.querySelector('[data-testid="gemini-api-key-input"]').getAttribute('placeholder'), 'Enter API key');
+  assert.equal(d.querySelector('[data-testid="live-browser-take-control"]').textContent, 'Take control');
+  assert.equal(d.querySelector('[data-testid="workspace-trust-banner-text"]').textContent, 'This project is in Restricted Mode');
+  assert.equal(get('ctx-tok').textContent, '12k of 128k tokens');
+  assert.equal(dynWrap.querySelector('h2').textContent, 'Replace Skill');
+  dom.window.close();
+
+  // Onboarding error screen protects raw backend error while translating heading and buttons
+  const obDom = create(`
+    <div class="w-full h-full">
+      <div id="ob-title" class="text-xl font-medium mb-1">There was an unexpected issue setting up your account.</div>
+      <p id="ob-err" class="my-4 text-muted-foreground">context deadline exceeded</p>
+      <button id="ob-btn">Continue with different account</button>
+      <button id="ob-help">Having trouble signing in?</button>
+    </div>
+  `, 'https://127.0.0.1:12345/onboarding');
+  const obDoc = obDom.window.document;
+  assert.equal(obDoc.getElementById('ob-title').textContent, '设置你的账号时遇到意外问题。');
+  assert.equal(obDoc.getElementById('ob-err').textContent, 'context deadline exceeded');
+  assert.equal(obDoc.getElementById('ob-btn').textContent, '改用其他账号继续');
+  assert.equal(obDoc.getElementById('ob-help').textContent, '登录遇到问题？');
+  obDom.window.__antigravity_chinese_patch__.setEnabled(false);
+  assert.equal(obDoc.getElementById('ob-title').textContent, 'There was an unexpected issue setting up your account.');
+  assert.equal(obDoc.getElementById('ob-btn').textContent, 'Continue with different account');
+  obDom.window.close();
+});

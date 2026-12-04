@@ -520,5 +520,131 @@
     "regex": "^Environment variable \"([^\"]+)\" is already used by (.+) in this scope\\. Choose a different network secret or replace the existing credential\\.$",
     "flags": "",
     "replacement": "环境变量“$1”已被此作用域中的$2占用。请更换其他网络密钥，或替换现有凭据。"
+  },
+  {
+    "id": "banked-resets-count",
+    "regex": "^(\\d+) banked resets?$",
+    "flags": "",
+    "replacement": "$1 次储备重置"
+  },
+  {
+    "id": "banked-resets-available",
+    "regex": "^(\\d+) banked resets? available$",
+    "flags": "",
+    "replacement": "$1 次储备重置可用"
+  },
+  {
+    "id": "use-banked-reset-left",
+    "regex": "^Use banked reset \\((\\d+) left\\)$",
+    "flags": "",
+    "replacement": "使用储备重置（剩余 $1 次）"
+  },
+  {
+    "id": "saved-gemini-key-suffix",
+    "regex": "^Saved Gemini API key ending in ([A-Za-z0-9_-]{2,8})$",
+    "flags": "",
+    "replacement": "已保存尾号为 $1 的 Gemini API 密钥"
+  },
+  {
+    "id": "changes-after-restarting",
+    "regex": "^Changes take effect after restarting (.+)\\.$",
+    "flags": "",
+    "replacement": "更改将在重启 $1 后生效。"
+  },
+  {
+    "id": "context-percent-used",
+    "regex": "^(\\d+)% used$",
+    "flags": "",
+    "replacement": "已使用 $1%"
+  },
+  {
+    "id": "context-window-full",
+    "regex": "^Context window (\\d+)% full$",
+    "flags": "",
+    "replacement": "上下文窗口已用 $1%"
+  },
+  {
+    "id": "context-window-compacted",
+    "regex": "^Context window about (\\d+)% full, compacted since the last response$",
+    "flags": "",
+    "replacement": "上下文窗口约已用 $1%（上次回复后已压缩）"
+  },
+  {
+    "id": "context-window-percent-aria",
+    "regex": "^(\\d+)% of the context window used$",
+    "flags": "",
+    "replacement": "已使用 $1% 的上下文窗口"
+  },
+  {
+    "id": "context-tokens-of-max",
+    "regex": "^([\\d.,]+\\s*[kKmM]?) of ([\\d.,]+\\s*[kKmM]?) tokens$",
+    "flags": "",
+    "replacement": "已用 $1 / 共 $2"
+  },
+  {
+    "id": "changed-files-show-more-n",
+    "regex": "^Show ([\\d,]+) more$",
+    "flags": "",
+    "replacement": "再显示 $1 项"
+  },
+  {
+    "id": "changed-files-show-more-rem",
+    "regex": "^Show ([\\d,]+) more \\(([\\d,]+) remaining\\)$",
+    "flags": "",
+    "replacement": "再显示 $1 项（剩余 $2 项）"
+  },
+  {
+    "id": "upload-all-local-skills",
+    "regex": "^Upload all local \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "上传全部本地项 ($1)"
+  },
+  {
+    "id": "upload-skill-to-remote",
+    "regex": "^Upload (.+) to Remote$",
+    "flags": "",
+    "replacement": "将 $1 上传至云端"
+  },
+  {
+    "id": "stopped-agents-always-unchanged",
+    "regex": "^Stopped (\\d+) agents? · Always-allowed apps unchanged$",
+    "flags": "",
+    "replacement": "已停止 $1 个智能体 · 始终允许的应用保持不变"
+  },
+  {
+    "id": "trust-folders-in-project",
+    "regex": "^Trust folders in (.+)\\?$",
+    "flags": "",
+    "replacement": "信任 $1 中的文件夹？"
+  },
+  {
+    "id": "trust-folder-aria",
+    "regex": "^Trust (/[\\s\\S]+|[A-Za-z]:\\\\[\\s\\S]+)$",
+    "flags": "",
+    "replacement": "信任 $1"
+  },
+  {
+    "id": "untrust-folder-aria",
+    "regex": "^Untrust (/[\\s\\S]+|[A-Za-z]:\\\\[\\s\\S]+)$",
+    "flags": "",
+    "replacement": "取消信任 $1"
+  },
+  {
+    "id": "import-chrome-cookies-host",
+    "regex": "^Import cookies from Chrome \\(([^)]+)\\)$",
+    "flags": "",
+    "replacement": "从 Chrome 导入此站点数据（$1）"
+  },
+  {
+    "id": "permission-for-app",
+    "regex": "^Permission for (.+)$",
+    "flags": "",
+    "replacement": "$1 的权限"
+  },
+  {
+    "id": "could-not-import-cookies-for",
+    "regex": "^Could not import cookies for (.+)\\.$",
+    "flags": "",
+    "replacement": "无法导入 $1 的 Cookie。"
   }
 ]

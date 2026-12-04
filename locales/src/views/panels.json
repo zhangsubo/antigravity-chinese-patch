@@ -228,5 +228,22 @@
   "Subagent stopped with an error before finishing.": "子智能体在完成前因错误停止。",
   "Waiting for your input": "等待你的输入",
   "Waiting on you": "等待你的操作",
-  "You're all caught up": "已全部处理完毕"
+  "You're all caught up": "已全部处理完毕",
+  "Live browser": "实时浏览器",
+  "Browser agents": "浏览器智能体",
+  "Take control": "接管控制",
+  "You’re in control": "由你控制中",
+  "Starting the browser…": "正在启动浏览器…",
+  "Starting browser…": "正在启动浏览器…",
+  "Live": "实时画面",
+  "The page shows here once the agent opens one.": "智能体打开网页后将在此处显示。",
+  "The browser was restarted. Pages that were open, text typed into them and sign-ins from before are gone.": "浏览器已重启。此前打开的页面、输入的内容及登录状态均已清除。",
+  "The browser view is not available for this conversation": "当前对话无法使用浏览器视图",
+  "The environment is not running": "运行环境未启动",
+  "The browser has not started yet": "浏览器尚未启动",
+  "Someone else is controlling this tab.": "其他人正在控制此标签页。",
+  "Control went back to the agent: no input for two minutes.": "控制权已交还智能体：两分钟内无操作。",
+  "Control went back to the agent: the time limit was reached.": "控制权已交还智能体：已达到时间上限。",
+  "The tab was closed.": "此标签页已关闭。",
+  "Controlled elsewhere": "正在他处控制"
 }

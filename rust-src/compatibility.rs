@@ -391,12 +391,13 @@ mod tests {
         assert!(v2370.is_native_ui_tested(Platform::Linux));
         assert!(v2370.is_native_ui_tested(Platform::Darwin));
         assert!(v2370.is_native_ui_tested(Platform::Win32));
-        for platform in [Platform::Darwin, Platform::Linux] {
-            let rule = m.verified_rule(platform, "2.38.0").unwrap().unwrap();
-            assert!(rule.is_native_ui_tested(platform));
-            assert!(!rule.is_native_ui_tested(Platform::Win32));
+        let v2380 = &m.verified_versions["2.38.0"];
+        assert!(v2380.is_native_ui_tested(Platform::Linux));
+        assert!(v2380.is_native_ui_tested(Platform::Darwin));
+        assert!(!v2380.is_native_ui_tested(Platform::Win32));
+        for platform in [Platform::Darwin, Platform::Linux, Platform::Win32] {
+            assert!(m.verified_rule(platform, "2.38.0").unwrap().is_some());
         }
-        assert!(m.verified_rule(Platform::Win32, "2.38.0").unwrap().is_none());
         assert_eq!(m.anchor_rules.entry, "dist/preload.js");
     }
 
