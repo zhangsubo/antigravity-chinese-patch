@@ -1,5 +1,19 @@
 # 验证记录
 
+## 2026-12-04 · Desktop 2.38.0（macOS arm64 与 Linux x64，未发布源码）
+
+- 在本机 `/Applications/Antigravity.app` 验证。原版 `app.asar` 为 7,237,899 字节，SHA-256 为 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`。6 个脚本的 24 条替换均唯一命中，含 Passkey 原生弹窗挂载点；手机配对流程未实测。
+- 静态模式下，缺少任一必要确认参数会阻止安装。安装后主界面的“自动化 / 项目 / 设置”和 Swarm 的“概览 / 看板”均随开关双向切换，运行时还原被拦截。重启后主窗口保持中文。Swarm 随页面按需加载，一次重启后在首页未挂载。
+- 退出后执行 `restore`，原版 ASAR 哈希恢复，`codesign --verify --deep --strict` 通过，`spctl` 确认 Google LLC 的 Notarized Developer ID。
+- CDP 模式使用原版应用验证。主界面与 Swarm 双向切换通过，`doctor` 确认守护运行且端点可达，静态补丁标记为关闭。`stop` 正常停止守护；重新挂载后退出客户端，守护也自动退出。
+- 自动化回归覆盖消息投递状态、行内评论提示、中英文还原及聊天正文和错误信息保护。Windows 的 2.38.0 保留锚点回退。
+
+### Linux x64 实机
+
+- 在 Instabox `box-57bcb3` 的 Debian 13 / XFCE 桌面（`DISPLAY=:1`），使用独立目录运行 Google 发布的 `2.38.0-4725664708952064`。Linux x64 压缩包 SHA-256 为 `7e4ab69b1e5074faf438ec66916bc5a1ece3405447fe1d3815b20ebdee4fe07b`，原版 ASAR 与 macOS 逐字节哈希一致。
+- 静态模式命中全部 24 条规则。普通用户安装到受保护的测试副本时权限检查生效，授权安装成功。点击悬浮球后，登录页在“通过 Google 继续”和“Continue with Google”之间双向切换。运行中还原被拦截，重启后仍为中文。退出并还原后 ASAR 与原始哈希一致。
+- CDP 模式在原版登录页双向切换通过，守护与端点状态正常。手动停止、再次挂载和随客户端退出自动停止均通过。测试前后 `/opt/Antigravity/resources/app.asar` 哈希一致。
+
 ## 2026-12-02 · Desktop 2.37.0 / agy-zh 3.0.8（macOS arm64、Linux x64 与 Windows 11 x64 三平台桌面实测通过）
 
 ### 1. 测试环境、包指纹与本地离线门禁

@@ -482,6 +482,8 @@ export function createScanner(translator, options = {}) {
       '[data-testid="chat-composer-retry"],[data-testid="session-card-delivery-error"],' +
       '[data-testid="session-card-retry"],[data-testid="composer-connectors-browse"],' +
       '[data-testid="composer-connectors-manage"],[data-testid="session-copy-thread-link"],' +
+      'button[data-testid="gutter-comment-button"],[data-testid="session-delivery-chip"][data-delivery-state="pending"],' +
+      '[data-testid="session-delivery-chip"][data-delivery-state="delivered"],' +
       '[data-testid="session-reaction-details-toggle"],[data-testid="session-reaction-overflow"],' +
       '[data-testid="permissions-default-tag"],[data-testid="session-live-thinking"] > button'
     )) {

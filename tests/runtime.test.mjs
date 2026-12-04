@@ -2535,3 +2535,28 @@ test('translates conversation delete, rename, and group dialogs while preserving
  w.__antigravity_chinese_patch__.dispose();
  dom.window.close();
 });
+
+test('Desktop 2.38.0 delivery indicators and inline comment tooltips restore without translating chat content', () => {
+  const dom = create(`
+    <p id="message">Queued</p>
+    <div id="pending" data-testid="session-delivery-chip" data-delivery-state="pending" title="Queued for delivery to the agent"><span>Queued</span></div>
+    <span id="delivered" data-testid="session-delivery-chip" data-delivery-state="delivered" aria-label="Delivered to agent">👀</span>
+    <div data-testid="session-delivery-chip" data-delivery-state="failed"><span id="error" title="Queued">Queued</span></div>
+    <button id="comment" data-testid="gutter-comment-button" title="Add inline comment"></button>
+  `);
+  const { document } = dom.window;
+  const get = id => document.getElementById(id);
+  assert.equal(get('pending').textContent, '已排队');
+  assert.equal(get('pending').title, '已排队，等待发送给智能体');
+  assert.equal(get('delivered').getAttribute('aria-label'), '已送达智能体');
+  assert.equal(get('comment').title, '添加行内评论');
+  assert.equal(get('message').textContent, 'Queued');
+  assert.equal(get('error').title, 'Queued');
+  assert.equal(get('error').textContent, 'Queued');
+  dom.window.__antigravity_chinese_patch__.setEnabled(false);
+  assert.equal(get('pending').textContent, 'Queued');
+  assert.equal(get('pending').title, 'Queued for delivery to the agent');
+  assert.equal(get('delivered').getAttribute('aria-label'), 'Delivered to agent');
+  assert.equal(get('comment').title, 'Add inline comment');
+  dom.window.close();
+});

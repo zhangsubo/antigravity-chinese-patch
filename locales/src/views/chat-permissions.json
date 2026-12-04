@@ -1,4 +1,7 @@
 {
+  "Queued": "已排队",
+  "Queued for delivery to the agent": "已排队，等待发送给智能体",
+  "Delivered to agent": "已送达智能体",
   "(tell the agent what to do instead)": "（告诉智能体改用什么方式处理）",
   "1. Accessibility": "1. 辅助功能",
   "2. Screen Recording": "2. 屏幕录制",
