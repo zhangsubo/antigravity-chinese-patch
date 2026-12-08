@@ -2791,3 +2791,269 @@ test('v3.0.10 translates Desktop 2.38.0 API keys, Banked Resets, Approved Sites,
   assert.equal(obDoc.getElementById('ob-btn').textContent, 'Continue with different account');
   obDom.window.close();
 });
+
+test('v3.0.11 translates 2.39.0 onboarding SSO, select plan, settings, user MCP servers, computer live pane, snooze, team agents, fork, status group, and topic routing while protecting user/model data', async () => {
+  const body = `
+    <div data-testid="onboarding-brand-shell">
+      <button data-testid="onboarding-unified-sign-in" title="Continue with Google">Continue with Google</button>
+      <button data-testid="onboarding-enterprise-sso-toggle"><span>Use enterprise SSO</span></button>
+      <p id="sso-desc">Use this option if your administrator has provided you with a Google Cloud <a href="https://cloud.google.com">Workforce Identity Federation</a> URL</p>
+      <label id="sso-lbl">Workforce Identity Federation URL</label>
+      <input data-testid="onboarding-sso-input" value="Settings" placeholder="https://auth.cloud.google/signin/locations/global/workforcePools/..." />
+      <button data-testid="onboarding-sso-submit">Sign in with SSO</button>
+    </div>
+    <div data-testid="select-plan-screen">
+      <h1 id="sp-h1">Select plan</h1>
+      <div data-testid="select-plan-empty">
+        <span id="sp-empty-title">No plan found</span>
+        <span id="sp-empty-desc">No plan found for this account. Antigravity may not be set up or available for your organization yet.</span>
+        <a id="sp-org-link">Get access through my organization</a>
+      </div>
+      <button data-testid="select-plan-other-billing">
+        <span id="sp-other-title">Other plan options</span>
+        <span id="sp-other-sub">I have a Gemini Enterprise plan or a Google Cloud project</span>
+      </button>
+      <div data-testid="select-plan-other-options" role="radiogroup" aria-label="Other plan options">
+        <div><div id="sp-ent-title">Gemini Enterprise</div><div id="sp-ent-desc">Use a Gemini Enterprise license purchased on your own Google Cloud project.</div></div>
+        <div><div id="sp-api-title">Gemini platform API</div><div id="sp-api-desc">Pay only for the tokens you use, billed through Gemini platform API.</div></div>
+      </div>
+    </div>
+    <section aria-label="Settings">
+      <h1>Settings</h1>
+      <nav><button>General</button><button>Application</button><button>Appearance</button></nav>
+      <article>
+        <h2 id="set-cu-h2">Computer Use</h2>
+        <div data-testid="computer-app-policies">
+          <p id="set-cu-sub">Control which apps the agent can use without asking. Terminals, code editors, password managers, and System Settings are always blocked.</p>
+          <span id="set-cu-empty">No saved app permissions.</span>
+          <span id="set-cu-check">Checking app identity…</span>
+        </div>
+        <div data-testid="agent-emotes-setting-row">
+          <span id="emote-lbl">Agent emotes</span>
+          <span id="emote-desc">Play hover and status emotes on agent avatars</span>
+        </div>
+        <div>
+          <span id="hide-acct-lbl">Hide name and email</span>
+          <span id="hide-acct-desc">Hide your name, email, and profile photo from the greeting, settings, and feedback screens.</span>
+        </div>
+        <div data-testid="api-keys-section">
+          <button data-testid="gemini-api-key-relaunch-button">Relaunch</button>
+          <span id="api-relaunch-note">Changes take effect after relaunching Antigravity.</span>
+        </div>
+      </article>
+    </section>
+    <div role="dialog">
+      <h2 id="wt-generic-title">Trust folders in this project?</h2>
+      <div data-testid="workspace-trust-modal">
+        <span data-testid="workspace-trust-folder">/tmp/Settings</span>
+      </div>
+    </div>
+    <div data-testid="user-mcp-servers">
+      <h3 id="mcp-hdr">Your MCP servers</h3>
+      <button data-testid="add-user-mcp-server">Add MCP server</button>
+      <ul>
+        <li data-testid="user-mcp-server-p1">
+          <div>
+            <span id="mcp-name" class="font-medium text-foreground truncate">Settings</span>
+            <span id="mcp-url" class="text-sm text-muted-foreground truncate">https://mcp.example.com/mcp<!-- --> · Connected</span>
+          </div>
+          <button id="mcp-rm">Remove</button>
+        </li>
+      </ul>
+    </div>
+    <div role="dialog">
+      <h2 id="mcp-dlg-title">Add MCP server</h2>
+      <form data-testid="add-user-mcp-server-form">
+        <label id="mcp-f-name">Name<input data-testid="user-mcp-server-name" value="Settings" /></label>
+        <label id="mcp-f-url">Server URL<input data-testid="user-mcp-server-url" /></label>
+        <fieldset><legend id="mcp-f-auth">Authentication</legend>
+          <label id="mcp-f-oauth"><input type="radio" data-testid="user-mcp-server-auth-oauth" />Sign in with OAuth</label>
+          <label id="mcp-f-none"><input type="radio" data-testid="user-mcp-server-auth-none" />None</label>
+        </fieldset>
+        <button data-testid="add-user-mcp-server-cancel">Cancel</button>
+        <button data-testid="add-user-mcp-server-submit">Add</button>
+      </form>
+    </div>
+    <aside aria-label="Sidebar">
+      <button data-testid="conversation-snooze-button" aria-label="Snooze"></button>
+      <button data-testid="new-team-agents-pill" title="2 new agents available" aria-label="2 new agents available"><span>2<!-- --> new</span></button>
+    </aside>
+    <div role="menu">
+      <div data-testid="conversation-snooze-preset-one_hour"><span id="sn-1h">In 1 hour</span></div>
+      <div data-testid="conversation-snooze-preset-tomorrow"><span id="sn-tmr">Tomorrow</span></div>
+    </div>
+    <div data-testid="new-team-agents-popover" aria-label="2 new team agents available">
+      <span id="nta-hdr">2 new team agents available</span>
+      <span id="nta-sub">Choose which agents to show in your sidebar.</span>
+      <button data-testid="new-team-agents-close" aria-label="Close new agents popover"></button>
+      <div data-testid="new-team-agent-row-a1">
+        <span id="nta-agent-name" class="truncate text-compact font-medium text-foreground">Settings</span>
+        <button data-testid="new-team-agent-show-a1">Show</button>
+        <button data-testid="new-team-agent-hide-a1">Hide</button>
+      </div>
+      <button data-testid="new-team-agents-show-all">Show all (<!-- -->2<!-- -->)</button>
+      <button data-testid="new-team-agents-hide-all">Hide all</button>
+    </div>
+    <span data-testid="conversation-hover-card-machine">
+      <span data-testid="conversation-hover-card-machine-name">Settings</span>
+      <span data-testid="conversation-hover-card-machine-offline"> · Offline</span>
+    </span>
+    <button data-testid="instance-selector-show-all">Show all (5)</button>
+    <div data-testid="computer-live-pane" data-agy-agents-pane="">
+      <div role="tablist" aria-label="Computer windows" data-testid="computer-live-window-strip">
+        <button data-testid="computer-live-window-tab">Settings</button>
+      </div>
+      <div data-testid="computer-live-state-idle"><span id="cl-idle">No active computer session</span></div>
+      <div data-testid="computer-live-state-locked"><span id="cl-locked">Screen is locked</span></div>
+      <button data-testid="computer-live-reconnect-button">Reconnect</button>
+    </div>
+    <button data-testid="remote-stream-take-control-button">Take control</button>
+    <button data-testid="computer-subagent-open-live"><span>Starting Computer Use</span></button>
+    <button data-testid="computer-subagent-steps-earlier">Show 3 earlier steps</button>
+    <div data-testid="fork-banner-deleted-parent">
+      <span id="fb-lead">Forked from</span><span id="fb-del">Deleted conversation</span>
+    </div>
+    <div data-testid="forked-parent-deleted">
+      <p id="fpd-title">Original conversation was deleted</p>
+      <p id="fpd-desc">The conversation this was forked from is no longer available.</p>
+      <button id="fpd-btn">Close split view</button>
+    </div>
+    <div data-testid="session-status-group">
+      <button data-testid="session-status-group-toggle" aria-label="Expand 3 earlier updates">
+        <span id="ssg-badge">Status</span>
+        <span id="ssg-cnt">3 earlier updates</span>
+        <span id="ssg-act">Expand</span>
+      </button>
+      <div data-testid="session-status-group-list"><p id="ssg-body">Settings</p></div>
+    </div>
+    <div data-testid="topic-route-strip-checking">
+      <span data-testid="topic-route-checking-label">Checking open threads...</span>
+      <button data-testid="topic-route-create-now">Create new now</button>
+      <button data-testid="topic-route-cancel" aria-label="Cancel routing check">Cancel</button>
+      <p data-testid="topic-route-thought-summary">Settings</p>
+    </div>
+    <div data-testid="topic-route-strip-match" aria-label="Existing thread match">
+      <span id="trm-badge">Existing thread found</span>
+      <span data-testid="topic-route-match-title">Settings</span>
+      <p data-testid="topic-route-match-reason">General</p>
+      <button data-testid="topic-route-create-instead">Create new instead</button>
+    </div>
+    <div data-testid="jetbox-access-blocked-screen">
+      <div id="jab-title">Access restricted</div>
+      <p data-testid="jetbox-access-blocked-message">Settings</p>
+      <button data-testid="jetbox-access-blocked-reload-button">Reload</button>
+      <button data-testid="jetbox-access-blocked-sign-out-button">Sign Out</button>
+    </div>
+    <span data-testid="image-gen-delight-pill">Neon Banana</span>
+    <div data-testid="inline-permission-card">
+      <span data-testid="permission-workflow-header">Settings</span>
+    </div>
+  `;
+  const dom = create(body, 'https://127.0.0.1:12345/onboarding');
+  const d = dom.window.document;
+  const get = (id) => d.getElementById(id);
+
+  assert.equal(d.querySelector('[data-testid="onboarding-unified-sign-in"]').textContent, '通过 Google 继续');
+  assert.equal(d.querySelector('[data-testid="onboarding-unified-sign-in"]').getAttribute('title'), '通过 Google 继续');
+  assert.equal(d.querySelector('[data-testid="onboarding-enterprise-sso-toggle"]').textContent, '使用企业 SSO');
+  assert.equal(get('sso-desc').firstChild.nodeValue.trim(), '如果管理员为您提供了 Google Cloud');
+  assert.equal(d.querySelector('[data-testid="onboarding-sso-input"]').value, 'Settings');
+  assert.equal(d.querySelector('[data-testid="onboarding-sso-submit"]').textContent, '使用 SSO 登录');
+
+  assert.equal(get('sp-h1').textContent, '选择套餐');
+  assert.equal(get('sp-empty-title').textContent, '未找到可用套餐');
+  assert.equal(get('sp-org-link').textContent, '通过组织获取访问权限');
+  assert.equal(get('sp-other-title').textContent, '其他套餐选项');
+  assert.equal(get('sp-other-sub').textContent, '我已有 Gemini Enterprise 套餐或 Google Cloud 项目');
+  assert.equal(get('sp-api-title').textContent, 'Gemini 平台 API');
+
+  assert.equal(get('set-cu-h2').textContent, '电脑操控');
+  assert.equal(get('set-cu-empty').textContent, '暂无已保存的应用权限。');
+  assert.equal(get('set-cu-check').textContent, '正在校验应用身份…');
+  assert.equal(get('emote-lbl').textContent, '智能体表情动画');
+  assert.equal(get('emote-desc').textContent, '在智能体头像上播放悬停与状态表情动画');
+  assert.equal(get('hide-acct-lbl').textContent, '隐藏姓名和邮箱');
+  assert.equal(d.querySelector('[data-testid="gemini-api-key-relaunch-button"]').textContent, '重新启动');
+  assert.equal(get('api-relaunch-note').textContent, '重新启动 Antigravity 后更改生效。');
+  assert.equal(get('wt-generic-title').textContent, '信任此项目中的文件夹？');
+  assert.equal(d.querySelector('[data-testid="workspace-trust-folder"]').textContent, '/tmp/Settings');
+
+  assert.equal(get('mcp-hdr').textContent, '你的 MCP 服务器');
+  assert.equal(d.querySelector('[data-testid="add-user-mcp-server"]').textContent, '添加 MCP 服务器');
+  assert.equal(get('mcp-name').textContent, 'Settings');
+  assert.equal(get('mcp-url').textContent, 'https://mcp.example.com/mcp · 已连接');
+  assert.equal(get('mcp-rm').textContent, '移除');
+  assert.equal(get('mcp-dlg-title').textContent, '添加 MCP 服务器');
+  assert.equal(get('mcp-f-auth').textContent, '身份验证');
+  assert.equal(get('mcp-f-oauth').textContent, '使用 OAuth 登录');
+  assert.equal(d.querySelector('[data-testid="user-mcp-server-name"]').value, 'Settings');
+
+  assert.equal(d.querySelector('[data-testid="conversation-snooze-button"]').getAttribute('aria-label'), '稍后提醒');
+  assert.equal(get('sn-1h').textContent, '1 小时后');
+  assert.equal(get('sn-tmr').textContent, '明天');
+  assert.equal(d.querySelector('[data-testid="new-team-agents-pill"]').textContent, '2 个新增');
+  assert.equal(d.querySelector('[data-testid="new-team-agents-pill"]').getAttribute('aria-label'), '有 2 个新增智能体可用');
+  assert.equal(get('nta-hdr').textContent, '有 2 个新增团队智能体可用');
+  assert.equal(get('nta-sub').textContent, '选择要在侧边栏中显示的智能体。');
+  assert.equal(get('nta-agent-name').textContent, 'Settings');
+  assert.equal(d.querySelector('[data-testid="new-team-agent-show-a1"]').textContent, '显示');
+  assert.equal(d.querySelector('[data-testid="new-team-agent-hide-a1"]').textContent, '隐藏');
+  assert.equal(d.querySelector('[data-testid="new-team-agents-show-all"]').textContent, '全部显示（2）');
+  assert.equal(d.querySelector('[data-testid="new-team-agents-hide-all"]').textContent, '全部隐藏');
+  assert.equal(d.querySelector('[data-testid="conversation-hover-card-machine-name"]').textContent, 'Settings');
+  assert.equal(d.querySelector('[data-testid="conversation-hover-card-machine-offline"]').textContent, ' · 离线');
+  assert.equal(d.querySelector('[data-testid="instance-selector-show-all"]').textContent, '全部显示（5）');
+
+  assert.equal(d.querySelector('[data-testid="computer-live-window-tab"]').textContent, 'Settings');
+  assert.equal(get('cl-idle').textContent, '暂无活跃的电脑操控会话');
+  assert.equal(get('cl-locked').textContent, '屏幕已锁定');
+  assert.equal(d.querySelector('[data-testid="computer-live-reconnect-button"]').textContent, '重新连接');
+  assert.equal(d.querySelector('[data-testid="remote-stream-take-control-button"]').textContent, '接管控制');
+  assert.equal(d.querySelector('[data-testid="computer-subagent-open-live"]').textContent, '正在启动电脑操控');
+  assert.equal(d.querySelector('[data-testid="computer-subagent-steps-earlier"]').textContent, '显示 3 个较早步骤');
+
+  assert.equal(get('fb-lead').textContent, '分支自');
+  assert.equal(get('fb-del').textContent, '已删除的对话');
+  assert.equal(get('fpd-title').textContent, '原始对话已被删除');
+  assert.equal(get('fpd-btn').textContent, '关闭分屏视图');
+
+  assert.equal(get('ssg-badge').textContent, '状态');
+  assert.equal(get('ssg-cnt').textContent, '3 条较早状态更新');
+  assert.equal(get('ssg-act').textContent, '展开');
+  assert.equal(d.querySelector('[data-testid="session-status-group-toggle"]').getAttribute('aria-label'), '展开 3 条较早状态更新');
+  assert.equal(get('ssg-body').textContent, 'Settings');
+
+  assert.equal(d.querySelector('[data-testid="topic-route-checking-label"]').textContent, '正在检查进行中的话题...');
+  assert.equal(d.querySelector('[data-testid="topic-route-create-now"]').textContent, '立即新建话题');
+  assert.equal(d.querySelector('[data-testid="topic-route-cancel"]').getAttribute('aria-label'), '取消话题匹配检查');
+  assert.equal(d.querySelector('[data-testid="topic-route-thought-summary"]').textContent, 'Settings');
+  assert.equal(get('trm-badge').textContent, '找到已有话题');
+  assert.equal(d.querySelector('[data-testid="topic-route-match-title"]').textContent, 'Settings');
+  assert.equal(d.querySelector('[data-testid="topic-route-match-reason"]').textContent, 'General');
+  assert.equal(d.querySelector('[data-testid="topic-route-create-instead"]').textContent, '改为新建话题');
+
+  assert.equal(get('jab-title').textContent, '访问受限');
+  assert.equal(d.querySelector('[data-testid="jetbox-access-blocked-message"]').textContent, 'Settings');
+  assert.equal(d.querySelector('[data-testid="jetbox-access-blocked-reload-button"]').textContent, '重新加载');
+  assert.equal(d.querySelector('[data-testid="jetbox-access-blocked-sign-out-button"]').textContent, '退出登录');
+  assert.equal(d.querySelector('[data-testid="image-gen-delight-pill"]').textContent, 'Neon Banana');
+  assert.equal(d.querySelector('[data-testid="permission-workflow-header"]').textContent, 'Settings');
+
+  // Dynamic mutation test (onboarding SSO toggle expanded dynamically)
+  const dynSso = d.createElement('button');
+  dynSso.setAttribute('data-testid', 'onboarding-sso-submit');
+  dynSso.textContent = 'Sign in with SSO';
+  d.body.appendChild(dynSso);
+  await wait();
+  assert.equal(dynSso.textContent, '使用 SSO 登录');
+
+  // Full restore on disable
+  dom.window.__antigravity_chinese_patch__.setEnabled(false);
+  assert.equal(d.querySelector('[data-testid="onboarding-unified-sign-in"]').textContent, 'Continue with Google');
+  assert.equal(d.querySelector('[data-testid="onboarding-enterprise-sso-toggle"]').textContent, 'Use enterprise SSO');
+  assert.equal(get('mcp-url').textContent, 'https://mcp.example.com/mcp · Connected');
+  assert.equal(d.querySelector('[data-testid="new-team-agents-pill"]').textContent, '2 new');
+  assert.equal(get('ssg-cnt').textContent, '3 earlier updates');
+  assert.equal(dynSso.textContent, 'Sign in with SSO');
+  dom.window.close();
+});

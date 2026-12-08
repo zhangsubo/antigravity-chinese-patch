@@ -39,6 +39,15 @@ export const SKIP_TESTIDS = new Set([
   'workspace-trust-folder', 'live-browser-tab-address',
   'live-browser-tab', 'mobile-back-stack-title',
   'session-message-retry-error',
+  'jetbox-access-blocked-message', 'permission-workflow-header',
+  'conversation-hover-card-machine-name', 'image-gen-delight-pill',
+  'image-gen-delight-msg-tag', 'topic-feed-thread-summary',
+  'topic-feed-thread-last-reply', 'topic-feed-thread-artifact',
+  'topic-route-thought-summary', 'topic-route-error-message',
+  'topic-route-match-reason', 'topic-route-match-title',
+  'agent-remote-session-attachment-file', 'sidebar-agent-row-summary',
+  'session-status-single', 'session-status-group-list',
+  'session-status-latest',
 ]);
 
 export const SKIP_SELECTOR =
@@ -62,7 +71,10 @@ export const SKIP_SELECTOR =
   '[data-testid^="dictation-language-option-"],[data-testid^="dictation-language-pill-"],' +
   '[data-testid="model-selector-plan-locked-item"] > span:first-child,' +
   '[data-testid="computer-app-policies"] span.font-medium > span.truncate,' +
-  '[data-testid="computer-confirmation-card"] div.flex.gap-1\\.5 > span:last-child';
+  '[data-testid="computer-confirmation-card"] div.flex.gap-1\\.5 > span:last-child,' +
+  '[data-testid^="user-mcp-server-"] span.font-medium.truncate,' +
+  '[data-testid^="new-team-agent-row-"] span.truncate.font-medium,' +
+  '[data-testid="computer-live-window-tab"]';
 
 // Model/user data nodes, even when rendered inside a UI popup.
 export const CONTENT =
@@ -203,6 +215,31 @@ export const UI_TARGET_TESTIDS = new Set([
   'seasonal-touches-setting-row', 'holiday-frost-dismiss-button',
   'changed-files-show-more', 'schedule-editor-conversation-mode-hint',
   'automation-command', 'network-secret-description',
+  'onboarding-unified-sign-in', 'onboarding-enterprise-sso-toggle',
+  'onboarding-sso-input', 'onboarding-sso-submit',
+  'select-plan-screen', 'select-plan-other-options', 'select-plan-other-billing',
+  'select-plan-next', 'select-plan-empty', 'select-plan-lookup-error', 'select-plan-lookup-retry',
+  'agent-emotes-setting-row', 'gemini-api-key-relaunch-button',
+  'user-mcp-servers', 'add-user-mcp-server', 'add-user-mcp-server-form',
+  'add-user-mcp-server-submit', 'add-user-mcp-server-cancel',
+  'user-mcp-server-auth-oauth', 'user-mcp-server-auth-none',
+  'computer-live-pane', 'computer-live-state-idle', 'computer-live-state-starting',
+  'computer-live-state-redacted', 'computer-live-state-locked',
+  'computer-live-state-no-preview', 'computer-live-state-error',
+  'computer-live-reconnect-button', 'computer-live-stop-button',
+  'remote-stream-take-control-button', 'computer-subagent-open-live',
+  'computer-subagent-steps-earlier',
+  'conversation-snooze-button', 'conversation-unsnooze-button',
+  'new-team-agents-pill', 'new-team-agents-popover', 'new-team-agents-close',
+  'new-team-agents-show-all', 'new-team-agents-hide-all',
+  'sidebar-agent-hover-card-backlog', 'conversation-hover-card-machine-offline',
+  'instance-selector-show-all',
+  'fork-banner-deleted-parent', 'forked-parent-deleted',
+  'session-message-more-actions', 'session-message-more-actions-menu',
+  'session-message-copy-text', 'session-message-copy-link', 'session-message-quote-reply',
+  'session-optimistic-status', 'session-status-group', 'session-status-group-toggle',
+  'topic-route-strip-checking', 'topic-route-strip-match', 'topic-route-strip-ambiguous',
+  'jetbox-access-blocked-reload-button', 'jetbox-access-blocked-sign-out-button',
 ]);
 
 export const UI_TARGETS_SELECTOR =
@@ -263,7 +300,7 @@ export const settingsNavIds = new Set([
 
 export const supportedSettingsHeadings = [
   'General', 'Application', 'Appearance', 'Browser', 'Approved Sites',
-  'Browser Actuation Permissions', 'Models & Usage', 'Shortcuts', 'Account',
+  'Browser Actuation Permissions', 'Computer Use', 'Models & Usage', 'Shortcuts', 'Account',
   'Provide Feedback', 'Give Feedback', 'Customizations', 'Credentials', 'Notifications',
   'Project 4K', 'Interface Layout', 'Permissions', 'Global Permissions',
   'GitHub Permissions', 'File Permissions', 'Network Permissions',
@@ -274,7 +311,7 @@ export const supportedSettingsHeadings = [
 
 export const fallbackSettingsTexts = new Set([
   'Settings', 'General', 'Application', 'Appearance', 'Browser', 'Approved Sites',
-  'Browser Actuation Permissions', 'Models', 'Conversations', 'Shortcuts',
+  'Browser Actuation Permissions', 'Computer Use', 'Models', 'Conversations', 'Shortcuts',
   'Provide Feedback', 'Give Feedback', 'Account', 'Customizations', 'Credentials',
   'Notifications', 'Project 4K', 'Interface Layout', 'Permissions',
   'Global Permissions', 'GitHub Permissions', 'Tool Permissions', 'Commands Outside Sandbox', 'Plugin permissions', 'Developer', 'Back',
@@ -308,6 +345,8 @@ export const allowedFragments = new Set([
   'Uploading', 'to approve or take over.',
   "You're in control — the agent has stopped. Finish in",
   ', then message the agent if you want it to continue.',
+  'Use this option if your administrator has provided you with a Google Cloud',
+  '· Connected', '· Expired', '· Not signed in', '· Offline',
 ]);
 
 export const navigationLabels = new Set([

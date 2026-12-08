@@ -320,5 +320,14 @@
   "Each run continues this automation’s latest unarchived conversation, or starts one if there is none.": "每次运行将接着此自动化最近一个未归档的对话继续；若不存在则新建对话。",
   "Runs in": "运行方式",
   "No command.": "暂无命令。",
-  "Command": "命令"
+  "Command": "命令",
+  "Your MCP servers": "你的 MCP 服务器",
+  "Add MCP server": "添加 MCP 服务器",
+  "Server URL": "服务器 URL",
+  "Authentication": "身份验证",
+  "Sign in with OAuth": "使用 OAuth 登录",
+  "Connecting...": "正在连接...",
+  "· Connected": "· 已连接",
+  "· Expired": "· 已过期",
+  "· Not signed in": "· 未登录"
 }

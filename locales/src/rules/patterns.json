@@ -646,5 +646,83 @@
     "regex": "^Could not import cookies for (.+)\\.$",
     "flags": "",
     "replacement": "无法导入 $1 的 Cookie。"
+  },
+  {
+    "id": "changes-take-effect-relaunch",
+    "regex": "^Changes take effect after relaunching (.+)\\.$",
+    "flags": "",
+    "replacement": "重新启动 $1 后更改生效。"
+  },
+  {
+    "id": "failed-to-relaunch-app",
+    "regex": "^Failed to relaunch (.+)\\. Please relaunch manually\\.$",
+    "flags": "",
+    "replacement": "无法重新启动 $1，请手动重启。"
+  },
+  {
+    "id": "saved-gemini-api-key-ending",
+    "regex": "^Saved Gemini API key ending in ([A-Za-z0-9_-]+)$",
+    "flags": "",
+    "replacement": "已保存尾号为 $1 的 Gemini API 密钥"
+  },
+  {
+    "id": "show-earlier-steps-count",
+    "regex": "^Show (\\d+) earlier steps$",
+    "flags": "",
+    "replacement": "显示 $1 个较早步骤"
+  },
+  {
+    "id": "new-agents-count-pill",
+    "regex": "^(\\d+) new$",
+    "flags": "",
+    "replacement": "$1 个新增"
+  },
+  {
+    "id": "new-agents-available-count",
+    "regex": "^(\\d+) new agents available$",
+    "flags": "",
+    "replacement": "有 $1 个新增智能体可用"
+  },
+  {
+    "id": "new-team-agents-available-count",
+    "regex": "^(\\d+) new team agents available$",
+    "flags": "",
+    "replacement": "有 $1 个新增团队智能体可用"
+  },
+  {
+    "id": "show-all-count",
+    "regex": "^Show all \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "全部显示（$1）"
+  },
+  {
+    "id": "earlier-status-updates-count",
+    "regex": "^(\\d+) earlier updates$",
+    "flags": "",
+    "replacement": "$1 条较早状态更新"
+  },
+  {
+    "id": "status-updates-count",
+    "regex": "^(\\d+) status updates$",
+    "flags": "",
+    "replacement": "$1 条状态更新"
+  },
+  {
+    "id": "collapse-status-updates-count",
+    "regex": "^Collapse (\\d+) status updates$",
+    "flags": "",
+    "replacement": "收起 $1 条状态更新"
+  },
+  {
+    "id": "expand-earlier-updates-count",
+    "regex": "^Expand (\\d+) earlier updates$",
+    "flags": "",
+    "replacement": "展开 $1 条较早状态更新"
+  },
+  {
+    "id": "expand-status-updates-count",
+    "regex": "^Expand (\\d+) status updates$",
+    "flags": "",
+    "replacement": "展开 $1 条状态更新"
   }
 ]

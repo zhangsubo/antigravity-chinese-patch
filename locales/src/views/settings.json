@@ -478,5 +478,22 @@
   "Seasonal touches": "节日主题装饰",
   "Small holiday details through Jan 1": "持续至 1 月 1 日的节日小装饰",
   "Hide Seasonal Touches": "隐藏节日装饰",
-  "Hide snow": "隐藏雪花特效"
+  "Hide snow": "隐藏雪花特效",
+  "Trust folders in this project?": "信任此项目中的文件夹？",
+  "Computer Use": "电脑操控",
+  "Control which apps the agent can use without asking. Terminals, code editors, password managers, and System Settings are always blocked.": "控制智能体无需询问即可使用的应用。终端、代码编辑器、密码管理器与系统设置始终禁止访问。",
+  "No saved app permissions.": "暂无已保存的应用权限。",
+  "App permissions were reset. Every app asks again.": "应用权限已重置，所有应用都将重新询问。",
+  "Saving your choice": "正在保存你的选择",
+  "Checking app identity…": "正在校验应用身份…",
+  "Waiting for app identity verification": "正在等待应用身份校验",
+  "Could not verify app identity": "无法校验应用身份",
+  "App identity check is taking longer than expected": "应用身份校验耗时超出预期",
+  "Choice already saved": "选择已保存",
+  "Agent emotes": "智能体表情动画",
+  "Play hover and status emotes on agent avatars": "在智能体头像上播放悬停与状态表情动画",
+  "Hide name and email": "隐藏姓名和邮箱",
+  "Hide your name, email, and profile photo from the greeting, settings, and feedback screens.": "在问候语、设置和反馈界面中隐藏你的姓名、邮箱和头像。",
+  "Relaunch": "重新启动",
+  "Relaunching...": "正在重新启动..."
 }

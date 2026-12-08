@@ -1017,15 +1017,27 @@ mod tests {
         b"(count > 0 ? `${count}` : 'No') +\n                    ' agent' +\n                    (count === 1 ? '' : 's') +\n                    ' running'"
     }
 
+    fn fake_tray_bytes_v239() -> &'static [u8] {
+        b"(count > 0 ? `${count}` : 'No') +\n        ' agent' +\n        (count === 1 ? '' : 's') +\n        ' running'"
+    }
+
+    fn fake_tray_bytes_for(version: &str) -> &'static [u8] {
+        if version == "2.39.0" {
+            fake_tray_bytes_v239()
+        } else {
+            fake_tray_bytes()
+        }
+    }
+
     fn test_manifest() -> CompatibilityManifest {
         let mut m = CompatibilityManifest::load_embedded().unwrap();
         let preload_hash = sha256_hex(fake_preload_bytes());
         let main_hash = sha256_hex(fake_main_bytes());
-        let tray_hash = sha256_hex(fake_tray_bytes());
         for ver in [
             "2.22.0", "2.23.0", "2.29.1", "2.31.2", "2.32.1", "2.32.2", "2.33.0", "2.33.1",
-            "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0",
+            "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0", "2.39.0",
         ] {
+            let tray_hash = sha256_hex(fake_tray_bytes_for(ver));
             if let Some(rule) = m.verified_versions.get_mut(ver) {
                 rule.preload_sha256 = preload_hash.clone();
                 if let Some(tp) = rule.text_patches.get_mut("dist/preload.js") {
@@ -1087,7 +1099,7 @@ mod tests {
             ("package.json", &pkg),
             ("dist/preload.js", fake_preload_bytes()),
             ("dist/main.js", fake_main_bytes()),
-            ("dist/tray.js", fake_tray_bytes()),
+            ("dist/tray.js", fake_tray_bytes_for(version)),
             ("asset", b"unchanged"),
         ]);
         fs::write(app.join("Contents/Resources/app.asar"), &asar_bytes).unwrap();
@@ -1103,7 +1115,7 @@ mod tests {
 
         for ver in [
             "2.22.0", "2.23.0", "2.29.1", "2.31.2", "2.32.1", "2.32.2", "2.33.0", "2.33.1",
-            "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0",
+            "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0", "2.39.0",
         ] {
             let (_tmp, root) = canonical_temp_dir();
             let (app, orig_asar) = create_darwin_app(&root, ver);
