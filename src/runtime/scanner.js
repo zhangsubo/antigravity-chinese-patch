@@ -1,9 +1,12 @@
 import { normalizeWhitespace } from '../shared/translator.js';
 import {
-  SKIP,
   CONTENT,
   POPUPS,
-  UI_TARGETS,
+  matchesSkip,
+  hasSkippedAncestor,
+  matchesUiTarget,
+  hasUiTargetAncestor,
+  hasUiTargetDescendant,
   supportedSettingsHeadings,
   fallbackSettingsTexts,
   allowedFragments,
@@ -109,7 +112,7 @@ export function createScanner(translator, options = {}) {
   }
 
   function translatePlaceholder(el) {
-    if (!el || el.parentElement?.closest(SKIP) || protectedContent(el)) return;
+    if (!el || hasSkippedAncestor(el.parentElement) || protectedContent(el)) return;
     const current = el.getAttribute('placeholder');
     if (!current) return;
     const previous = placeholderRecords.get(el);
@@ -147,12 +150,12 @@ export function createScanner(translator, options = {}) {
 
   function translateTree(root, allowPermissionOption = false) {
     if (!root || (root.nodeType === 1 && (protectedContent(root, allowPermissionOption) ||
-      (!root.matches('input,textarea') && root.closest(SKIP))))) return;
+      (!root.matches('input,textarea') && hasSkippedAncestor(root))))) return;
     if (root.nodeType === 1 && translateMultiTextElement(root, allowPermissionOption)) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         if (node.nodeType === 1) {
-          if (node.matches(SKIP + ',' + CONTENT) || translateMultiTextElement(node, allowPermissionOption)) {
+          if (matchesSkip(node) || node.matches(CONTENT) || translateMultiTextElement(node, allowPermissionOption)) {
             return NodeFilter.FILTER_REJECT;
           }
           return NodeFilter.FILTER_SKIP;
@@ -485,10 +488,21 @@ export function createScanner(translator, options = {}) {
       'button[data-testid="gutter-comment-button"],[data-testid="session-delivery-chip"][data-delivery-state="pending"],' +
       '[data-testid="session-delivery-chip"][data-delivery-state="delivered"],' +
       '[data-testid="session-reaction-details-toggle"],[data-testid="session-reaction-overflow"],' +
-      '[data-testid="permissions-default-tag"],[data-testid="session-live-thinking"] > button'
+      '[data-testid="permissions-default-tag"],[data-testid="session-live-thinking"] > button,' +
+      '[data-testid="archived-chat-banner"],[data-testid="session-message-retry"],' +
+      '[data-testid="chat-composer-dictation-finalizing"],[data-testid="chat-composer-dictation-error-dismiss"],' +
+      '[data-testid="context-usage-indicator"],[data-testid="context-usage-panel"],' +
+      '[data-testid="workspace-trust-restricted-banner"],[data-testid="computer-confirmation-card"],' +
+      '[data-testid="computer-stop-all-notice"],[data-testid="voice-call-feedback"],' +
+      '[data-testid="voice-call-feedback-thanks"],[data-testid="changed-files-show-more"]'
     )) {
       translateTree(el);
       translateAttrs(el);
+      for (const sub of el.querySelectorAll('[aria-label],[title]')) translateAttrs(sub);
+    }
+    for (const ta of document.querySelectorAll('[data-testid="voice-call-feedback-text"]')) {
+      translatePlaceholder(ta);
+      translateAttrs(ta);
     }
     for (const trigger of document.querySelectorAll('[data-testid="aux-pane-floating-composer-trigger"]')) {
       for (const span of trigger.querySelectorAll('span')) {
@@ -560,7 +574,8 @@ export function createScanner(translator, options = {}) {
         '[data-testid="automation-instructions-edit"],' +
         '[data-testid="automation-settings-edit"],[data-testid="automation-settings-save"],' +
         '[data-testid="automation-settings-cancel"],[data-testid="automation-runs-all"],' +
-        '[data-testid="schedule-editor-panel"],[data-testid="cloud-trigger-editor-panel"]'
+        '[data-testid="schedule-editor-panel"],[data-testid="cloud-trigger-editor-panel"],' +
+        '[data-testid="automation-command"],[data-testid="schedule-editor-conversation-mode-hint"]'
       )) {
         translateTree(sub);
         translateAttrs(sub);
@@ -651,6 +666,14 @@ export function createScanner(translator, options = {}) {
     for (const el of document.querySelectorAll('[data-testid="browser-loopback-loading-state"]')) {
       translateTree(el);
     }
+    for (const el of document.querySelectorAll(
+      '[data-testid="live-browser-view"],[data-testid="url-security-chrome-import"],' +
+      '[data-testid="holiday-frost-dismiss-button"]'
+    )) {
+      translateTree(el);
+      translateAttrs(el);
+      for (const sub of el.querySelectorAll('[aria-label],[title]')) translateAttrs(sub);
+    }
   }
 
   function scanCustomizationsAndHistory() {
@@ -671,7 +694,12 @@ export function createScanner(translator, options = {}) {
       '[data-testid="marketplace-ranking-label"],[data-testid="customization-new-badge"],' +
       '[data-testid="marketplace-invitation"],[data-testid="plugin-controls-note"],' +
       '[data-testid="plugin-detail-blocked"],[data-testid="plugin-detail-controls-note"],' +
-      '[data-testid="remote-plugin-configure"],[data-testid="customizations-action-error"]'
+      '[data-testid="remote-plugin-configure"],[data-testid="customizations-action-error"],' +
+      '[data-testid="add-skill-button"],[data-testid="upload-all-local-skills-button"],' +
+      '[data-testid="upload-local-skill-button"],[data-testid="uploading-skill-row"],' +
+      '[data-testid="skill-location-icons"],[data-testid="remote-new-conversation-hint"],' +
+      '[data-testid="remote-plugin-contents"],[data-testid="plugins-submenu-error"],' +
+      '[data-testid="plugins-submenu-retry"]'
     )) {
       translateTree(el);
       for (const attrEl of el.querySelectorAll('[aria-label],[title]')) translateAttrs(attrEl);
@@ -713,9 +741,12 @@ export function createScanner(translator, options = {}) {
       '[data-testid="confirm-move-conversation-project"],[data-testid="confirm-delete-conversation"],' +
       '[data-testid="rename-conversation-input"],[data-testid="group-name-input"],' +
       '[data-testid="plugin-permission-revoke-all-modal"],' +
-      '[data-testid="dictation-languages-popover"],[data-testid="credential-modal"],[data-testid="delete-credential-modal"]'
+      '[data-testid="dictation-languages-popover"],[data-testid="credential-modal"],[data-testid="delete-credential-modal"],' +
+      '[data-testid="banked-reset-confirm-modal"],[data-testid="workspace-trust-modal"],' +
+      '[data-testid="dynamic-oauth-ready-modal"],[data-testid="dynamic-oauth-callback-uri-hint"],' +
+      '[data-testid="replace-skill-modal"]'
     )) {
-      const dialog = marker.closest('[role="dialog"],[role="group"]');
+      const dialog = marker.closest('[role="dialog"],[role="group"]') || marker;
       if (dialog) {
         translateTree(dialog);
         for (const el of dialog.querySelectorAll('[aria-label],[title]')) {
@@ -729,7 +760,13 @@ export function createScanner(translator, options = {}) {
     for (const el of document.querySelectorAll(
       '[data-testid="plugin-permissions-allowed"],[data-testid="plugin-permissions-included"],' +
       '[data-testid="plugin-theme-apply"],[data-testid="plugin-detail-added-badge"],' +
-      '[data-testid="credentials-error-banner"],[data-testid="rc-qr-loading-placeholder"]'
+      '[data-testid="credentials-error-banner"],[data-testid="rc-qr-loading-placeholder"],' +
+      '[data-testid="folder-trust-control"],[data-testid="banked-reset-offer-hint"],' +
+      '[data-testid="banked-reset-success-banner"],[data-testid="banked-resets-covered-badge"],' +
+      '[data-testid="model-selector-api-key-note"],[data-testid="model-selector-manage-api-key"],' +
+      '[data-testid="seasonal-touches-setting-row"],[data-testid="api-keys-section"],' +
+      '[data-testid="banked-resets-section"],[data-testid="computer-app-policies"],' +
+      '[data-testid="computer-permissions-relaunch-hint"],[data-testid="network-secret-description"]'
     )) {
       translateTree(el);
       for (const sub of el.querySelectorAll('[aria-label],[title]')) translateAttrs(sub);
@@ -900,6 +937,22 @@ export function createScanner(translator, options = {}) {
         if (sp.children.length === 0 && /^\d+\s+waiting$/.test(originalText(sp))) translateTree(sp);
       }
     }
+    if (location.pathname.startsWith('/onboarding')) {
+      const onboardingSafeTexts = new Set([
+        'There was an unexpected issue setting up your account.',
+        'We apologize for the inconvenience. Please try again later.',
+        'Continue with different account',
+        'Having trouble signing in?',
+        'Sign in again',
+        'Submit Appeal',
+        'Verify',
+      ]);
+      for (const el of document.querySelectorAll('div,p,button,a')) {
+        if (el.children.length === 0 && onboardingSafeTexts.has(originalText(el))) {
+          translateTree(el);
+        }
+      }
+    }
   }
 
   const feedSafeTexts = new Set([
@@ -1027,17 +1080,17 @@ export function createScanner(translator, options = {}) {
       const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
       if (!el) return false;
       const protectedElement = m.type === 'attributes' && el.matches('input,textarea') ? el.parentElement : el;
-      if (protectedElement?.closest(SKIP)) return false;
+      if (hasSkippedAncestor(protectedElement)) return false;
       if (protectedContent(el)) {
         return !!el.closest('[data-testid="ask-question-option-text"]') &&
           isPermissionCard(el.closest('[tabindex="-1"]'));
       }
-      if (el.closest(UI_TARGETS) || isPermissionCard(el.closest('[tabindex="-1"]'))) return true;
+      if (hasUiTargetAncestor(el) || isPermissionCard(el.closest('[tabindex="-1"]'))) return true;
       if (m.type !== 'childList') return false;
       return [...m.addedNodes, ...m.removedNodes].some((node) => {
         if (node.nodeType !== 1 || skippedControl(node) || protectedContent(node)) return false;
-        if (node.matches(UI_TARGETS)) return true;
-        return [...node.querySelectorAll(UI_TARGETS)].some((candidate) =>
+        if (matchesUiTarget(node)) return true;
+        return hasUiTargetDescendant(node, (candidate) =>
           !skippedControl(candidate) && !protectedContent(candidate));
       });
     })) schedule();

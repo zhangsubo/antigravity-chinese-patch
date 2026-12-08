@@ -1,59 +1,68 @@
 import { normalizeWhitespace } from '../shared/translator.js';
 
-export const SKIP =
+export const SKIP_TESTIDS = new Set([
+  'project-selector-item', 'ask-question-option-hover-card', 'sidecar-iframe', 'sidecar-iframe-slot',
+  'automation-name', 'sidecar-project-link', 'automation-instructions-markdown',
+  'automation-instructions-text', 'automation-run', 'sidecar-model-option',
+  'new-sidecar-project', 'new-sidecar-model', 'diff-view-mode-detail',
+  'terminal-tab-surface', 'browser-url-display', 'voice-picker-name',
+  'featured-carousel-headline', 'builtin-browser-download-dir-value', 'gcp-project-combobox-list',
+  'webview-device-chooser-option', 'webview-prompt-message',
+  'webview-download-filename', 'webview-download-open',
+  'url-security-host', 'url-security-origin',
+  'lsp-symbol-hover-card', 'lsp-reference-item', 'csv-scroll-viewport',
+  'coordinator-worker-card', 'coordinator-chat-header', 'resource-link',
+  'ssh-host-project-item', 'project-selector-github-repo-item',
+  'plugins-visibility-option', 'plugin-sidebar-item', 'plugin-sidebar-mcp-app-item',
+  'branch-repo-label', 'branch-option', 'external-link-confirm-uri',
+  'jj-previous-worktree-option', 'step-plan-item',
+  'lsp-hover-signature', 'lsp-hover-body', 'lsp-hover-tags',
+  'plugins-nav-show-item', 'subagent-permission-source', 'permission-app-header',
+  'inline-card-risk',
+  'coordinator-hover-card-title', 'coordinator-hover-card-description',
+  'sidebar-agent-hover-card-title', 'sidebar-agent-hover-card-description',
+  'coordinators-show-item', 'sidebar-wsl-label', 'running-group-title',
+  'inline-card-freeform-answer', 'ask-question-entry-readonly',
+  'plugin-permission-name', 'plugin-permission-default-row',
+  'project-selector-clone-remote-item', 'project-selector-clone-local-item',
+  'sidebar-agents-show-item', 'credential-host-chips',
+  'chat-credential-card-hosts', 'credential-plugin-pill',
+  'agent-remote-session-search-result', 'chat-mention-menu', 'chat-mention-chip',
+  'session-ref-title', 'session-ref-snippet',
+  'session-ref-hover-messages', 'session-speaker-label',
+  'feed-card-body', 'feed-card-plan', 'feed-card-latest-reply',
+  'feed-card-gdoc', 'feed-details-plan-content', 'feed-details-step-plan',
+  'session-reaction-reactor-row', 'session-reaction-tooltip',
+  'session-message-quote-block', 'session-live-thinking-body',
+  'session-live-step',
+  'automation-command-text', 'dynamic-oauth-callback-uri',
+  'workspace-trust-folder', 'live-browser-tab-address',
+  'live-browser-tab', 'mobile-back-stack-title',
+  'session-message-retry-error',
+]);
+
+export const SKIP_SELECTOR =
   'script,style,pre,code,textarea,input,[contenteditable],iframe,webview,' +
   '[data-no-translate],[translate="no"],[data-antigravity-zh-control],[data-agy-zh-control],[data-agy-zh-menu],.monaco-editor,' +
   '[data-sidebar-row-id],[data-tooltip-id$="-name"],[data-testid^="automation-card-"],' +
-  '[data-testid="project-selector-item"],[data-model-base],[data-harness],[data-mention-menu],' +
-  '[data-testid="ask-question-option-hover-card"],[data-testid="sidecar-iframe"],[data-testid="sidecar-iframe-slot"],' +
-  '[data-testid="automation-name"],[data-testid="sidecar-project-link"],[data-testid="automation-instructions-markdown"],' +
-  '[data-testid="automation-instructions-text"],[data-testid="automation-run"],[data-testid="sidecar-model-option"],' +
-  '[data-testid="new-sidecar-project"],[data-testid="new-sidecar-model"],[data-testid="diff-view-mode-detail"],' +
-  '[data-testid="diff-view-mode-option"] + span,[data-testid="terminal-tab-surface"],[data-testid="browser-url-display"],' +
-  '[data-testid="voice-picker-name"],[data-testid="customization-card"] a,[data-testid="customization-card"] .font-medium > button,' +
-  '[data-testid="featured-carousel-headline"],[data-testid^="bundle-card-"] h3,' +
-  '[data-testid="builtin-browser-download-dir-value"],[data-testid="gcp-project-combobox-list"],' +
-  '[data-testid="webview-device-chooser-option"],[data-testid="webview-prompt-message"],' +
-  '[data-testid="webview-download-filename"],[data-testid="webview-download-open"],' +
-  '[data-testid="url-security-host"],[data-testid="url-security-origin"],' +
-  '[data-testid="lsp-symbol-hover-card"],[data-testid="lsp-reference-item"],[data-testid="csv-scroll-viewport"],' +
-  '[data-testid="coordinator-worker-card"],[data-testid="coordinator-chat-header"],' +
-  '[data-testid="permission-download-details"] dd,[data-testid="resource-link"],' +
-  '[data-testid="ssh-host-project-item"],[data-testid="project-selector-github-repo-item"],' +
+  '[data-model-base],[data-harness],[data-mention-menu],' +
+  '[data-testid="diff-view-mode-option"] + span,' +
+  '[data-testid="customization-card"] a,[data-testid="customization-card"] .font-medium > button,' +
+  '[data-testid^="bundle-card-"] h3,[data-testid="permission-download-details"] dd,' +
   '[data-testid^="github-repo-option-"],[data-testid="ssh-connect-host-option"] > span:first-of-type,' +
   '[data-testid="ssh-connect-error"] span.font-mono,[data-testid="ssh-machine-switcher-wsl-distro"] .truncate,' +
-  '[data-testid="plugins-visibility-option"],[data-testid="plugin-sidebar-item"],[data-testid="plugin-sidebar-mcp-app-item"],' +
-  '[data-testid="branch-repo-label"],[data-testid="branch-option"],' +
   '[data-agy-chip],[data-agy-pill],[data-agy-window-label],[data-agy-filter-item]:not(:first-child),' +
   '[data-agy-header] > span.truncate,[data-agy-strip-row] > span.truncate,' +
   '.bg-transparent.min-w-0 > span.truncate[data-tooltip-id],' +
-  '[data-testid="browser-site-data-site"] > div > span:first-of-type,[data-testid="external-link-confirm-uri"],' +
-  '[data-testid="jj-previous-worktree-option"],[data-testid="plugin-source-caution-modal"] span.font-medium.truncate,' +
-  '[data-testid="bundle-detail"] h1,[data-testid="step-plan-item"],' +
-  '[data-testid="lsp-hover-signature"],[data-testid="lsp-hover-body"],[data-testid="lsp-hover-tags"],' +
-  '[data-testid="plugins-nav-show-item"],[data-testid="orchestrator-picker-row"] > span:first-child,' +
-  '[data-testid="subagent-permission-source"],[data-testid="permission-app-header"],' +
-  '[data-testid="inline-card-details"] dd,[data-testid="inline-card-risk"],' +
-  '[data-testid^="inline-card-option-"],' +
-  '[data-testid="coordinator-hover-card-title"],[data-testid="coordinator-hover-card-description"],' +
-  '[data-testid="sidebar-agent-hover-card-title"],[data-testid="sidebar-agent-hover-card-description"],' +
-  '[data-testid="coordinators-show-item"],[data-testid="sidebar-wsl-label"],[data-testid="running-group-title"],' +
+  '[data-testid="browser-site-data-site"] > div > span:first-of-type,' +
+  '[data-testid="plugin-source-caution-modal"] span.font-medium.truncate,' +
+  '[data-testid="bundle-detail"] h1,[data-testid="orchestrator-picker-row"] > span:first-child,' +
+  '[data-testid="inline-card-details"] dd,[data-testid^="inline-card-option-"],' +
   '[data-testid="permission-trigger-command"] span.font-mono,' +
-  '[data-testid="inline-card-freeform-answer"],[data-testid="ask-question-entry-readonly"],' +
-  '[data-testid="plugin-permission-name"],[data-testid="plugin-permission-default-row"],' +
   '[data-testid^="dictation-language-option-"],[data-testid^="dictation-language-pill-"],' +
-  '[data-testid="project-selector-clone-remote-item"],[data-testid="project-selector-clone-local-item"],' +
-  '[data-testid="sidebar-agents-show-item"],[data-testid="credential-host-chips"],' +
-  '[data-testid="chat-credential-card-hosts"],[data-testid="credential-plugin-pill"],' +
-  '[data-testid="agent-remote-session-search-result"],[data-testid="chat-mention-menu"],[data-testid="chat-mention-chip"],' +
-  '[data-testid="session-ref-title"],[data-testid="session-ref-snippet"],' +
-  '[data-testid="session-ref-hover-messages"],[data-testid="session-speaker-label"],' +
-  '[data-testid="feed-card-body"],[data-testid="feed-card-plan"],[data-testid="feed-card-latest-reply"],' +
-  '[data-testid="feed-card-gdoc"],[data-testid="feed-details-plan-content"],[data-testid="feed-details-step-plan"],' +
   '[data-testid="model-selector-plan-locked-item"] > span:first-child,' +
-  '[data-testid="session-reaction-reactor-row"],[data-testid="session-reaction-tooltip"],' +
-  '[data-testid="session-message-quote-block"],[data-testid="session-live-thinking-body"],' +
-  '[data-testid="session-live-step"]';
+  '[data-testid="computer-app-policies"] span.font-medium > span.truncate,' +
+  '[data-testid="computer-confirmation-card"] div.flex.gap-1\\.5 > span:last-child';
 
 // Model/user data nodes, even when rendered inside a UI popup.
 export const CONTENT =
@@ -61,122 +70,189 @@ export const CONTENT =
   '[data-testid="planner-response-text"],[data-testid="progress-update-response-text"],[data-bubble-side="agent"],' +
   '[data-testid="user-message-content"],[data-testid="side-question-followup-user"],[data-testid="voice-transcript-summary"],' +
   '[data-testid="markdown-code-block-preview"],[data-testid="background-task-command"],' +
-  '[data-testid="setup-script-output"],[data-testid="browser-subagent-thinking"],[data-testid="comment-card-text"]';
+  '[data-testid="setup-script-output"],[data-testid="browser-subagent-thinking"],[data-testid="comment-card-text"],' +
+  '[data-testid="computer-confirmation-agent"] > div:last-child';
 
 export const POPUPS =
   '.z-\\[6000\\],[role="menu"],[data-select-popup],[data-popover-popup],' +
   '[data-hover-card-popup],[role="tooltip"]';
 
-export const UI_TARGETS =
+export const UI_TARGET_TESTIDS = new Set([
+  'project-selector-trigger', 'agent-input-box', 'cleared-step-notice',
+  'interaction-skip-button', 'interaction-continue-button',
+  'permission-details-toggle', 'permission-target-editor',
+  'permission-download-details', 'ask-question-writein',
+  'ask-question-progress', 'thinking-collapsible-trigger',
+  'artifact-card-split-button', 'open-in-new-window-action',
+  'overview-panel', 'cloud-triggers-view',
+  'trigger-InlineCreator', 'automation-detail-view',
+  'new-sidecar-modal', 'sidecars-view',
+  'automation-detail-page', 'sidecar-detail',
+  'bottom-terminal-panel', 'bottom-terminal-panel-title',
+  'bottom-terminal-panel-starting', 'bottom-terminal-panel-empty',
+  'terminal-tab-connecting', 'terminal-password-warning',
+  'diff-view-mode-trigger', 'diff-view-mode-option',
+  'builtin-browser-reload', 'browser-url-input',
+  'webview-download-show-in-folder', 'webview-download-cancel',
+  'webview-download-remove', 'webview-downloads-close',
+  'conversation-telemetry-icon-button', 'conversation-telemetry-indicator',
+  'voice-picker', 'customizations-search',
+  'customizations-marketplace', 'customizations-installed', 'plugins-tabs',
+  'selection-quote-button', 'selection-btw-button',
+  'selection-comment-button', 'selection-popup-quote-button', 'selection-code-search-button',
+  'comment-box', 'comment-card',
+  'side-question-panel', 'confirm-delete-side-question',
+  'create-coordinator-submit', 'coordinator-settings-save',
+  'new-coordinator-button', 'coordinator-section-header',
+  'file-tree-filter-input', 'file-tree-filter-empty', 'file-tree-vcs-dot',
+  'csv-file-viewer', 'lsp-peek-references-close',
+  'url-security-indicator', 'browser-cert-interstitial',
+  'builtin-browser-caa-open-external', 'onboarding-auth-code-panel',
+  'automation-model-unavailable',
+  'computer-permissions-card', 'ssh-connect-dialog',
+  'ssh-machine-switcher', 'ssh-host-label',
+  'permissions-selector-trigger', 'provider-resource-filter',
+  'google-drive-connect-view', 'setup-script-save-button',
+  'setup-script-validate-button', 'setup-script-status',
+  'setup-script-copy-button', 'plugins-section-header',
+  'plugins-visibility-trigger', 'webview-url-bar-draft-capsule', 'webview-url-bar-downloads',
+  'side-panel-new-tab-button', 'side-panel-pending-terminal-tab', 'agent-browser-cross-window-banner',
+  'file-tree-filter-error', 'model-selector-refresh',
+  'onboarding-switch-to-auth-code', 'onboarding-brand-shell',
+  'project-folder-selection-step', 'cloud-resource-disclosure-modal',
+  'title-menu-bar', 'title-menu-bar-item', 'title-menu-bar-option',
+  'browsing-data-row', 'browser-site-data-dialog', 'browser-clear-data-confirm',
+  'browser-loopback-loading-state', 'external-link-confirm-modal',
+  'plugin-source-caution-modal', 'command-hook-warning',
+  'jj-worktree-selector-trigger', 'jj-worktree-menu', 'jj-previous-worktrees-menu',
+  'bundles-page', 'bundle-detail', 'marketplace-bundles-banner',
+  'side-question-insert-to-main', 'jetbox-access-blocked-screen',
+  'ssh-sign-in-subtitle', 'toolbar-text-selection-button',
+  'toolbar-fit-mode-button', 'toolbar-overflow-trigger',
+  'post-onboarding-terms-body', 'post-onboarding-welcome-modal',
+  'home-greeting',
+  'customize-sidebar-button', 'customize-sidebar-modal',
+  'filter-sort-button', 'plugins-nav-more-button',
+  'plugin-sidebar-more-button', 'conversation-row-draft',
+  'marketplace-filter-button', 'marketplace-filter-menu',
+  'marketplace-ranking-label', 'customization-new-badge',
+  'model-selector-effort-header', 'model-selector-effort-info',
+  'model-selector-orchestrator', 'load-more-status-pill',
+  'suggested-action-row-cloud-env-setup', 'suggested-action-dismiss-cloud-env-setup',
+  'terminal-selection-popup-quote-button', 'terminal-selection-popup-side-question-button',
+  'vcs-commit-message', 'vcs-commit-submit',
+  'coordinator-worker-stop', 'inline-permission-card',
+  'inline-card',
+  'app-logo-menu-trigger', 'app-logo-menu',
+  'custom-window-controls', 'window-control-minimize',
+  'window-control-maximize', 'window-control-close',
+  'customize-sidebar-menu', 'coordinators-more-button', 'new-agent-menu',
+  'conversation-resolve-button', 'confirm-move-conversation-project',
+  'confirm-delete-conversation', 'rename-conversation-input', 'group-name-input',
+  'coordinator-hover-card', 'sidebar-agent-hover-card',
+  'inline-card-settled-label', 'inline-card-freeform-input', 'inline-card-freeform-submit',
+  'permission-trigger-command', 'plugin-grant-card',
+  'plugin-permission-revoke-all-modal', 'plugin-permissions-allowed',
+  'plugin-permissions-included', 'plugin-permissions-row',
+  'plugin-theme-apply', 'plugin-detail-added-badge',
+  'voice-settings-dictation-languages', 'dictation-languages-popover',
+  'project-selector-new-remote-project', 'project-selector-ssh-host-search',
+  'load-older-messages-button', 'load-newer-status', 'hidden-slice-loading',
+  'queued-messages-status', 'queued-messages-card',
+  'orchestrator-picker-default',
+  'app-logo-menu-file-submenu', 'app-logo-menu-zoom-submenu',
+  'settings-search-input', 'settings-search-empty', 'settings-search-results',
+  'credential-modal', 'delete-credential-modal',
+  'credentials-error-banner', 'chat-credential-card',
+  'feeds-view', 'feed-caught-up', 'feed-details', 'feed-reply',
+  'model-selector-plan-footer', 'model-selector-plan-locked-group', 'model-quota-panel',
+  'aux-pane-floating-composer', 'agent-remote-session-search',
+  'agents-visibility-search', 'agents-hide-non-admin-btn', 'agents-show-all-btn',
+  'marketplace-invitation', 'plugin-controls-note',
+  'plugin-detail-blocked', 'plugin-detail-controls-note',
+  'remote-plugin-configure', 'customizations-action-error',
+  'overview-panel-overview-card',
+  'chat-composer-attachments-disabled-notice', 'chat-composer-error', 'chat-composer-retry',
+  'session-ref-hover-popover', 'session-card-delivery-error', 'session-card-retry',
+  'rc-qr-loading-placeholder',
+  'remote-automation-chat-card', 'remote-automation-chat-setup',
+  'cloud-trigger-detail-edit-in-chat',
+  'composer-connectors-browse', 'composer-connectors-manage',
+  'session-copy-thread-link',
+  'session-reaction-details-toggle', 'session-reaction-overflow',
+  'permissions-default-tag',
+  'api-keys-section', 'gemini-api-key-row', 'models-quota-section',
+  'banked-resets-section', 'banked-reset-confirm-modal', 'banked-reset-offer-hint',
+  'banked-reset-success-banner', 'banked-resets-covered-badge',
+  'model-selector-api-key-note', 'model-selector-manage-api-key',
+  'computer-app-policies', 'computer-confirmation-card',
+  'computer-stop-all-notice', 'computer-permissions-relaunch-hint',
+  'context-usage-indicator', 'context-usage-panel',
+  'archived-chat-banner', 'session-message-retry',
+  'chat-composer-dictation-finalizing', 'chat-composer-dictation-error-dismiss',
+  'voice-call-feedback', 'voice-call-feedback-thanks', 'voice-call-feedback-details',
+  'workspace-trust-restricted-banner', 'workspace-trust-modal', 'folder-trust-control',
+  'live-browser-view', 'live-browser-session-reset',
+  'url-security-chrome-import', 'browser-site-data-open-chrome-import',
+  'dynamic-oauth-ready-modal', 'dynamic-oauth-callback-uri-hint',
+  'replace-skill-modal', 'add-skill-button',
+  'upload-all-local-skills-button', 'upload-local-skill-button',
+  'uploading-skill-row', 'skill-location-icons',
+  'plugins-submenu-error', 'plugins-submenu-retry',
+  'remote-new-conversation-hint', 'remote-plugin-contents',
+  'seasonal-touches-setting-row', 'holiday-frost-dismiss-button',
+  'changed-files-show-more', 'schedule-editor-conversation-mode-hint',
+  'automation-command', 'network-secret-description',
+]);
+
+export const UI_TARGETS_SELECTOR =
   POPUPS + ',[aria-label="Sidebar"],[aria-label="Settings"],[role="dialog"],h1,' +
-  '[data-testid="project-selector-trigger"],[data-testid="agent-input-box"],p.pointer-events-none,' +
-  '.files-changed-header,[data-testid="cleared-step-notice"],.flex-wrap,.proceed-button,' +
+  'p.pointer-events-none,.files-changed-header,.flex-wrap,.proceed-button,' +
   'button > span.whitespace-nowrap,button[aria-label],span.font-medium.text-sm,' +
-  '[data-testid="interaction-skip-button"],[data-testid="interaction-continue-button"],' +
-  '[data-testid="permission-details-toggle"],[data-testid="permission-target-editor"],' +
-  '[data-testid="permission-download-details"],[data-testid="ask-question-writein"],' +
-  '[data-testid="ask-question-progress"],[data-testid="thinking-collapsible-trigger"],' +
-  '[data-testid="artifact-card-split-button"],[data-testid="open-in-new-window-action"],' +
-  '[data-testid="overview-panel"],[data-testid="cloud-triggers-view"],' +
-  '[data-testid="trigger-InlineCreator"],[data-testid="automation-detail-view"],' +
-  '[data-testid="new-sidecar-modal"],[data-testid="sidecars-view"],' +
-  '[data-testid="automation-detail-page"],[data-testid="sidecar-detail"],' +
-  '[data-testid="bottom-terminal-panel"],[data-testid="bottom-terminal-panel-title"],' +
-  '[data-testid="bottom-terminal-panel-starting"],[data-testid="bottom-terminal-panel-empty"],' +
-  '[data-testid="terminal-tab-connecting"],[data-testid="terminal-password-warning"],' +
-  '[data-testid="diff-view-mode-trigger"],[data-testid="diff-view-mode-option"],' +
-  '[data-testid="builtin-browser-reload"],[data-testid="browser-url-input"],' +
-  '[data-testid="webview-download-show-in-folder"],[data-testid="webview-download-cancel"],' +
-  '[data-testid="webview-download-remove"],[data-testid="webview-downloads-close"],' +
-  '[data-testid="conversation-telemetry-icon-button"],[data-testid="conversation-telemetry-indicator"],' +
-  '[data-testid="voice-picker"],[data-testid="customizations-search"],' +
-  '[data-testid="customizations-marketplace"],[data-testid="customizations-installed"],[data-testid="plugins-tabs"],' +
-  '[data-testid="selection-quote-button"],[data-testid="selection-btw-button"],' +
-  '[data-testid="selection-comment-button"],[data-testid="selection-popup-quote-button"],[data-testid="selection-code-search-button"],' +
-  '[data-testid="comment-box"],[data-testid="comment-card"],' +
-  '[data-testid="side-question-panel"],[data-testid="confirm-delete-side-question"],' +
-  '[data-testid="create-coordinator-submit"],[data-testid="coordinator-settings-save"],' +
-  '[data-testid="new-coordinator-button"],[data-testid="coordinator-section-header"],' +
-  '[data-testid="file-tree-filter-input"],[data-testid="file-tree-filter-empty"],[data-testid="file-tree-vcs-dot"],' +
-  '[data-testid="csv-file-viewer"],[data-testid="lsp-peek-references-close"],' +
-  '[data-testid="url-security-indicator"],[data-testid="browser-cert-interstitial"],' +
-  '[data-testid="builtin-browser-caa-open-external"],[data-testid="onboarding-auth-code-panel"],' +
-  '[data-testid="automation-model-unavailable"],' +
-  '[data-testid="computer-permissions-card"],[data-testid="ssh-connect-dialog"],' +
-  '[data-testid="ssh-machine-switcher"],[data-testid="ssh-host-label"],' +
-  '[data-testid="permissions-selector-trigger"],[data-testid="provider-resource-filter"],' +
-  '[data-testid="google-drive-connect-view"],[data-testid="setup-script-save-button"],' +
-  '[data-testid="setup-script-validate-button"],[data-testid="setup-script-status"],' +
-  '[data-testid="setup-script-copy-button"],[data-testid="plugins-section-header"],' +
-  '[data-testid="plugins-visibility-trigger"],[data-testid="webview-url-bar-draft-capsule"],[data-testid="webview-url-bar-downloads"],' +
-  '[data-testid="side-panel-new-tab-button"],[data-testid="side-panel-pending-terminal-tab"],[data-testid="agent-browser-cross-window-banner"],' +
-  '[data-testid="file-tree-filter-error"],[data-testid="model-selector-refresh"],' +
-  '[data-testid="onboarding-switch-to-auth-code"],[data-testid="onboarding-brand-shell"],[data-agy-agents-pane],' +
-  '[data-testid="project-folder-selection-step"],[data-testid="cloud-resource-disclosure-modal"],' +
-  '[data-testid="title-menu-bar"],[data-testid="title-menu-bar-item"],[data-testid="title-menu-bar-option"],' +
-  '[data-testid="browsing-data-row"],[data-testid="browser-site-data-dialog"],[data-testid="browser-clear-data-confirm"],' +
-  '[data-testid="browser-loopback-loading-state"],[data-testid="external-link-confirm-modal"],' +
-  '[data-testid="plugin-source-caution-modal"],[data-testid="command-hook-warning"],' +
-  '[data-testid="jj-worktree-selector-trigger"],[data-testid="jj-worktree-menu"],[data-testid="jj-previous-worktrees-menu"],' +
-  '[data-testid="bundles-page"],[data-testid="bundle-detail"],[data-testid="marketplace-bundles-banner"],' +
-  '[data-testid="side-question-insert-to-main"],[data-testid="jetbox-access-blocked-screen"],' +
-  '[data-testid="ssh-sign-in-subtitle"],[data-testid="toolbar-text-selection-button"],' +
-  '[data-testid="toolbar-fit-mode-button"],[data-testid="toolbar-overflow-trigger"],' +
-  '[data-testid="post-onboarding-terms-body"],[data-testid="post-onboarding-welcome-modal"],' +
-  '[data-testid="home-greeting"],' +
-  '[data-testid="customize-sidebar-button"],[data-testid="customize-sidebar-modal"],' +
-  '[data-testid="filter-sort-button"],[data-testid="plugins-nav-more-button"],' +
-  '[data-testid="plugin-sidebar-more-button"],[data-testid="conversation-row-draft"],' +
-  '[data-testid="marketplace-filter-button"],[data-testid="marketplace-filter-menu"],' +
-  '[data-testid="marketplace-ranking-label"],[data-testid="customization-new-badge"],' +
-  '[data-testid="model-selector-effort-header"],[data-testid="model-selector-effort-info"],' +
-  '[data-testid="model-selector-orchestrator"],[data-testid="load-more-status-pill"],' +
-  '[data-testid="suggested-action-row-cloud-env-setup"],[data-testid="suggested-action-dismiss-cloud-env-setup"],' +
-  '[data-testid="terminal-selection-popup-quote-button"],[data-testid="terminal-selection-popup-side-question-button"],' +
-  '[data-testid="vcs-commit-message"],[data-testid="vcs-commit-submit"],' +
-  '[data-testid="coordinator-worker-stop"],[data-testid="inline-permission-card"],' +
-  '[data-testid="inline-card"],' +
-  '[data-testid="app-logo-menu-trigger"],[data-testid="app-logo-menu"],' +
-  '[data-testid="custom-window-controls"],[data-testid="window-control-minimize"],' +
-  '[data-testid="window-control-maximize"],[data-testid="window-control-close"],' +
-  '[data-testid="customize-sidebar-menu"],[data-testid="coordinators-more-button"],[data-testid="new-agent-menu"],' +
-  '[data-testid="conversation-resolve-button"],[data-testid="confirm-move-conversation-project"],' +
-  '[data-testid="confirm-delete-conversation"],[data-testid="rename-conversation-input"],[data-testid="group-name-input"],' +
-  '[data-testid="coordinator-hover-card"],[data-testid="sidebar-agent-hover-card"],' +
-  '[data-testid="inline-card-settled-label"],[data-testid="inline-card-freeform-input"],[data-testid="inline-card-freeform-submit"],' +
-  '[data-testid="permission-trigger-command"],[data-testid="plugin-grant-card"],' +
-  '[data-testid="plugin-permission-revoke-all-modal"],[data-testid="plugin-permissions-allowed"],' +
-  '[data-testid="plugin-permissions-included"],[data-testid="plugin-permissions-row"],' +
-  '[data-testid="plugin-theme-apply"],[data-testid="plugin-detail-added-badge"],' +
-  '[data-testid="voice-settings-dictation-languages"],[data-testid="dictation-languages-popover"],' +
-  '[data-testid="project-selector-new-remote-project"],[data-testid="project-selector-ssh-host-search"],' +
-  '[data-testid="load-older-messages-button"],[data-testid="load-newer-status"],[data-testid="hidden-slice-loading"],' +
-  '[data-testid="queued-messages-status"],[data-testid="queued-messages-card"],' +
-  '[data-testid="orchestrator-picker-default"],' +
-  '[data-testid="app-logo-menu-file-submenu"],[data-testid="app-logo-menu-zoom-submenu"],' +
-  '[data-testid="settings-search-input"],[data-testid="settings-search-empty"],[data-testid="settings-search-results"],' +
-  '[data-testid="credential-modal"],[data-testid="delete-credential-modal"],' +
-  '[data-testid="credentials-error-banner"],[data-testid="chat-credential-card"],' +
-  '[data-testid="feeds-view"],[data-testid="feed-caught-up"],[data-testid="feed-details"],[data-testid="feed-reply"],' +
-  '[data-testid="model-selector-plan-footer"],[data-testid="model-selector-plan-locked-group"],[data-testid="model-quota-panel"],' +
-  '[data-testid="aux-pane-floating-composer"],[data-testid="agent-remote-session-search"],' +
-  '[data-testid="agents-visibility-search"],[data-testid="agents-hide-non-admin-btn"],[data-testid="agents-show-all-btn"],' +
-  '[data-testid="marketplace-invitation"],[data-testid="plugin-controls-note"],' +
-  '[data-testid="plugin-detail-blocked"],[data-testid="plugin-detail-controls-note"],' +
-  '[data-testid="remote-plugin-configure"],[data-testid="customizations-action-error"],' +
-  '[data-testid="overview-panel-overview-card"],' +
-  '[data-testid="chat-composer-attachments-disabled-notice"],[data-testid="chat-composer-error"],[data-testid="chat-composer-retry"],' +
-  '[data-testid="session-ref-hover-popover"],[data-testid="session-card-delivery-error"],[data-testid="session-card-retry"],' +
-  '[data-testid="rc-qr-loading-placeholder"],' +
-  '[data-testid="remote-automation-chat-card"],[data-testid="remote-automation-chat-setup"],' +
-  '[data-testid="cloud-trigger-detail-edit-in-chat"],' +
-  '[data-testid="composer-connectors-browse"],[data-testid="composer-connectors-manage"],' +
-  '[data-testid="session-copy-thread-link"],' +
+  '[data-agy-agents-pane],' +
   'button[data-testid="gutter-comment-button"],[data-testid="session-delivery-chip"][data-delivery-state="pending"],' +
   '[data-testid="session-delivery-chip"][data-delivery-state="delivered"],' +
-  '[data-testid="session-reaction-details-toggle"],[data-testid="session-reaction-overflow"],' +
-  '[data-testid="permissions-default-tag"],' +
   'input[placeholder="Search conversations..."]';
+
+export function matchesSkip(el) {
+  if (!el || el.nodeType !== 1) return false;
+  const tid = el.getAttribute('data-testid');
+  return (tid !== null && SKIP_TESTIDS.has(tid)) || el.matches(SKIP_SELECTOR);
+}
+
+export function hasSkippedAncestor(el) {
+  for (let cur = el; cur; cur = cur.parentElement) {
+    const tid = cur.getAttribute('data-testid');
+    if (tid !== null && SKIP_TESTIDS.has(tid)) return true;
+  }
+  return Boolean(el?.closest(SKIP_SELECTOR));
+}
+
+export function matchesUiTarget(el) {
+  if (!el || el.nodeType !== 1) return false;
+  const tid = el.getAttribute('data-testid');
+  return (tid !== null && UI_TARGET_TESTIDS.has(tid)) || el.matches(UI_TARGETS_SELECTOR);
+}
+
+export function hasUiTargetAncestor(el) {
+  for (let cur = el; cur; cur = cur.parentElement) {
+    const tid = cur.getAttribute('data-testid');
+    if (tid !== null && UI_TARGET_TESTIDS.has(tid)) return true;
+  }
+  return Boolean(el?.closest(UI_TARGETS_SELECTOR));
+}
+
+export function hasUiTargetDescendant(root, isAllowedCandidate) {
+  for (const candidate of root.querySelectorAll('[data-testid]')) {
+    if (UI_TARGET_TESTIDS.has(candidate.getAttribute('data-testid')) && isAllowedCandidate(candidate)) {
+      return true;
+    }
+  }
+  for (const candidate of root.querySelectorAll(UI_TARGETS_SELECTOR)) {
+    if (isAllowedCandidate(candidate)) return true;
+  }
+  return false;
+}
 
 export const settingsNavIds = new Set([
   'General', 'App', 'Appearance', 'Browser', 'Project 4K',
@@ -186,7 +262,7 @@ export const settingsNavIds = new Set([
 ]);
 
 export const supportedSettingsHeadings = [
-  'General', 'Application', 'Appearance', 'Browser',
+  'General', 'Application', 'Appearance', 'Browser', 'Approved Sites',
   'Browser Actuation Permissions', 'Models & Usage', 'Shortcuts', 'Account',
   'Provide Feedback', 'Give Feedback', 'Customizations', 'Credentials', 'Notifications',
   'Project 4K', 'Interface Layout', 'Permissions', 'Global Permissions',
@@ -197,7 +273,7 @@ export const supportedSettingsHeadings = [
 ];
 
 export const fallbackSettingsTexts = new Set([
-  'Settings', 'General', 'Application', 'Appearance', 'Browser',
+  'Settings', 'General', 'Application', 'Appearance', 'Browser', 'Approved Sites',
   'Browser Actuation Permissions', 'Models', 'Conversations', 'Shortcuts',
   'Provide Feedback', 'Give Feedback', 'Account', 'Customizations', 'Credentials',
   'Notifications', 'Project 4K', 'Interface Layout', 'Permissions',
@@ -223,6 +299,15 @@ export const allowedFragments = new Set([
   "Couldn't connect to", 'No hosts in', 'yet. Type one above.',
   'Always open', 'links without asking',
   'Inspect live bindings or record custom key chords filtered to', 'commands.',
+  'Add', 'This will restore your', 'back to 100% using your',
+  'soonest-expiring banked reset', 'banked reset', 'You will have', '). You will have',
+  'no banked resets', 'remaining afterwards.', 'You have', '— use it now to restore 100%.',
+  'Chrome blocked cookie access while running. Open',
+  'in Chrome, turn on remote debugging, then try again.',
+  'A personal skill named', 'already exists. Replace it with the selected folder?',
+  'Uploading', 'to approve or take over.',
+  "You're in control — the agent has stopped. Finish in",
+  ', then message the agent if you want it to continue.',
 ]);
 
 export const navigationLabels = new Set([
@@ -305,6 +390,8 @@ export const automationSafeTexts = new Set([
   'No automations matching your search', 'No scheduled tasks matching your search',
   'Back to Automations', 'Back to Scheduled Tasks', 'Loading runs…',
   'This sidecar failed to start.',
+  'Same conversation each run', 'New conversation each run',
+  'Runs in', 'No command.', 'Command',
 ]);
 
 export function createGuards(state) {
@@ -320,7 +407,7 @@ export function createGuards(state) {
 
   function protectedNode(node, allowPermissionOption = false) {
     const element = node.nodeType === 1 ? node : node.parentElement;
-    if (!element || element.closest(SKIP) || protectedContent(element, allowPermissionOption)) return true;
+    if (!element || hasSkippedAncestor(element) || protectedContent(element, allowPermissionOption)) return true;
     if (element.closest('[data-agy-header] > button:first-of-type')) return true;
     const sshConfigName = element.closest('[data-testid="ssh-config-file-name"]');
     if (sshConfigName && state.originalText(sshConfigName) !== '~/.ssh/config (default)') return true;
@@ -338,7 +425,7 @@ export function createGuards(state) {
   }
 
   function skippedControl(el) {
-    return el.matches('input,textarea') ? el.parentElement?.closest(SKIP) : el.closest(SKIP);
+    return el.matches('input,textarea') ? hasSkippedAncestor(el.parentElement) : hasSkippedAncestor(el);
   }
 
   function buttonLeadLabel(btn) {
@@ -349,7 +436,7 @@ export function createGuards(state) {
   }
 
   function isPermissionCard(card) {
-    if (!card || card.closest(SKIP) || protectedContent(card)) return false;
+    if (!card || hasSkippedAncestor(card) || protectedContent(card)) return false;
     const header = card.querySelector('[data-testid="ask-question-header-text"]');
     const input = card.querySelector('[data-testid="ask-question-writein"]');
     if (![header, input].every((el) => el?.closest('[tabindex="-1"]') === card)) return false;

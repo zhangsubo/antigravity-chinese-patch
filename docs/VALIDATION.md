@@ -1,5 +1,63 @@
 # 验证记录
 
+## 2026-12-05 ~ 2026-12-08 · Desktop 2.38.0 / agy-zh 3.0.10（macOS arm64、Linux x64 与 Windows 11 x64 三平台桌面实测通过）
+
+### 1. 测试环境、包指纹与本地离线门禁
+- **分支 / 工作区**：`compat/antigravity-2.38.0-auto`（等待主人人工验收合并，未合并 `main`、未推送、未发布）。
+- **目标发行版**：官方 **Antigravity Desktop `2.38.0-4725664708952064`**。
+  - 跨平台 `resources/app.asar` SHA-256（Linux x64 / macOS arm64 / macOS x64 / Windows x64 / Windows arm64 五个构建逐字节一致，`7,237,899` bytes）：`2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`
+  - Linux x64 `Antigravity.tar.gz`（`215,710,606` bytes）：`7e4ab69b1e5074faf438ec66916bc5a1ece3405447fe1d3815b20ebdee4fe07b`；主程序 `antigravity`：`3ba9114b7fbaafaf548f72c5d1bc86b7dc81098a85361784359c2c1199625bfc`（Electron fuses `101100011`）
+  - macOS arm64 `Antigravity.zip`（`218,014,139` bytes）：`36e2d952cba680c392f54c69485202ebd25336c8e7a86e9e62467cc645611c07`；`Antigravity.dmg`（`244,076,025` bytes）：`2091a419f4fc84fb253001cf16a791ce063c9a1029ac0a94e2b4635b38bcff81`；macOS x64 `Antigravity.zip`（`226,168,490` bytes）：`bf782af49b365139c6216e593ce0a9464f94a26fc8689316bd09ce39e0109812`；`Info.plist` `ElectronAsarIntegrity`（arm64 与 x64 一致）：`92a0ab6af5f7fad773bfa66990fdcf2fd9c480573214d2f9a3e9b1c56928f69b`
+  - Windows x64 `Antigravity-x64.exe`（`173,276,120` bytes）：`4f083e3856f7f4741baa797a355bac443ba4207e9d4b87ec8fae424842098d5d`；解包 `Antigravity.exe`（`246,610,072` bytes）：`a2cfe25aa124735d61eade534e78968863bb1608849c533ba51e673c28cd148b`（Electron fuses `101100011`）
+  - Windows arm64 `Antigravity-arm64.exe`（`163,642,456` bytes）：`78f5abb8b141074c466bc36b3b99009c06e91323108c79ff651cae6238410aa9`；解包 `Antigravity.exe`（`226,916,504` bytes）：`50cb0a04af9fd0d83b11999a67fa29098916e8aabbd1ca52a3621efa31ac34bd`（Electron fuses `101100011`）
+  - 6 个目标 Electron 脚本 SHA-256（24 条核心/可选替换规则全部精确唯一命中）：
+    - `dist/preload.js`（`56,133` bytes）：`abd8d90687c5a680a4e7955b766720be6413ca9847d8aee7dbb8ba83fbcb83d9`
+    - `dist/main.js`（`40,928` bytes）：`3c9e29d53d8c9d9b89a212a415e99aa424a3edb9472a3ad2b13ab5a1b81e8fce`
+    - `dist/tray.js`（`5,436` bytes）：`1ac8513d6ee3d8af94269227ec982509b2884ef1b021017dd34ae158a64b8fa2`
+    - `dist/cablev2.js`（`82,064` bytes）：`9587de6e9ad895e6cccfee05f89cc094c3f3a789c86d62515ecf86bf05dbce33`
+    - `dist/menu.js`（`14,885` bytes）：`724dc8d6363560785a779a32d1347422fb141b1c06f9af9ed7cbe5e97370af4d`
+    - `dist/updater.js`（`16,059` bytes）：`6f8dbba51f45894e06903f9a030ff6c292df6563573750fc1f777bed4238a429`
+  - 内置 `swarm_board.html`（`17,577` bytes，SHA-256 `212e8efc0472ae91537c919fb503490c7bcd4a9e18a28dad80602f7a9cfd72fb`）与 2.37.0 一致；内嵌 Web UI `/main.js`（`13,801,621` bytes）SHA-256 `5c455c02c5337713c3985d452f9b6bf7a476c07af6baf57f826097d41ea4dbd3`。
+- **产物与离线测试**（`node tools/build-payloads.mjs` / `npm test` / `npm run build`）：
+  - 主词库：**2,799** 条精确词条 + **108** 条动态规则；Swarm 词库：**156** 条专用精确词条 + **11** 条规则；`desktopFingerprint: "3.0.10-234f0493e15a"`，`bundleFingerprint: "3.0.10-1a00a1cd929b"`；内置 `payload_sha256`：`e2465aaa6fb2ebff90656b6b6fa5916bcf753bee6c758efb75cdda0b8fe5cb87`。
+  - **JS DOM / Swarm / 维护脚本 / 漂移测试**：macOS / Linux **51 / 51** 通过、Windows **52 / 52** 通过；**Rust 单测 (`cargo test`)**：**32 / 32** 通过（涵盖 2.38.0 三平台精确匹配与 `is_native_ui_tested` 断言：`Darwin: true`、`Linux: true`、`Win32: true`）。
+  - **漂移检测 (`tools/drift-detector.mjs`)**：扫描 2.38.0 `app.asar`（`201` 文件 / `384` 候选 / `4` 精确命中 / `falsePositiveCount: 0`）与内嵌 Web UI `/main.js`（`9,688` 候选 / `2,008` 精确 + `6` 规则命中 / `falsePositiveCount: 0`）。
+  - **三平台解包离线 `agy-zh doctor --app ...`**：Linux（`native_ui_tested: true`）、macOS（`native_ui_tested: true`）、Windows（`native_ui_tested: true`）均退出码 `0`，报告 `version: "2.38.0"`、`compatibility_mode: "verified"`、`main_swarm_hook: true` 与 `12 core + 12 optional = 24` 锚点命中。
+
+### 2. Linux x64 真实桌面实测结果（Instabox `box-57bcb3` · Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）
+- **环境说明与数据保护**：历史记录中的 `box-856891` 当前为 `Paused`（免费配额 1 台运行中限制），经 `instabox ls` 核实当前在线且获授权的目标为 `box-57bcb3`（Debian 13 x86_64、XFCE、`Xvnc :1`、`DISPLAY=:1`）。测试全程在独立目录 `/data/workspace/ag-2.38.0-auto-test/` 执行，未触碰既有 `/data/workspace/ag-2.38.0-test/`（含已存在的 `signed-in-profile` 与运行中 PID `585008`）。测试前将 `/opt/Antigravity`（原 `2.37.0`，`app.asar` SHA-256 `7781b2aa00300902a2a3e2e5f6722eedc32216c290f426b47b767c7ce8c08e5f`）完整备份，测试结束后逐字节还原并清理所有临时 profile 与测试进程。
+- **远程构建与单测**：同步源码至 `/data/workspace/ag-2.38.0-auto-test/patch`，执行 `npm ci --ignore-scripts`（退出码 `0`）、`npm test`（51 JS + 32 Rust 全通过，退出码 `0`）与 `npm run build`（`agy-zh 3.0.10`，退出码 `0`）。
+- **静态 ASAR 补丁全生命周期**（`/opt/Antigravity`，独立临时配置 `/tmp/ag-2.38.0-auto-static-profile`，端口 `41238`）：
+  1. `agy-zh doctor`（免 `--app` 自动探测 `/opt/Antigravity`）：退出码 `0`，`version: "2.38.0"`，`compatibility_mode: "verified"`，`patched: false`，`native_ui_tested: true`。
+  2. 非 root `./target/release/agy-zh install`：退出码 `1`（权限保护拦截 `Insufficient permissions to modify /opt`）。
+  3. `sudo ./target/release/agy-zh install`：退出码 `0`，`patched: true`，补丁后 `app.asar` SHA-256 `b1590b5be5c56775271ac5446a5f77872aa60c45c48b795a5eadb2c620ba740b`；安装后 `doctor` 退出码 `0`。
+  4. 在 `DISPLAY=:1` 启动 `/opt/Antigravity/antigravity`（`xwininfo` 确认 X11 窗口与渲染可见）：登录引导页初始为中文（`欢迎使用 Antigravity！` / `通过 Google 继续` / `使用企业账号` / `登录遇到问题？`、悬浮球 `中文 · 开`）；点击 `[data-agy-zh-control]` 切至英文（`中文 · 关`，`Welcome to Antigravity! / Continue with Google / Use Business Account / Having trouble signing in?`）；再次点击切回中文（`中文 · 开`）。
+  5. 运行态保护：`sudo ./target/release/agy-zh restore`（运行中）：退出码 `1`（`Quit Antigravity completely before patching or restoring, then retry`）。
+  6. 彻底退出并重启 `/opt/Antigravity/antigravity`：重启后持续保持中文状态（`欢迎使用 Antigravity！`、悬浮球 `中文 · 开`）。
+  7. 彻底退出后 `sudo ./target/release/agy-zh restore`：退出码 `0`，`/opt/Antigravity/resources/app.asar` 逐字节恢复原版 2.38.0 SHA-256 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`，备份与状态文件移除，还原后 `doctor` 退出码 `0`（`patched: false`）。
+- **动态 CDP 模式与 `.desktop` 快捷方式**（`/data/workspace/ag-2.38.0-auto-test/Antigravity-x64`，独立临时配置 `/tmp/ag-2.38.0-auto-dynamic-profile`，端口 `41178`）：
+  1. 启动原版 2.38.0 后执行 `agy-zh run --app ... --port 41178`（退出码 `0`，`pid: 599729`）与 `agy-zh doctor --app ...`（退出码 `0`，`patched: false`，`cdp_daemon_running: true`，`cdp_endpoint_reachable: true`）。
+  2. 验证 `window.__antigravity_chinese_patch__`（`apiVersion: "3.0.10"`、`apiMode: "cdp"`、`enabled: true`、`中文 · 开`）以及中英文双向实时切换（`中文 · 关` ↔ `中文 · 开`）。
+  3. 执行 `agy-zh stop`（退出码 `0`，`doctor` 确认 `cdp_daemon_running: false`）；重新 `agy-zh run --app ... --port 41178`（退出码 `0`，`pid: 599807`），随后关闭客户端，守护进程在约 `1s` 内自动退出（`doctor` 退出码 `0`，`cdp_daemon_running: false`）。
+  4. 隔离 `XDG_DATA_HOME=/tmp/ag-2.38.0-auto-xdg` 执行 `agy-zh shortcut --app ...`（退出码 `0`，生成 `antigravity-zh.desktop`）与 `agy-zh shortcut --remove`（退出码 `0`，已移除），并核验 `Antigravity-x64/resources/app.asar` 全程保持原版 SHA-256 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`。
+- **测试环境恢复与未触发项说明**：
+  - `box-57bcb3:/opt/Antigravity` 已完整还原为测试前原 `2.37.0`（SHA-256 `7781b2aa00300902a2a3e2e5f6722eedc32216c290f426b47b767c7ce8c08e5f`），无残留本次测试进程，且原有 `/data/workspace/ag-2.38.0-test/` 与 PID `585008` 保持原样（日志：`cleanup-and-restore.log`）。
+  - 因本次授权测试不新增或自动获取登录凭据，`box-57bcb3` 隔离测试 profile 无已登录账号态，因此 **Linux 已登录工作区 2.38.0 新页面（API Keys / Banked Resets / Approved Sites / Computer Use / Workspace Trust / Live Browser）及内置 Swarm iframe 未在 Linux 实机登录态触发**（已通过 51 项 JSDOM 自动化回归测试覆盖）。
+- **关键证据路径**（远端 `box-57bcb3:/data/workspace/ag-2.38.0-auto-test/evidence-2.38.0/`）：
+  - 日志：`npm-ci-2.38.0.log`、`tests-2.38.0.log`、`build-2.38.0.log`、`opt-backup-before.txt`、`official-tar-sha256.txt`、`sha256-before.txt`、`static-install.log`、`static-app.log`、`static-window-1.log`、`static-toggle-and-guard.log`、`static-app-restart.log`、`static-window-2.log`、`static-restart-and-restore.log`、`dynamic-sha256-before.txt`、`dynamic-app.log`、`dynamic-window.log`、`dynamic-run.log`、`dynamic-ui-verify.log`、`dynamic-stop-rerun.log`、`cleanup-and-restore.log`
+  - 截图：`linux-2.38.0-static-zh-1.png`、`linux-2.38.0-static-en.png`、`linux-2.38.0-static-zh-2.png`、`linux-2.38.0-static-restart-zh.png`、`linux-2.38.0-dynamic-zh.png`、`linux-2.38.0-dynamic-en.png`、`linux-2.38.0-dynamic-zh-2.png`（全部 7 张已拉取至本地 `/tmp/ag-2.38.0-screenshots/` 并逐张目视核验）。
+
+### 3. macOS arm64 本机真机实测结果（`/Applications/Antigravity.app`）
+- **单测与构建**：`npm test` 与 `npm run build` 全部通过（JS **51 / 51** + Rust `cargo test` **32 / 32**），成功构建 `target/release/agy-zh`（`3.0.10`）。
+- **`doctor` 锚点校验**：`platform: "darwin"`、`version: "2.38.0"`、`compatibility_mode: "verified"`、`native_ui_tested: true`、`main_swarm_hook: true`、24 条规则（12 条核心 + 12 条可选）全命中；原版 `app.asar` SHA-256 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`。
+- **CDP 动态挂载模式**：独立临时配置目录配合端口 `53238` 启动，执行 `agy-zh run --port 53238`（退出码 `0`），`doctor` 确认 `patched: false`、`cdp_daemon_running: true`、`cdp_endpoint_reachable: true`；主界面（`apiVersion: "3.0.10"`、`apiMode: "cdp"`、`apiFingerprint: "3.0.10-234f0493e15a"`）与内置 Swarm iframe（`plugin://swarm--swarm_board-*`，`概览 / 看板 / 成员 / 关系图 / 原始数据`）均正常汉化且双向实时切换（`中文 · 开` ↔ `中文 · 关` ↔ `中文 · 开`）正常、全程零 JS/控制台报错；`agy-zh stop` 退出码 `0`，重新挂载并退出客户端后守护自动退出，原版 `app.asar` SHA-256 保持未修改。
+- **静态 ASAR 模式与签名完整性恢复**：缺省参数执行 `agy-zh install` 被确认护栏拦截（退出码 `1`）；`agy-zh install --acknowledge-signature-change --allow-local-library-loading` 安装退出码 `0`，补丁后 `app.asar` SHA-256 `b1590b5be5c56775271ac5446a5f77872aa60c45c48b795a5eadb2c620ba740b`（与 Linux 逐字节一致）；独立临时配置启动核验主界面（`apiVersion: "3.0.10"`、`apiMode: "static"`）与内置 Swarm iframe（`version: "3.0.10"`）双向实时切换正常、全程零 JS/控制台报错，运行态 `agy-zh restore` 被正确拦截（退出码 `1`），彻底退出重启后持续保持 `中文 · 开` 与 Swarm 汉化；彻底退出后执行 `agy-zh restore`（退出码 `0`）逐字节恢复原版 `app.asar`（`2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`），`codesign --verify --deep --strict` 与 `spctl --assess --type execute` 全部通过并恢复 `Authority=Developer ID Application: Google LLC (EQHXZ8M8AV)`（`source=Notarized Developer ID`），无残留备份、进程或守护。
+
+### 4. Windows 11 x64 实机验证（2026-12-08，bobo / `10.0.26300.0`）
+- **二进制核验与离线门禁**：本机 `C:\Users\zhang\AppData\Local\Programs\Antigravity`（官方 `2.38.0`）原版 `Antigravity.exe` SHA-256 `a2cfe25aa124735d61eade534e78968863bb1608849c533ba51e673c28cd148b`，原版 `resources\app.asar` SHA-256 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`；`npm.cmd run test:js`（**52 / 52**）与 `cargo test`（**32 / 32**）全通过；`drift-detector` 全量扫描 `app.asar`（`201` 文件 / `384` 候选 / `4` 精确命中 / `0` 误报）与 Web UI `https://127.0.0.1:62496/main.js`（`13,801,621` 字节，SHA-256 `5c455c02c5337713c3985d452f9b6bf7a476c07af6baf57f826097d41ea4dbd3`：`9,688` 候选 / `2,008` 精确 + `6` 规则命中 / `0` 误报）；`agy-zh doctor` 报告 `compatibility_mode: "verified"`、`native_ui_tested: true`、`main_swarm_hook: true` 与 `24` 条锚点全命中，未信任自定义词典拦截返回退出码 `1`。
+- **静态补丁全周期**：`install`（`patch_generation: "v3"`）后 `app.asar` SHA-256 为 `b1590b5be5c56775271ac5446a5f77872aa60c45c48b795a5eadb2c620ba740b`（与 macOS / Linux 逐字节一致）；在 `https://127.0.0.1:53029/`（`Electron Isolated Context`，`version: "3.0.10"`、`mode: "static"`）核验已登录主工作区（`工作区 / 视图 / 窗口 / 新建对话 / 自动化 / 插件（Plugins） / 设置 / 你好，张璋，今天我们要构建什么？ / 隐藏雪花特效 / 编排器（Orchestrator） / 极速模式（Turbo）`）及条款弹窗（`开始使用前的最后一步…`）正常汉化，双向中英文切换（`中文 · 开` ↔ `中文 · 关` ↔ `中文 · 开`）通过且 `0` 运行期 JS 异常；运行期 `restore` 被安全拦截（退出码 `1`）；端口 `45282` 重启保持 `中文 · 开`；退出后 `restore` 无损还原 `app.asar` 与 `Antigravity.exe` 至原版哈希并清理备份与状态文件。
+- **快捷方式、CDP 动态模式与维护脚本**：无调试端口运行时 `agy-zh run` 被拦截（退出码 `1`）；`agy-zh run --port 45283` `420ms` 启动（`pid: 6520`）、重复调用返回 `already_running`、`doctor` 报告 `cdp_daemon_running: true`、`cdp_endpoint_reachable: true`、`patched: false`；CDP 模式下 `window.__antigravity_chinese_patch__`（`version: "3.0.10"`、`mode: "cdp"`、`fingerprint: "3.0.10-234f0493e15a"`）双向切换（`中文 · 开` ↔ `中文 · 关` ↔ `中文 · 开`）通过且 `0` 运行期 JS 异常；`stop` 后 `doctor` 归零，重新挂载（`pid: 30252`）并退出客户端后守护进程 `8569ms` 内自动退出；沙盒内 COM `.lnk` 创建/回读（`WindowStyle: 7`、`Arguments: run --app ...`、`IconLocation: Antigravity.exe,0`）/删除通过；沙盒内 `agy-zh-manage.cmd -InstallDir ... -From ... -NoPath -Yes` 与 `-Status -Yes` 退出码 `0`；最终原版 `app.asar` 哈希维持 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`。`native_ui_tested_platforms` 已纳入 `win32`（`native_ui_tested: true`）。
+
 ## 2026-12-04 · Desktop 2.38.0（macOS arm64 与 Linux x64，未发布源码）
 
 - 在本机 `/Applications/Antigravity.app` 验证。原版 `app.asar` 为 7,237,899 字节，SHA-256 为 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`。6 个脚本的 24 条替换均唯一命中，含 Passkey 原生弹窗挂载点；手机配对流程未实测。

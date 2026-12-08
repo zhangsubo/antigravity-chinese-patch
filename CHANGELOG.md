@@ -1,9 +1,13 @@
 # 更新日志
 
-## 未发布
+## [3.0.10] - 2026-12-08
 
-- 为 macOS arm64 与 Linux x64 上的 Desktop 2.38.0 登记精确指纹，启用菜单、托盘、更新器和 Passkey 弹窗等 24 条替换规则。Windows 的 2.38.0 继续使用通用锚点。
-- 补充消息等待投递、已送达状态、行内评论和工具栏“更多”提示的汉化。主界面精确词条增至 2,585 条。
+- 新增 Antigravity Desktop **2.38.0**（Build `2.38.0-4725664708952064`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,237,899` 字节，SHA-256 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`；适配 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/menu.js`、`dist/updater.js` 共 24 条精确替换规则，移除 Windows 回退标记；通用 `anchor_rules` 同步纳入 `dist/cablev2.js` Passkey 弹窗可选锚点）。
+- 全面适配 Desktop 2.38.0 新增 Web 界面与防误译边界保护（主界面精确词条由 2,585 条增至 **2,799 条**，动态规则由 87 条增至 **108 条**；Swarm 面板保持 **156 条**精确词条 + **11 条**规则）：
+  - **设置中心**：新增「API 密钥（API Keys）」（`api-keys-settings-*`、`create-api-key-modal`、`delete-api-key-modal`、`key-created-modal`，严格保护密钥名称与密钥值）、「储备重置（Banked Resets）」（`banked-resets-*`、`use-banked-reset-modal`）、「已批准网站（Approved Sites）」与 Chrome Cookie 导入（`url-security-*`、`url-security-chrome-import-*`，严格保护域名与来源地址）、「电脑操作：应用权限（Computer use: app permissions）」（`computer-use-permissions-section`，保护 macOS 应用原名）与「节日点缀（Seasonal touches）」（`seasonal-touches-toggle`）；
+  - **工作区与面板**：新增「文件夹信任（Workspace Trust）」（`folder-trust-control`）、「实时浏览器（Live Browser）」（`live-browser-panel-*`，保护会话标题与 URL）、动态 OAuth 客户端注册弹窗（`oauth-client-registration-modal`，保护服务与客户端标识）、技能上传/替换冲突弹窗（`skills-upload-dropzone`、`skill-conflict-modal`，保护技能名称）、上下文窗口进度条（`ctx-tok`）、已归档对话横幅（`archived-chat-banner`）、语音通话反馈卡片（`voice-feedback-card`）、电脑操作内联确认卡（`computer-use-confirmation-card`，保护应用原名）、自动化命令标识（`automation-command`）以及 `/onboarding` 启动错误屏（严格保护后端原始错误诊断文本）；
+  - 保留并补全消息等待投递、已送达状态、行内评论与工具栏「更多」提示词条。
+- macOS arm64（本机 `/Applications/Antigravity.app`）、Linux x64（Instabox `box-57bcb3`，Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）与 Windows 11 x64（`bobo` / `10.0.26300.0`，`C:\Users\zhang\AppData\Local\Programs\Antigravity`）均已完成 `2.38.0` 静态补丁全生命周期（`doctor` / 权限与确认参数拦截 / `install` / UI 与内置 Swarm iframe 中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 无损还原及 macOS `codesign` 与 `spctl` 公证恢复、Windows `.lnk` 与 `agy-zh-manage.cmd` 验证）与 `agy-zh run` 动态守护模式（`run` / `doctor` / 中英文双向实时切换 / `stop` / 客户端退出后自动退出）真实桌面实测；`2.38.0` 的 `native_ui_tested_platforms` 启用全三平台 `["darwin", "linux", "win32"]`（`native_ui_tested: true`）。
 
 ## [3.0.9] - 2026-12-02
 
