@@ -664,8 +664,8 @@
       "platforms": ["darwin", "linux", "win32"],
       "preload_sha256": "abd8d90687c5a680a4e7955b766720be6413ca9847d8aee7dbb8ba83fbcb83d9",
       "entry": "dist/preload.js",
-      "native_ui_tested": false,
-      "native_ui_tested_platforms": ["darwin", "linux"],
+      "native_ui_tested": true,
+      "native_ui_tested_platforms": ["darwin", "linux", "win32"],
       "main_swarm_hook": true,
       "text_patches": {
         "dist/preload.js": {
@@ -752,6 +752,9 @@
           "(count > 0 ? `${count}` : 'No') +\n                    ' agent' +\n                    (count === 1 ? '' : 's') +\n                    ' running'",
           "(count > 0 ? `${count} 个智能体正在运行` : '暂无运行中的智能体')"
         ]
+      ],
+      "dist/cablev2.js": [
+        ["const html = buildCableQrModalHtml(rpId, qrSvg);", "const html = buildCableQrModalHtml(rpId, qrSvg);\n    win.webContents.once('did-finish-load', () => electron_1.app.emit('agy-zh-passkey-sheet', win, validParent));"]
       ],
       "dist/menu.js": [
         ["label: 'New Window',", "label: '新建窗口',"],
