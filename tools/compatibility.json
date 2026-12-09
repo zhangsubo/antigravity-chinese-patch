@@ -727,8 +727,8 @@
       "platforms": ["darwin", "linux", "win32"],
       "preload_sha256": "6edfb708539bc6fcf06ac5547b4639fde69a34cd4685bb84e1ff754b7e307774",
       "entry": "dist/preload.js",
-      "native_ui_tested": false,
-      "native_ui_tested_platforms": ["darwin", "linux"],
+      "native_ui_tested": true,
+      "native_ui_tested_platforms": ["darwin", "linux", "win32"],
       "main_swarm_hook": true,
       "text_patches": {
         "dist/preload.js": {

@@ -2858,6 +2858,7 @@
     "e.g., main or refs/heads/main": "例如：main 或 refs/heads/main",
     "e.g., npm test": "例如：npm test",
     "example: source ~/.jetski_shell_setup": "示例：source ~/.jetski_shell_setup",
+    "hide snow": "隐藏雪花特效",
     "in Chrome, turn on remote debugging, then try again.": "，开启远程调试后再重试。",
     "in the top left.": "搜索对话。",
     "in these conversations": "这些对话）",

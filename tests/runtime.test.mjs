@@ -2679,7 +2679,7 @@ test('v3.0.10 translates Desktop 2.38.0 API keys, Banked Resets, Approved Sites,
       </div>
       <span data-testid="schedule-editor-conversation-mode-hint">Each run continues this automation’s latest unarchived conversation, or starts one if there is none.</span>
     </div>
-    <button data-testid="holiday-frost-dismiss-button" aria-label="Hide Seasonal Touches">Hide snow</button>
+    <button data-testid="holiday-frost-dismiss-button" aria-label="Hide Seasonal Touches"><span>hide snow</span></button>
   `);
   const d = dom.window.document;
   const get = (id) => d.getElementById(id);
@@ -2770,6 +2770,7 @@ test('v3.0.10 translates Desktop 2.38.0 API keys, Banked Resets, Approved Sites,
   assert.equal(d.querySelector('[data-testid="workspace-trust-banner-text"]').textContent, 'This project is in Restricted Mode');
   assert.equal(get('ctx-tok').textContent, '12k of 128k tokens');
   assert.equal(dynWrap.querySelector('h2').textContent, 'Replace Skill');
+  assert.equal(d.querySelector('[data-testid="holiday-frost-dismiss-button"]').textContent, 'hide snow');
   dom.window.close();
 
   // Onboarding error screen protects raw backend error while translating heading and buttons

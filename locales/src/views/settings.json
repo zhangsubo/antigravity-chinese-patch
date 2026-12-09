@@ -479,6 +479,7 @@
   "Small holiday details through Jan 1": "持续至 1 月 1 日的节日小装饰",
   "Hide Seasonal Touches": "隐藏节日装饰",
   "Hide snow": "隐藏雪花特效",
+  "hide snow": "隐藏雪花特效",
   "Trust folders in this project?": "信任此项目中的文件夹？",
   "Computer Use": "电脑操控",
   "Control which apps the agent can use without asking. Terminals, code editors, password managers, and System Settings are always blocked.": "控制智能体无需询问即可使用的应用。终端、代码编辑器、密码管理器与系统设置始终禁止访问。",
