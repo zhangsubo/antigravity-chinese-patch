@@ -1,6 +1,6 @@
 # 验证记录
 
-## 2026-12-09 · Desktop 2.39.0 / agy-zh 3.0.11（Linux x64 桌面实测通过；macOS 与 Windows 待主人手工测试验收）
+## 2026-12-09 · Desktop 2.39.0 / agy-zh 3.0.11（macOS arm64 与 Linux x64 桌面实测通过；Windows 待主人手工测试验收）
 
 ### 1. 测试环境、包指纹与本地离线门禁
 - **分支 / 工作区**：`compat/antigravity-2.39.0-auto`（等待主人人工验收合并，未合并 `main`、未推送、未发布）。
@@ -21,10 +21,10 @@
     - `dist/updater.js`（`16,059` bytes）：`6f8dbba51f45894e06903f9a030ff6c292df6563573750fc1f777bed4238a429`（7 条可选）
   - 内置 `swarm_board.html`（`17,577` bytes，SHA-256 `212e8efc0472ae91537c919fb503490c7bcd4a9e18a28dad80602f7a9cfd72fb`）与 2.38.0 一致；内嵌 Web UI `/main.js`（`14,302,368` bytes）SHA-256 `e7d4992fa2388334a410049d29fc81c5bde46bfb22c9da3bbec53568c87b51a0`。
 - **产物与离线测试**（`node tools/build-payloads.mjs` / `npm test` / `npm run build`）：
-  - 主词库：**2,898** 条精确词条 + **121** 条动态规则；Swarm 词库：**156** 条专用精确词条 + **11** 条规则；`desktopFingerprint: "3.0.11-37e8195bff5a"`，`bundleFingerprint: "3.0.11-95df5beed476"`；内置 `payload_sha256`：`21170c3b8540f32b41d449344c93b0916f954557de41447f92a6e92d0fe9b63e`。
-  - **JS DOM / Swarm / 维护脚本 / 漂移测试**：**52 / 52** 通过；**Rust 单测 (`cargo test`)**：**32 / 32** 通过（涵盖 2.39.0 三平台精确匹配、8 空格 `dist/tray.js` 安装与还原循环、及 `is_native_ui_tested` 断言：`Linux: true`、`Darwin: false`、`Win32: false`）。
+  - 主词库：**2,898** 条精确词条 + **121** 条动态规则；Swarm 词库：**156** 条专用精确词条 + **11** 条规则；`desktopFingerprint: "3.0.11-37e8195bff5a"`，`bundleFingerprint: "3.0.11-95df5beed476"`；内置 `payload_sha256`：`449fbc16db52d918deee77bebe1f0d56203d09eef3e7bcd88576b20c84e2121f`。
+  - **JS DOM / Swarm / 维护脚本 / 漂移测试**：**52 / 52** 通过；**Rust 单测 (`cargo test`)**：**32 / 32** 通过（涵盖 2.39.0 三平台精确匹配、8 空格 `dist/tray.js` 安装与还原循环、及 `is_native_ui_tested` 断言：`Darwin: true`、`Linux: true`、`Win32: false`）。
   - **漂移检测 (`tools/drift-detector.mjs`)**：扫描 2.39.0 `app.asar`（`202` 文件 / `399` 候选 / `4` 精确命中 / `falsePositiveCount: 0`）与内嵌 Web UI `/main.js`（`10,328` 候选 / `2,095` 精确 + `5` 规则命中 / `falsePositiveCount: 0`）。
-  - **三平台解包离线 `agy-zh doctor --app ...`**：Linux（`native_ui_tested: true`）、macOS（`native_ui_tested: false`）、Windows（`native_ui_tested: false`）均退出码 `0`，报告 `version: "2.39.0"`、`compatibility_mode: "verified"`、`main_swarm_hook: true` 与 `12 core + 19 optional = 31` 锚点全命中（零跳过）。
+  - **三平台解包离线 `agy-zh doctor --app ...`**：Linux（`native_ui_tested: true`）、macOS（`native_ui_tested: true`）、Windows（`native_ui_tested: false`）均退出码 `0`，报告 `version: "2.39.0"`、`compatibility_mode: "verified"`、`main_swarm_hook: true` 与 `12 core + 19 optional = 31` 锚点全命中（零跳过）。
 
 ### 2. Linux x64 真实桌面实测结果（Instabox `box-57bcb3` · Debian GNU/Linux 13 trixie x86_64 · XFCE · `DISPLAY=:1`）
 - **环境说明与数据保护**：历史记录中的 `box-856891` 在当前账号下已不存在，经 `instabox ls --json` 核实当前唯一在线且获授权的目标为 `box-57bcb3`（`id: m_agqwojjpcufor6mhpejglugygq`，Debian GNU/Linux 13 x86_64、XFCE、`Xvnc :1`、`DISPLAY=:1`）。测试全程在独立目录 `/data/workspace/ag-2.39.0-auto-test/` 执行，未触碰既有 `/data/workspace/ag-2.38.0-test/`（含 `signed-in-profile` 与运行中 `PID 585008`）。测试前将 `/opt/Antigravity`（原 `2.38.0`，`app.asar` SHA-256 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`）原子重命名备份，测试结束后逐字节还原并清理所有临时 profile 与测试进程。
@@ -49,9 +49,14 @@
   - 日志：`npm-ci-2.39.0.log`、`tests-2.39.0.log`、`build-2.39.0.log`、`opt-backup-before.txt`、`official-tar-sha256.txt`、`sha256-before.txt`、`static-install.log`、`static-app.log`、`static-window-1.log`、`static-toggle-and-guard.log`、`static-app-restart.log`、`static-window-2.log`、`static-restart-and-restore.log`、`dynamic-sha256-before.txt`、`dynamic-app.log`、`dynamic-window.log`、`dynamic-run.log`、`dynamic-ui-verify.log`、`dynamic-stop-rerun.log`、`cleanup-and-restore.log`
   - 截图：`linux-2.39.0-static-zh-1.png`、`linux-2.39.0-static-en.png`、`linux-2.39.0-static-zh-2.png`、`linux-2.39.0-static-restart-zh.png`、`linux-2.39.0-dynamic-zh.png`、`linux-2.39.0-dynamic-en.png`、`linux-2.39.0-dynamic-zh-2.png`（全部 7 张已拉取至本地 `/tmp/ag-2.39.0-screenshots/` 并逐张目视核验渲染清晰、切换准确无排版破损）。
 
-### 3. macOS 与 Windows（待主人测试 · 待主人验收）
-- **macOS（`darwin-arm64` / `darwin-x64`）**：已完成 `2.39.0-6460267027103744` 官方包 SHA-256、`Info.plist` `ElectronAsarIntegrity`、`app.asar` 指纹与离线 `agy-zh doctor` 校验；**本次 `3.0.11` 尚未在 macOS 真机桌面实测**，`native_ui_tested` 为 `false`，待主人手工测试验收。
-- **Windows（`windows-x64` / `windows-arm64`）**：已完成 `2.39.0-6460267027103744` 官方 SFX 包与解包 `Antigravity.exe` / `app.asar` 指纹及离线 `agy-zh doctor` 校验；**本次 `3.0.11` 尚未在 Windows 真机桌面实测**，`native_ui_tested` 为 `false`，待主人手工测试验收。
+### 3. macOS arm64 本机真机实测结果（`/Applications/Antigravity.app`）
+- **单测与构建**：`npm test` 与 `npm run build` 全部通过（JS **52 / 52** + Rust `cargo test` **32 / 32**），成功构建 `target/release/agy-zh`（`3.0.11`）。
+- **`doctor` 锚点校验**：`platform: "darwin"`、`version: "2.39.0"`、`compatibility_mode: "verified"`、`native_ui_tested: true`、`main_swarm_hook: true`、31 条规则（12 条核心 + 19 条可选）全命中；原版 `app.asar` SHA-256 `5648860bfb7c4ed5fca02c94a1f5bc3b373efd906c9b91f11eeab5b605610677`。
+- **CDP 动态挂载模式**：独立临时配置目录配合端口 `53239` 启动，执行 `agy-zh run --port 53239`（退出码 `0`），`doctor` 确认 `patched: false`、`cdp_daemon_running: true`、`cdp_endpoint_reachable: true`；主界面（`apiVersion: "3.0.11"`、`apiMode: "cdp"`、`apiFingerprint: "3.0.11-37e8195bff5a"`）与内置 Swarm iframe（`plugin://swarm--swarm_board-*`，`version: "3.0.11"`、`fingerprint: "3.0.11-759db582cc33"`，`概览 / 看板 / 成员 / 关系图 / 原始数据`）均正常汉化且双向实时切换（`中文 · 开` ↔ `中文 · 关` ↔ `中文 · 开`）正常、全程零 JS/控制台报错；`agy-zh stop` 退出码 `0`，重新挂载并退出客户端后守护在约 `3s` 内自动退出，原版 `app.asar` SHA-256 保持未修改。
+- **静态 ASAR 模式与签名完整性恢复**：缺省参数执行 `agy-zh install` 被确认护栏拦截（退出码 `1`）；`agy-zh install --acknowledge-signature-change --allow-local-library-loading` 安装退出码 `0`，补丁后 `app.asar` SHA-256 `a835033921db22c6ee4ef6cc94f2c90907049ce273a718f3cbbb366497c87196`（与 Linux 逐字节一致）；独立临时配置启动核验主界面（`apiVersion: "3.0.11"`、`apiMode: "static"`、`Electron Isolated Context`）与内置 Swarm iframe（`version: "3.0.11"`）双向实时切换正常、全程零 JS/控制台报错，运行态 `agy-zh restore` 被正确拦截（退出码 `1`），彻底退出重启后持续保持 `中文 · 开` 与 Swarm 汉化；彻底退出后执行 `agy-zh restore`（退出码 `0`）逐字节恢复原版 `app.asar`（`5648860bfb7c4ed5fca02c94a1f5bc3b373efd906c9b91f11eeab5b605610677`），`codesign --verify --deep --strict` 与 `spctl -a -vv` 全部通过并恢复 `origin=Developer ID Application: Google LLC (EQHXZ8M8AV)`（`source=Notarized Developer ID`），无残留备份、状态文件、进程或守护。
+
+### 4. Windows 平台状态（未实测 · 待主人手工测试验收）
+- **Windows（`windows-x64` / `windows-arm64`）**：已完成 `2.39.0-6460267027103744` 官方 SFX 包与解包 `Antigravity.exe` / `app.asar` 指纹及离线 `agy-zh doctor` 校验；**本次 `3.0.11` 尚未在 Windows 真机桌面实测**，`native_ui_tested` 为 `false`（`native_ui_tested_platforms` 不包含 `win32`），待主人手工测试验收。
 
 ## 2026-12-05 ~ 2026-12-08 · Desktop 2.38.0 / agy-zh 3.0.10（macOS arm64、Linux x64 与 Windows 11 x64 三平台桌面实测通过）
 
