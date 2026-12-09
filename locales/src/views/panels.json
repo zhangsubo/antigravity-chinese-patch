@@ -245,5 +245,19 @@
   "Control went back to the agent: no input for two minutes.": "控制权已交还智能体：两分钟内无操作。",
   "Control went back to the agent: the time limit was reached.": "控制权已交还智能体：已达到时间上限。",
   "The tab was closed.": "此标签页已关闭。",
-  "Controlled elsewhere": "正在他处控制"
+  "Controlled elsewhere": "正在他处控制",
+  "Computer windows": "电脑窗口",
+  "No active computer session": "暂无活跃的电脑操控会话",
+  "Starting computer view…": "正在启动电脑实时画面…",
+  "Window hidden for privacy": "为保护隐私已隐藏窗口",
+  "Screen is locked": "屏幕已锁定",
+  "Computer is working": "智能体正在操作电脑",
+  "Starting Computer Use": "正在启动电脑操控",
+  "Started Computer Use": "已启动电脑操控",
+  "Starting Browser Use": "正在启动浏览器操控",
+  "Started Browser Use": "已启动浏览器操控",
+  "Browser Use": "浏览器操控",
+  "Hide earlier steps": "隐藏较早步骤",
+  "Show 1 earlier step": "显示 1 个较早步骤",
+  "Computer steps": "电脑操控步骤"
 }

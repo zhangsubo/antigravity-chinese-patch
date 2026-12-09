@@ -247,9 +247,13 @@ export function createScanner(translator, options = {}) {
       '[data-testid="plugins-visibility-trigger"],[data-testid="sidebar-add-project-button"],' +
       '[data-testid="customize-sidebar-button"],[data-testid="filter-sort-button"],' +
       '[data-testid="plugins-nav-more-button"],[data-testid="plugin-sidebar-more-button"],' +
-      '[data-testid="conversation-row-draft"]'
+      '[data-testid="conversation-row-draft"],[data-testid="conversation-snooze-button"],' +
+      '[data-testid="conversation-unsnooze-button"],[data-testid="new-team-agents-pill"]'
     )) {
       translateAttrs(el);
+    }
+    for (const el of sidebar.querySelectorAll('[data-testid="new-team-agents-pill"]')) {
+      translateTree(el);
     }
     for (const el of sidebar.querySelectorAll(
       '[data-testid="section-header"] h2,[data-testid="coordinator-section-header"] h2,' +
@@ -494,11 +498,19 @@ export function createScanner(translator, options = {}) {
       '[data-testid="context-usage-indicator"],[data-testid="context-usage-panel"],' +
       '[data-testid="workspace-trust-restricted-banner"],[data-testid="computer-confirmation-card"],' +
       '[data-testid="computer-stop-all-notice"],[data-testid="voice-call-feedback"],' +
-      '[data-testid="voice-call-feedback-thanks"],[data-testid="changed-files-show-more"]'
+      '[data-testid="voice-call-feedback-thanks"],[data-testid="changed-files-show-more"],' +
+      '[data-testid="fork-banner-deleted-parent"],[data-testid="forked-parent-deleted"],' +
+      '[data-testid="computer-subagent-open-live"],[data-testid="computer-subagent-steps-earlier"],' +
+      '[data-testid="session-optimistic-status"],[data-testid="session-status-group-toggle"],' +
+      '[data-testid="topic-route-strip-checking"],[data-testid="topic-route-strip-match"],' +
+      '[data-testid="topic-route-strip-ambiguous"]'
     )) {
       translateTree(el);
       translateAttrs(el);
       for (const sub of el.querySelectorAll('[aria-label],[title]')) translateAttrs(sub);
+    }
+    for (const el of document.querySelectorAll('[data-testid="session-message-more-actions"]')) {
+      translateAttrs(el);
     }
     for (const ta of document.querySelectorAll('[data-testid="voice-call-feedback-text"]')) {
       translatePlaceholder(ta);
@@ -668,7 +680,8 @@ export function createScanner(translator, options = {}) {
     }
     for (const el of document.querySelectorAll(
       '[data-testid="live-browser-view"],[data-testid="url-security-chrome-import"],' +
-      '[data-testid="holiday-frost-dismiss-button"]'
+      '[data-testid="holiday-frost-dismiss-button"],[data-testid="computer-live-pane"],' +
+      '[data-testid="remote-stream-take-control-button"]'
     )) {
       translateTree(el);
       translateAttrs(el);
@@ -699,7 +712,8 @@ export function createScanner(translator, options = {}) {
       '[data-testid="upload-local-skill-button"],[data-testid="uploading-skill-row"],' +
       '[data-testid="skill-location-icons"],[data-testid="remote-new-conversation-hint"],' +
       '[data-testid="remote-plugin-contents"],[data-testid="plugins-submenu-error"],' +
-      '[data-testid="plugins-submenu-retry"]'
+      '[data-testid="plugins-submenu-retry"],[data-testid="user-mcp-servers"],' +
+      '[data-testid="add-user-mcp-server"]'
     )) {
       translateTree(el);
       for (const attrEl of el.querySelectorAll('[aria-label],[title]')) translateAttrs(attrEl);
@@ -744,7 +758,8 @@ export function createScanner(translator, options = {}) {
       '[data-testid="dictation-languages-popover"],[data-testid="credential-modal"],[data-testid="delete-credential-modal"],' +
       '[data-testid="banked-reset-confirm-modal"],[data-testid="workspace-trust-modal"],' +
       '[data-testid="dynamic-oauth-ready-modal"],[data-testid="dynamic-oauth-callback-uri-hint"],' +
-      '[data-testid="replace-skill-modal"]'
+      '[data-testid="replace-skill-modal"],[data-testid="add-user-mcp-server-form"],' +
+      '[data-testid="new-team-agents-popover"],[data-testid="select-plan-screen"]'
     )) {
       const dialog = marker.closest('[role="dialog"],[role="group"]') || marker;
       if (dialog) {
@@ -766,7 +781,9 @@ export function createScanner(translator, options = {}) {
       '[data-testid="model-selector-api-key-note"],[data-testid="model-selector-manage-api-key"],' +
       '[data-testid="seasonal-touches-setting-row"],[data-testid="api-keys-section"],' +
       '[data-testid="banked-resets-section"],[data-testid="computer-app-policies"],' +
-      '[data-testid="computer-permissions-relaunch-hint"],[data-testid="network-secret-description"]'
+      '[data-testid="computer-permissions-relaunch-hint"],[data-testid="network-secret-description"],' +
+      '[data-testid="agent-emotes-setting-row"],[data-testid="gemini-api-key-relaunch-button"],' +
+      '[data-testid="instance-selector-show-all"],[data-testid="conversation-hover-card-machine-offline"]'
     )) {
       translateTree(el);
       for (const sub of el.querySelectorAll('[aria-label],[title]')) translateAttrs(sub);
@@ -893,9 +910,12 @@ export function createScanner(translator, options = {}) {
     for (const rootEl of document.querySelectorAll(
       '[data-testid="computer-permissions-card"],[data-agy-agents-pane],' +
       '[data-testid="webview-url-bar-draft-capsule"],[data-testid="comment-box"],' +
-      '[data-testid="title-menu-bar"],[data-testid="onboarding-brand-shell"]'
+      '[data-testid="title-menu-bar"],[data-testid="onboarding-brand-shell"],' +
+      '[data-testid="onboarding-unified-sign-in"],[data-testid="onboarding-enterprise-sso-toggle"],' +
+      '[data-testid="onboarding-sso-submit"]'
     )) {
       translateTree(rootEl);
+      translateAttrs(rootEl);
       for (const el of rootEl.querySelectorAll('[aria-label],[title]')) translateAttrs(el);
     }
     for (const el of document.querySelectorAll(
@@ -933,8 +953,12 @@ export function createScanner(translator, options = {}) {
     for (const card of document.querySelectorAll('[data-testid="sidebar-agent-hover-card"]')) {
       const status = card.querySelector('[data-testid="sidebar-agent-hover-card-status"] > span:first-child');
       if (status) translateTree(status);
-      for (const sp of card.querySelectorAll('[data-testid="sidebar-agent-hover-card-status"] > span')) {
-        if (sp.children.length === 0 && /^\d+\s+waiting$/.test(originalText(sp))) translateTree(sp);
+      for (const backlog of card.querySelectorAll('[data-testid="sidebar-agent-hover-card-backlog"]')) {
+        translateTree(backlog);
+      }
+      for (const sp of card.querySelectorAll('[data-testid="sidebar-agent-hover-card-status"] span')) {
+        const txt = sp.children.length === 0 ? originalText(sp) : '';
+        if (txt && (txt === 'Mentioned' || /^\d+\s+waiting$/.test(txt))) translateTree(sp);
       }
     }
     if (location.pathname.startsWith('/onboarding')) {
@@ -943,6 +967,15 @@ export function createScanner(translator, options = {}) {
         'We apologize for the inconvenience. Please try again later.',
         'Continue with different account',
         'Having trouble signing in?',
+        'Having trouble? Let us know',
+        'Use enterprise SSO',
+        'Workforce Identity Federation URL',
+        'Sign in with SSO',
+        'Select plan',
+        'Other plan options',
+        'No plan found',
+        'Get access through my organization',
+        'Request access',
         'Sign in again',
         'Submit Appeal',
         'Verify',

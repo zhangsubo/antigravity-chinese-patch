@@ -1,5 +1,16 @@
 # 更新日志
 
+## [3.0.11] - 2026-12-09
+
+- 新增 Antigravity Desktop **2.39.0**（Build `2.39.0-6460267027103744`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,337,891` 字节，SHA-256 `5648860bfb7c4ed5fca02c94a1f5bc3b373efd906c9b91f11eeab5b605610677`）：
+  - 适配上游 `dist/tray.js` 重构为 `formatRunningAgentsLabel(count)` 后的 8 空格缩进新锚点（同步更新通用 `anchor_rules` 回退规则）；
+  - 新增 `dist/computer/desktopTrayController.js`（电脑操控托盘区块 `Needs confirmation` / `Needs permission` / `You're in control` / `Working` / `Review in Hub` / `Deny && Stop` / `Stop all desktop agents`）7 条可选锚点，连同 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/menu.js`、`dist/updater.js` 共 31 条规则（12 核心 + 19 可选）全部精确唯一命中。
+- 全面适配 Desktop 2.39.0 新增 Web 界面与防误译边界保护（主界面精确词条由 2,799 条增至 **2,899 条**，动态规则由 108 条增至 **121 条**；Swarm 面板保持 **156 条**精确词条 + **11 条**规则）：
+  - **登录引导与套餐选择**：新增统一登录与企业 SSO 展开表单（`onboarding-unified-sign-in`、`onboarding-enterprise-sso-toggle`、`onboarding-sso-input`、`onboarding-sso-submit`）及套餐选择页（`select-plan-screen`、`select-plan-other-options`、`select-plan-empty`、`select-plan-other-billing`）；
+  - **设置中心与自定义配置**：新增「电脑操控（Computer Use）」设置标题与身份校验状态、外观「智能体表情动画（Agent emotes）」（`agent-emotes-setting-row`）、账户「隐藏姓名和邮箱（Hide name and email）」、API 密钥「重新启动（Relaunch）」按钮（`gemini-api-key-relaunch-button`）、修复「信任此项目中的文件夹？（Trust folders in this project?）」正则漂移残留，以及自定义配置「你的 MCP 服务器（Your MCP servers）」添加弹窗与连接状态（`add-user-mcp-server-form`、`user-mcp-server-*`，严格保护服务器名称与 URL）；
+  - **工作区、侧边栏与实时面板**：新增电脑实时画面面板与子智能体步骤（`computer-live-pane`、`computer-live-state-*`、`computer-subagent-open-live`、`computer-subagent-steps-earlier`、`remote-stream-take-control-button`，严格保护窗口标题）、侧边栏「稍后提醒（Snooze）」预设与「新团队智能体浮层（`new-team-agents-popover`）」（保护智能体原名与悬浮卡主机名）、分叉会话删除提示（`fork-banner-deleted-parent`、`forked-parent-deleted`）、会话状态折叠组（`session-status-group-toggle`，严格保护内部动态状态正文）、话题路由条（`topic-route-strip-*`，严格保护推理摘要与会话标题）、修复首页「隐藏雪花特效（`hide snow`）」小写词条漏译、访问受限屏保护（`jetbox-access-blocked-message`）、权限工作流来源保护（`permission-workflow-header`）与图像生成模型胶囊保护（`image-gen-delight-pill`）。
+- macOS arm64（本机 `/Applications/Antigravity.app`）、Linux x64（Instabox `box-57bcb3`，Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）与 Windows 11 x64（`bobo` / `10.0.26300.0`，`C:\Users\zhang\AppData\Local\Programs\Antigravity`）均已完成 `2.39.0` 静态补丁全生命周期（`doctor` / 权限与确认参数拦截 / `install` / UI 与内置 Swarm iframe 中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 无损还原及 macOS `codesign` 与 `spctl` 公证恢复、Windows `.lnk` 与 `agy-zh-manage.cmd` 验证）与 `agy-zh run` 动态守护模式（`run` / `doctor` / 中英文双向实时切换 / `stop` / 客户端退出后自动退出）真实桌面实测；`2.39.0` 的 `native_ui_tested_platforms` 启用全三平台 `["darwin", "linux", "win32"]`（`native_ui_tested: true`）。
+
 ## [3.0.10] - 2026-12-08
 
 - 新增 Antigravity Desktop **2.38.0**（Build `2.38.0-4725664708952064`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,237,899` 字节，SHA-256 `2c503f76478789fdb3eb6d50fbcaa679ce3ad953fe7ac2c08a93d368981ef192`；适配 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/menu.js`、`dist/updater.js` 共 24 条精确替换规则，移除 Windows 回退标记；通用 `anchor_rules` 同步纳入 `dist/cablev2.js` Passkey 弹窗可选锚点）。
