@@ -1,3 +1,20 @@
+<table>
+  <thead>
+    <tr>
+      <th align="center"><h2>⚠️ 重要提醒 · 推荐使用零改包 CDP 动态汉化</h2></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <p><strong>本项目不再建议使用静态 ASAR 安全补丁。</strong> 静态补丁在关闭并重新打开 Antigravity 或重启电脑后仍可保持汉化，但会改写原版应用包内的 <code>app.asar</code> 二进制内容。其他项目的用户曾反馈，使用类似静态补丁后遇到 Google 账号被封禁或弹出额外的身份验证提示。相关情况与静态补丁之间的因果关系尚未证实。</p>
+        <p><strong>动态模式仅在 Antigravity 运行时通过 CDP 加载汉化，不修改原版应用文件。</strong> 从保持客户端完整性的角度，动态模式更稳妥。</p>
+        <p><strong>已安装静态补丁？</strong> 先用 <code>agy-zh restore</code> 恢复原版，再用 <code>agy-zh run</code> 或「Antigravity 中文」快捷方式启动。<a href="#install">查看安装与使用指南 →</a></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 # Antigravity 简体中文汉化补丁
 
 [![Tests](https://github.com/zhangsubo/antigravity-chinese-patch/actions/workflows/test.yml/badge.svg)](https://github.com/zhangsubo/antigravity-chinese-patch/actions/workflows/test.yml)
