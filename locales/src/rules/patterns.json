@@ -724,5 +724,167 @@
     "regex": "^Expand (\\d+) status updates$",
     "flags": "",
     "replacement": "展开 $1 条状态更新"
+  },
+  {
+    "id": "scroll-to-bottom-unread",
+    "regex": "^Scroll to Bottom \\((\\d+) unread\\)$",
+    "flags": "",
+    "replacement": "回到底部（$1 条未读）"
+  },
+  {
+    "id": "upload-limit-attach-count",
+    "regex": "^You can attach up to (\\d+) files? per message\\.$",
+    "flags": "",
+    "replacement": "每条消息最多可附加 $1 个文件。"
+  },
+  {
+    "id": "upload-limit-file-size",
+    "regex": "^This file exceeds the ([0-9.,]+\\s*[KMGT]?B) upload limit\\.$",
+    "flags": "",
+    "replacement": "此文件超出了 $1 的上传大小限制。"
+  },
+  {
+    "id": "upload-limit-combined-size",
+    "regex": "^Combined attachments can't exceed ([0-9.,]+\\s*[KMGT]?B) per message\\.$",
+    "flags": "",
+    "replacement": "每条消息的附件总大小不能超过 $1。"
+  },
+  {
+    "id": "upload-limit-folder-file-count",
+    "regex": "^The folder \"(.+)\" exceeds the ([\\d,]+) files? upload limit\\.$",
+    "flags": "",
+    "replacement": "文件夹“$1”超出了 $2 个文件的上传数量限制。"
+  },
+  {
+    "id": "upload-limit-folder-size",
+    "regex": "^The folder \"(.+)\" exceeds the ([0-9.,]+\\s*[KMGT]?B) upload limit\\.$",
+    "flags": "",
+    "replacement": "文件夹“$1”超出了 $2 的上传大小限制。"
+  },
+  {
+    "id": "upload-limit-folder-depth",
+    "regex": "^The folder \"(.+)\" is nested deeper than (\\d+) levels?\\.$",
+    "flags": "",
+    "replacement": "文件夹“$1”的嵌套深度超过了 $2 层。"
+  },
+  {
+    "id": "upload-limit-direct-summary",
+    "regex": "^Direct upload limits: up to (\\d+) files? and ([0-9.,]+\\s*[KMGT]?B) per message, or ([\\d,]+) files per folder\\.$",
+    "flags": "",
+    "replacement": "直接上传限制：每条消息最多 $1 个文件且总计不超过 $2，或单个文件夹最多 $3 个文件。"
+  },
+  {
+    "id": "project-invites-count",
+    "regex": "^(\\d+) invites?$",
+    "flags": "",
+    "replacement": "$1 条邀请"
+  },
+  {
+    "id": "agent-invitations-count",
+    "regex": "^(\\d+) agent invitations?$",
+    "flags": "",
+    "replacement": "$1 条智能体邀请"
+  },
+  {
+    "id": "project-invitations-count",
+    "regex": "^(\\d+) project invitations?$",
+    "flags": "",
+    "replacement": "$1 条项目邀请"
+  },
+  {
+    "id": "invited-by-handle",
+    "regex": "^Invited by (.+)$",
+    "flags": "",
+    "replacement": "由 $1 邀请"
+  },
+  {
+    "id": "artifact-proceed-with-comments",
+    "regex": "^Proceed with implementation plan and (\\d+) comments?$",
+    "flags": "",
+    "replacement": "附带 $1 条评论继续执行实施计划"
+  },
+  {
+    "id": "artifact-review-comments-count",
+    "regex": "^Review (\\d+) comments?$",
+    "flags": "",
+    "replacement": "审阅 $1 条评论"
+  },
+  {
+    "id": "settings-import-items-selected",
+    "regex": "^(\\d+) items? selected$",
+    "flags": "",
+    "replacement": "已选 $1 项"
+  },
+  {
+    "id": "settings-import-imported-items",
+    "regex": "^Imported (\\d+) items? into Antigravity\\.$",
+    "flags": "",
+    "replacement": "已将 $1 项导入 Antigravity。"
+  },
+  {
+    "id": "settings-import-rule-items",
+    "regex": "^(\\d+) rule items? from selected apps$",
+    "flags": "",
+    "replacement": "来自所选应用的 $1 条规则"
+  },
+  {
+    "id": "settings-import-recent-sessions",
+    "regex": "^(\\d+) recent local sessions? from the last 30 days$",
+    "flags": "",
+    "replacement": "最近 30 天内的 $1 个本地会话"
+  },
+  {
+    "id": "settings-import-skipped-chats",
+    "regex": "^(\\d+) chats? (?:was|were) already imported and (?:was|were) skipped\\.$",
+    "flags": "",
+    "replacement": "已跳过 $1 个先前已导入的对话。"
+  },
+  {
+    "id": "update-confirm-interrupt-resume",
+    "regex": "^You have (\\d+) conversations in progress\\. Updating will interrupt them, and they will automatically resume once the update completes\\.$",
+    "flags": "",
+    "replacement": "当前有 $1 个进行中的对话。更新将暂时中断对话，并在更新完成后自动恢复。"
+  },
+  {
+    "id": "update-confirm-cancel-manual",
+    "regex": "^You have (\\d+) conversations in progress\\. Updating will cancel them and you'll need to manually restart them\\.$",
+    "flags": "",
+    "replacement": "当前有 $1 个进行中的对话。更新将取消对话，之后需要手动重新启动。"
+  },
+  {
+    "id": "preparing-tool-calls-count",
+    "regex": "^Preparing tool calls \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "正在准备工具调用（$1）"
+  },
+  {
+    "id": "mcp-store-blocked-by-org",
+    "regex": "^(.+) blocked by organization policy$",
+    "flags": "",
+    "replacement": "$1 已被组织策略阻止"
+  },
+  {
+    "id": "plugins-env-offline",
+    "regex": "^Plugins environment: (.+) \\(Offline\\)$",
+    "flags": "",
+    "replacement": "插件环境：$1（离线）"
+  },
+  {
+    "id": "plugins-env-label",
+    "regex": "^Plugins environment: (.+)$",
+    "flags": "",
+    "replacement": "插件环境：$1"
+  },
+  {
+    "id": "switch-to-env",
+    "regex": "^Switch to (.+)$",
+    "flags": "",
+    "replacement": "切换至 $1"
+  },
+  {
+    "id": "home-migrate-found-apps",
+    "regex": "^Found (.+) on this computer\\.$",
+    "flags": "",
+    "replacement": "在此电脑上检测到 $1。"
   }
 ]

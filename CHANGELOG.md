@@ -1,5 +1,16 @@
 # 更新日志
 
+## [3.0.12] - 2026-12-16
+
+- 新增 Antigravity Desktop **2.41.1**（Build `2.41.1-6030960702128128`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e9b27e4583b0809d7a9b209b09553bb65b31beb0e8b9ebc1857ca0a85fe1f123`）：
+  - 更新 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js` 指纹，连同 `dist/computer/desktopTrayController.js`、`dist/menu.js`、`dist/updater.js` 共 7 个目标 Electron 脚本 **31 条**替换规则（12 条核心 + 19 条可选）全部精确唯一命中、零跳过。
+- 全面适配 Desktop 2.40.0–2.41.1 新增 Web 界面与防误译边界保护（主界面精确词条由 2,899 条增至 **3,163 条**，动态规则由 121 条增至 **148 条**；Swarm 面板保持 **156 条**精确词条 + **11 条**规则）：
+  - **登录引导、更新与侧边栏**：补齐登录页新版无感叹号标题 `Welcome to Antigravity`、项目与团队智能体邀请浮层（`project-invites-*`，保护项目原名与命令路径）、首页迁移引导卡（`home-migrate-card`）、更新确认弹窗（`update-confirm-modal-*`）、侧边栏插件折叠与回到顶部/底部（含未读计数）按钮；
+  - **设置中心与自定义配置**：新增设置中心「导入（Import）」分页（`settings-import-section`，支持从 Claude Code / OpenAI Codex / Cursor 导入配置）、刷新套餐与配额/模型按钮、按量付费 AI 额度与储备重置库、上下文窗口指示器、工作区审阅与终端执行策略、插件环境切换与离线提示、组织 MCP 策略徽章（`mcp-store-row`，严格保护服务器名称与描述）、Hooks 生命周期审阅提示与自动化 `Arguments`（保护 `automation-raw-args-text` 原始参数）；
+  - **对话流与右侧面板**：新增上传超限弹窗与 `@drive` 引导、高风险浏览器操作与宿主校验提示、回退步骤（`rewind-request-step`）、标签页静音（含原生右键菜单 `Mute Tab` / `Unmute Tab`）、工作区浏览器与本地 Chrome（`overview-panel-host-header`）、页面元素点选入对话（`live-browser-point-to-prompt-*`）、退出分屏、实时观看、打开 Swarm 面板、二进制/产物无预览（保护原文件名）与断线重连横幅、Markdown 表格展开弹窗、HTML 选区浮条（`.agy-selection-pill`）、产物评论提交浮层、慢加载内嵌网页回退提示与思考正文内容保护（`thinking-collapsible-content`）。
+- 增强漂移检测器 `tools/drift-detector.mjs`：新增 Chrome i18n JSON 词表解析器（`extractI18nCatalogLiterals`，支持 ICU plural 分支采样），适配 Desktop 2.41.1 将 Web UI 文案迁移至 `i18n/en.json` 的新结构，并补充对应自动化单测。
+- Linux x64 已在授权 Instabox `box-57bcb3`（Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）完成 `2.41.1` 静态补丁全生命周期（`doctor` / 非 root 权限拦截 / `install` / 登录页悬浮球中英文双向切换与企业 SSO 展开 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 无损还原）、`agy-zh run` 动态守护模式（`run` / `doctor` / 中英文实时切换 / `stop` / 客户端退出后自动退出）与 `.desktop` 快捷方式实测；`2.41.1` 当前设置 `native_ui_tested: false`、`native_ui_tested_platforms: ["linux"]`，macOS 与 Windows 的 `3.0.12` 真机桌面实测待主人手工测试验收。
+
 ## [3.0.11] - 2026-12-09
 
 - 新增 Antigravity Desktop **2.39.0**（Build `2.39.0-6460267027103744`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,337,891` 字节，SHA-256 `5648860bfb7c4ed5fca02c94a1f5bc3b373efd906c9b91f11eeab5b605610677`）：

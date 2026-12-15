@@ -163,6 +163,25 @@ test('drift detector scans synthetic JS bundle and in-memory ASAR archive', () =
     assert.equal(asarReport.exactMatchedCount, 1);
     assert.equal(asarReport.untranslatedCount, 1);
     assert.deepEqual(asarReport.untranslatedSamples, ['Unmapped Feature Label']);
+
+    const i18nPath = path.join(tmpDir, 'en.json');
+    fs.writeFileSync(
+      i18nPath,
+      JSON.stringify({
+        '1001': { message: 'Settings' },
+        '1002': { message: '{COUNT, plural, =1 {# file changed} other {# files changed}}' },
+        '1003': { message: 'Hello $USER_NAME$' },
+        '1004': { message: 'Brand New i18n Catalog Label' },
+      }),
+      'utf8'
+    );
+    const i18nReport = runDriftScan(i18nPath, bundle);
+    assert.equal(i18nReport.filesScanned, 1);
+    assert.equal(i18nReport.exactMatchedCount, 1);
+    assert.equal(i18nReport.ruleMatchedCount, 2);
+    assert.equal(i18nReport.falsePositiveCount, 0);
+    assert.equal(i18nReport.untranslatedCount, 1);
+    assert.deepEqual(i18nReport.untranslatedSamples, ['Brand New i18n Catalog Label']);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
