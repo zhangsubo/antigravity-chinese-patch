@@ -48,6 +48,8 @@ export const SKIP_TESTIDS = new Set([
   'agent-remote-session-attachment-file', 'sidebar-agent-row-summary',
   'session-status-single', 'session-status-group-list',
   'session-status-latest',
+  'automation-raw-args-text', 'permission-mcp-server-header',
+  'permission-tool-summary', 'mobile-deployment-name', 'live-browser-ime-preedit',
 ]);
 
 export const SKIP_SELECTOR =
@@ -74,7 +76,12 @@ export const SKIP_SELECTOR =
   '[data-testid="computer-confirmation-card"] div.flex.gap-1\\.5 > span:last-child,' +
   '[data-testid^="user-mcp-server-"] span.font-medium.truncate,' +
   '[data-testid^="new-team-agent-row-"] span.truncate.font-medium,' +
-  '[data-testid="computer-live-window-tab"]';
+  '[data-testid="computer-live-window-tab"],' +
+  '[data-testid="mcp-store-row"] a.font-medium.truncate,[data-testid="mcp-store-row"] span.font-medium.truncate,' +
+  '[data-testid="mcp-store-row"] .line-clamp-2,' +
+  '[data-testid^="project-invite-row-"] span.truncate.font-medium,[data-testid^="project-invite-row-"] span.font-mono,' +
+  '[data-testid="artifact-no-preview"] div.flex-wrap > span,[data-testid="binary-file-no-preview"] div.flex-wrap > span,' +
+  '[data-testid="artifact-pdf-fallback"] div.flex-wrap > span';
 
 // Model/user data nodes, even when rendered inside a UI popup.
 export const CONTENT =
@@ -83,7 +90,7 @@ export const CONTENT =
   '[data-testid="user-message-content"],[data-testid="side-question-followup-user"],[data-testid="voice-transcript-summary"],' +
   '[data-testid="markdown-code-block-preview"],[data-testid="background-task-command"],' +
   '[data-testid="setup-script-output"],[data-testid="browser-subagent-thinking"],[data-testid="comment-card-text"],' +
-  '[data-testid="computer-confirmation-agent"] > div:last-child';
+  '[data-testid="computer-confirmation-agent"] > div:last-child,[data-testid="thinking-collapsible-content"]';
 
 export const POPUPS =
   '.z-\\[6000\\],[role="menu"],[data-select-popup],[data-popover-popup],' +
@@ -240,11 +247,39 @@ export const UI_TARGET_TESTIDS = new Set([
   'session-optimistic-status', 'session-status-group', 'session-status-group-toggle',
   'topic-route-strip-checking', 'topic-route-strip-match', 'topic-route-strip-ambiguous',
   'jetbox-access-blocked-reload-button', 'jetbox-access-blocked-sign-out-button',
+  'select-plan-refresh', 'settings-account-refresh-button', 'model-selector-header-refresh',
+  'model-selector-mode-back', 'model-selector-mode-pill', 'model-selector-mode-row',
+  'model-selector-picker-effort-box', 'model-selector-picker-effort-pill', 'model-selector-picker-quota',
+  'input-box-notification-card', 'input-box-notification-card-refresh',
+  'update-confirm-modal-cancel', 'update-confirm-modal-confirm', 'toast-notification-dismiss',
+  'upload-limit-modal-dismiss', 'upload-limit-modal-drive-cta',
+  'html-selection-comment', 'html-selection-add-to-chat',
+  'artifact-review-trigger', 'artifact-review-popup', 'artifact-review-submit',
+  'markdown-table-expand', 'markdown-table-modal', 'markdown-table-modal-copy', 'markdown-table-modal-close',
+  'artifact-no-preview', 'artifact-no-preview-reveal', 'binary-file-no-preview', 'binary-file-no-preview-reveal',
+  'artifact-pdf-fallback', 'file-viewer-reconnecting-banner',
+  'preview-slow-guard-banner', 'preview-switch-to-workspace', 'browser-unembeddable-open-workspace',
+  'side-panel-tab-audio-toggle', 'live-browser-idle', 'live-browser-stop', 'live-browser-open-external',
+  'live-browser-point-to-prompt', 'live-browser-point-to-prompt-notice',
+  'fg-stage-exit-split-button', 'computer-subagent-watch-live',
+  'plugins-nav-collapse-button', 'plugin-sync-note', 'plugin-hooks-caution-list', 'customization-hooks-badge',
+  'customizations-add-button', 'customizations-add-menu', 'customizations-add-plugin-item',
+  'customizations-add-skill-item', 'customizations-add-mcp-item',
+  'customizations-environment-switcher', 'customizations-environment-menu',
+  'customizations-loading-state', 'customizations-offline-state',
+  'customizations-offline-switch-button', 'customizations-offline-back-button',
+  'mcp-store-row', 'remote-agents-admin-disabled-banner', 'remote-swarm-board-pill',
+  'project-invites-trigger', 'project-invites-popover', 'project-invites-close', 'project-invites-error',
+  'home-migrate-card', 'home-migrate-card-yes', 'home-migrate-card-dismiss',
+  'settings-import-section', 'settings-import-submit', 'settings-import-retry',
+  'settings-import-again', 'settings-import-back-home', 'settings-import-success', 'settings-import-skipped-sessions',
+  'banked-resets-use-button', 'banked-resets-vault-toggle', 'rewind-request-step',
+  'title-bar-copy-link-menu-item', 'overview-panel-host-header', 'automation-raw-args',
 ]);
 
 export const UI_TARGETS_SELECTOR =
   POPUPS + ',[aria-label="Sidebar"],[aria-label="Settings"],[role="dialog"],h1,' +
-  'p.pointer-events-none,.files-changed-header,.flex-wrap,.proceed-button,' +
+  'p.pointer-events-none,.files-changed-header,.flex-wrap,.proceed-button,.agy-selection-pill,' +
   'button > span.whitespace-nowrap,button[aria-label],span.font-medium.text-sm,' +
   '[data-agy-agents-pane],' +
   'button[data-testid="gutter-comment-button"],[data-testid="session-delivery-chip"][data-delivery-state="pending"],' +
@@ -294,14 +329,14 @@ export function hasUiTargetDescendant(root, isAllowedCandidate) {
 export const settingsNavIds = new Set([
   'General', 'App', 'Appearance', 'Browser', 'Project 4K',
   'Interface Layout', 'Shortcuts', 'Notifications', 'Models', 'Customizations', 'Credentials', 'Developer',
-  'Running', 'Provide Feedback', 'Give Feedback', 'Account', 'Conversations',
+  'Running', 'Provide Feedback', 'Give Feedback', 'Account', 'Conversations', 'Import',
   'Projects', 'Environments',
 ]);
 
 export const supportedSettingsHeadings = [
   'General', 'Application', 'Appearance', 'Browser', 'Approved Sites',
   'Browser Actuation Permissions', 'Computer Use', 'Models & Usage', 'Shortcuts', 'Account',
-  'Provide Feedback', 'Give Feedback', 'Customizations', 'Credentials', 'Notifications',
+  'Provide Feedback', 'Give Feedback', 'Customizations', 'Credentials', 'Notifications', 'Import',
   'Project 4K', 'Interface Layout', 'Permissions', 'Global Permissions',
   'GitHub Permissions', 'File Permissions', 'Network Permissions',
   'Terminal Commands', 'Tool Permissions', 'Commands Outside Sandbox', 'MCP Tools', 'Add MCP Servers', 'Manage Hooks', 'Plugin permissions',
@@ -311,7 +346,7 @@ export const supportedSettingsHeadings = [
 
 export const fallbackSettingsTexts = new Set([
   'Settings', 'General', 'Application', 'Appearance', 'Browser', 'Approved Sites',
-  'Browser Actuation Permissions', 'Computer Use', 'Models', 'Conversations', 'Shortcuts',
+  'Browser Actuation Permissions', 'Computer Use', 'Models', 'Conversations', 'Shortcuts', 'Import',
   'Provide Feedback', 'Give Feedback', 'Account', 'Customizations', 'Credentials',
   'Notifications', 'Project 4K', 'Interface Layout', 'Permissions',
   'Global Permissions', 'GitHub Permissions', 'Tool Permissions', 'Commands Outside Sandbox', 'Plugin permissions', 'Developer', 'Back',
@@ -387,7 +422,7 @@ export const historySafeTexts = new Set([
 ]);
 
 export const overviewSafeTexts = new Set([
-  'Overview', 'Review', 'Files', 'Terminal', 'Plugins',
+  'Overview', 'Review', 'Files', 'Terminal', 'Plugins', 'Browser', 'Workspace Browser', 'Local Chrome',
   'Subagents', 'Coordinators', 'Side Questions', 'Environments', 'Background Tasks', 'Goals',
   'Documents', 'Artifacts', 'Links', 'Modified Files', 'Uploads', 'Extensions', 'No subagents',
   'No coordinators', 'No links', 'No uploads', 'No plugins available', 'Needs attention',
@@ -430,7 +465,7 @@ export const automationSafeTexts = new Set([
   'Back to Automations', 'Back to Scheduled Tasks', 'Loading runs…',
   'This sidecar failed to start.',
   'Same conversation each run', 'New conversation each run',
-  'Runs in', 'No command.', 'Command',
+  'Runs in', 'No command.', 'Command', 'Arguments', 'No arguments.', 'Runs a command, always on.',
 ]);
 
 export function createGuards(state) {

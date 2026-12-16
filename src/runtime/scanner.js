@@ -246,13 +246,14 @@ export function createScanner(translator, options = {}) {
       '[data-testid="new-coordinator-button"],[data-testid="coordinators-more-button"],' +
       '[data-testid="plugins-visibility-trigger"],[data-testid="sidebar-add-project-button"],' +
       '[data-testid="customize-sidebar-button"],[data-testid="filter-sort-button"],' +
-      '[data-testid="plugins-nav-more-button"],[data-testid="plugin-sidebar-more-button"],' +
+      '[data-testid="plugins-nav-more-button"],[data-testid="plugins-nav-collapse-button"],[data-testid="plugin-sidebar-more-button"],' +
       '[data-testid="conversation-row-draft"],[data-testid="conversation-snooze-button"],' +
-      '[data-testid="conversation-unsnooze-button"],[data-testid="new-team-agents-pill"]'
+      '[data-testid="conversation-unsnooze-button"],[data-testid="new-team-agents-pill"],' +
+      '[data-testid="project-invites-trigger"]'
     )) {
       translateAttrs(el);
     }
-    for (const el of sidebar.querySelectorAll('[data-testid="new-team-agents-pill"]')) {
+    for (const el of sidebar.querySelectorAll('[data-testid="new-team-agents-pill"],[data-testid="project-invites-trigger"]')) {
       translateTree(el);
     }
     for (const el of sidebar.querySelectorAll(
@@ -392,7 +393,13 @@ export function createScanner(translator, options = {}) {
     }
     for (const btn of document.querySelectorAll('button[aria-label]')) {
       const rawAria = attrRecords.get(btn)?.['aria-label']?.original ?? btn.getAttribute('aria-label');
-      if (rawAria !== 'Confirm Browser Interaction' || protectedNode(btn)) continue;
+      if (protectedNode(btn)) continue;
+      if (rawAria === 'Scroll to Top' || rawAria === 'Scroll to Bottom' ||
+        (rawAria && /^Scroll to Bottom \(\d+ unread\)$/.test(rawAria))) {
+        translateAttrs(btn);
+        continue;
+      }
+      if (rawAria !== 'Confirm Browser Interaction') continue;
       const bar = btn.parentElement?.parentElement;
       const prompt = bar?.querySelector(':scope > span > span');
       const deny = [...(btn.parentElement?.querySelectorAll('button') ?? [])]
@@ -503,7 +510,13 @@ export function createScanner(translator, options = {}) {
       '[data-testid="computer-subagent-open-live"],[data-testid="computer-subagent-steps-earlier"],' +
       '[data-testid="session-optimistic-status"],[data-testid="session-status-group-toggle"],' +
       '[data-testid="topic-route-strip-checking"],[data-testid="topic-route-strip-match"],' +
-      '[data-testid="topic-route-strip-ambiguous"]'
+      '[data-testid="topic-route-strip-ambiguous"],[data-testid="input-box-notification-card"],' +
+      '[data-testid="remote-agents-admin-disabled-banner"],[data-testid="remote-swarm-board-pill"],' +
+      '[data-testid="home-migrate-card"],[data-testid="rewind-request-step"],' +
+      '[data-testid="computer-subagent-watch-live"],[data-testid="toast-notification-dismiss"],' +
+      '.agy-selection-pill,[data-testid="html-selection-comment"],[data-testid="html-selection-add-to-chat"],' +
+      '[data-testid="artifact-review-trigger"],[data-testid="artifact-review-popup"],' +
+      '[data-testid="markdown-table-expand"]'
     )) {
       translateTree(el);
       translateAttrs(el);
@@ -563,6 +576,14 @@ export function createScanner(translator, options = {}) {
         }
       }
     }
+    for (const header of document.querySelectorAll('[data-testid="overview-panel-host-header"]')) {
+      for (const el of header.querySelectorAll('button,[aria-label],[title]')) {
+        if (el.matches('button') && el.children.length === 0 && overviewSafeTexts.has(originalText(el))) {
+          translateTree(el);
+        }
+        translateAttrs(el);
+      }
+    }
   }
 
   function scanAutomationsAndSidecars() {
@@ -587,7 +608,8 @@ export function createScanner(translator, options = {}) {
         '[data-testid="automation-settings-edit"],[data-testid="automation-settings-save"],' +
         '[data-testid="automation-settings-cancel"],[data-testid="automation-runs-all"],' +
         '[data-testid="schedule-editor-panel"],[data-testid="cloud-trigger-editor-panel"],' +
-        '[data-testid="automation-command"],[data-testid="schedule-editor-conversation-mode-hint"]'
+        '[data-testid="automation-command"],[data-testid="automation-raw-args"],' +
+        '[data-testid="schedule-editor-conversation-mode-hint"]'
       )) {
         translateTree(sub);
         translateAttrs(sub);
@@ -681,7 +703,13 @@ export function createScanner(translator, options = {}) {
     for (const el of document.querySelectorAll(
       '[data-testid="live-browser-view"],[data-testid="url-security-chrome-import"],' +
       '[data-testid="holiday-frost-dismiss-button"],[data-testid="computer-live-pane"],' +
-      '[data-testid="remote-stream-take-control-button"]'
+      '[data-testid="remote-stream-take-control-button"],[data-testid="side-panel-tab-audio-toggle"],' +
+      '[data-testid="live-browser-idle"],[data-testid="live-browser-stop"],[data-testid="live-browser-open-external"],' +
+      '[data-testid="live-browser-point-to-prompt"],[data-testid="live-browser-point-to-prompt-notice"],' +
+      '[data-testid="fg-stage-exit-split-button"],[data-testid="file-viewer-reconnecting-banner"],' +
+      '[data-testid="preview-slow-guard-banner"],[data-testid="preview-switch-to-workspace"],' +
+      '[data-testid="browser-unembeddable-open-workspace"],[data-testid="artifact-no-preview"],' +
+      '[data-testid="binary-file-no-preview"],[data-testid="artifact-pdf-fallback"]'
     )) {
       translateTree(el);
       translateAttrs(el);
@@ -713,7 +741,12 @@ export function createScanner(translator, options = {}) {
       '[data-testid="skill-location-icons"],[data-testid="remote-new-conversation-hint"],' +
       '[data-testid="remote-plugin-contents"],[data-testid="plugins-submenu-error"],' +
       '[data-testid="plugins-submenu-retry"],[data-testid="user-mcp-servers"],' +
-      '[data-testid="add-user-mcp-server"]'
+      '[data-testid="add-user-mcp-server"],[data-testid="plugin-sync-note"],' +
+      '[data-testid="plugin-hooks-caution-list"],[data-testid="customization-hooks-badge"],' +
+      '[data-testid="customizations-add-button"],[data-testid="customizations-add-menu"],' +
+      '[data-testid="customizations-environment-switcher"],[data-testid="customizations-environment-menu"],' +
+      '[data-testid="customizations-loading-state"],[data-testid="customizations-offline-state"],' +
+      '[data-testid="mcp-store-row"]'
     )) {
       translateTree(el);
       for (const attrEl of el.querySelectorAll('[aria-label],[title]')) translateAttrs(attrEl);
@@ -759,7 +792,10 @@ export function createScanner(translator, options = {}) {
       '[data-testid="banked-reset-confirm-modal"],[data-testid="workspace-trust-modal"],' +
       '[data-testid="dynamic-oauth-ready-modal"],[data-testid="dynamic-oauth-callback-uri-hint"],' +
       '[data-testid="replace-skill-modal"],[data-testid="add-user-mcp-server-form"],' +
-      '[data-testid="new-team-agents-popover"],[data-testid="select-plan-screen"]'
+      '[data-testid="new-team-agents-popover"],[data-testid="select-plan-screen"],' +
+      '[data-testid="upload-limit-modal-dismiss"],[data-testid="upload-limit-modal-drive-cta"],' +
+      '[data-testid="update-confirm-modal-cancel"],[data-testid="update-confirm-modal-confirm"],' +
+      '[data-testid="markdown-table-modal"],[data-testid="project-invites-popover"]'
     )) {
       const dialog = marker.closest('[role="dialog"],[role="group"]') || marker;
       if (dialog) {
@@ -783,7 +819,13 @@ export function createScanner(translator, options = {}) {
       '[data-testid="banked-resets-section"],[data-testid="computer-app-policies"],' +
       '[data-testid="computer-permissions-relaunch-hint"],[data-testid="network-secret-description"],' +
       '[data-testid="agent-emotes-setting-row"],[data-testid="gemini-api-key-relaunch-button"],' +
-      '[data-testid="instance-selector-show-all"],[data-testid="conversation-hover-card-machine-offline"]'
+      '[data-testid="instance-selector-show-all"],[data-testid="conversation-hover-card-machine-offline"],' +
+      '[data-testid="settings-account-refresh-button"],[data-testid="settings-import-section"],' +
+      '[data-testid="banked-resets-use-button"],[data-testid="banked-resets-vault-toggle"],' +
+      '[data-testid="model-selector-header-refresh"],[data-testid="model-selector-mode-back"],' +
+      '[data-testid="model-selector-mode-pill"],[data-testid="model-selector-mode-row"],' +
+      '[data-testid="model-selector-picker-effort-box"],[data-testid="model-selector-picker-effort-pill"],' +
+      '[data-testid="model-selector-picker-quota"],[data-testid="title-bar-copy-link-menu-item"]'
     )) {
       translateTree(el);
       for (const sub of el.querySelectorAll('[aria-label],[title]')) translateAttrs(sub);

@@ -1,5 +1,17 @@
 # 更新日志
 
+## [3.0.12] - 2026-12-15
+
+- 新增 Antigravity Desktop **2.41.0**（Build `2.41.0-4809739280973824`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e74906a27ee3569ae9f6fc53dcbc7582edc030c72e53d7ee37a9a9835c388e0f`）：
+  - 核验 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/computer/desktopTrayController.js`、`dist/menu.js`、`dist/updater.js` 共 31 条规则（12 核心 + 19 可选）全部精确唯一命中，零跳过；内置 `swarm_board.html`（`17,577` 字节）与 `2.39.0` 逐字节一致。
+- 全面适配 Desktop `2.40.0`–`2.41.0` 新增 Web 界面与防误译边界保护（主界面精确词条由 2,899 条增至 **3,163 条**，动态规则由 121 条增至 **148 条**；Swarm 面板保持 **156 条**精确词条 + **11 条**规则）：
+  - **套餐与配额刷新、设置导入与首页迁移**：适配套餐选择页、Account 设置、模型选择器与配额通知卡片手动刷新控件（`select-plan-refresh`、`settings-account-refresh-button`、`model-selector-header-refresh`、`input-box-notification-card-refresh`）及套餐更新提示；新增设置中心「导入（Import）」页（`settings-import-*`）与首页迁移提示卡（`home-migrate-card`）；同步修复 `2.41.0` 登录页标题去掉感叹号后的 `Welcome to Antigravity` 译文漂移；
+  - **Overview 面板、长对话与内置浏览器**：适配 Overview 面板内置浏览器启动器（`Browser` / `Workspace Browser` / `Local Chrome`）、长对话悬浮「回到顶部 / 回到底部（N 条未读）」按钮、内置浏览器标签静音按钮与右键菜单（`side-panel-tab-audio-toggle`、`Mute Tab` / `Unmute Tab`）、实时浏览器元素拾取提示（`live-browser-point-to-prompt*`）、分屏退出按钮（`fg-stage-exit-split-button`）、文件重连横幅（`file-viewer-reconnecting-banner`）及不可预览二进制/Office 文件视图的 `Reveal` 按钮（`artifact-no-preview` / `binary-file-no-preview` / `artifact-pdf-fallback`，严格保护纯文件名节点）；
+  - **对话流、上传超限与企业管控**：适配聊天内联交互组件选中浮条（`.agy-selection-pill`：`Comment` / `Add to Chat`）、产物审阅弹窗与表格展开弹窗（`artifact-review-*`、`markdown-table-*`）、Composer 文件/文件夹上传超限与 Google Drive 引导弹窗（`upload-limit-modal-*`，完整保留用户文件夹名）、MCP Store 组织白名单徽章（`mcp-store-row`：`Approved` / `by Organization` / `Blocked by Organization Policy`，严格保护 MCP 名称与描述）、侧边栏插件内联折叠与环境切换/离线状态（`plugins-nav-collapse-button`、`customizations-add-*`、`customizations-environment-*`、`customizations-offline-*`）、Hooks 安装审阅、共享项目/智能体邀请浮层（`project-invites-*`，严格保护被邀请实体名称）与更新确认弹窗（`update-confirm-modal-*`）；
+  - **边界保护加固**：将 `2.41.0` 新增的思考正文容器 `[data-testid="thinking-collapsible-content"]` 纳入 `CONTENT` 强保护，将 `automation-raw-args-text`、`permission-mcp-server-header`、`permission-tool-summary`、`mobile-deployment-name`、`live-browser-ime-preedit` 纳入 `SKIP_TESTIDS`，并继续保护合作插件名称与用户动态数据。
+- **工具链增强**：因上游 `2.41.0` 将 6,957 条 Web UI 英文文案从 `main.js` 抽离为受 `enable-i18n` 开关控制的 `/i18n/<locale>.json`（`chrome.i18n.getMessage`），扩展 `tools/drift-detector.mjs` 原生支持 `.json` Chrome `i18n` 目录及单层 ICU 复数展开扫描（并补充 `tests/build-and-drift.test.mjs` 单测），确保 `2.41.0+` 持续具备零误报漂移门禁。
+- Linux x64 已在 Instabox `box-57bcb3`（Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）完成 `2.41.0` 静态补丁全生命周期（`doctor` / 非 root 权限拦截 / `install` / 登录页与企业 SSO 中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 逐字节还原）、`agy-zh run` 动态守护模式（`run` / `doctor` / 中英文双向切换 / `stop` / 客户端关闭后自动退出）与 `.desktop` 快捷方式实测；`2.41.0` 当前设置 `native_ui_tested: false`、`native_ui_tested_platforms: ["linux"]`，macOS 与 Windows 已核验发行包指纹与离线 `doctor`，真机桌面实测待手工验收。
+
 ## [3.0.11] - 2026-12-09
 
 - 新增 Antigravity Desktop **2.39.0**（Build `2.39.0-6460267027103744`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,337,891` 字节，SHA-256 `5648860bfb7c4ed5fca02c94a1f5bc3b373efd906c9b91f11eeab5b605610677`）：

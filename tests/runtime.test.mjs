@@ -3058,3 +3058,212 @@ test('v3.0.11 translates 2.39.0 onboarding SSO, select plan, settings, user MCP 
   assert.equal(dynSso.textContent, 'Sign in with SSO');
   dom.window.close();
 });
+
+test('v3.0.12 translates 2.40.0-2.41.0 plan refresh, overview browser, scroll-to-top, mute tab, widget quote, binary reveal, upload limit, MCP badges, import settings, and invites while protecting user/model data', async () => {
+  const html = `
+    <aside aria-label="Sidebar">
+      <button data-testid="plugins-nav-collapse-button" aria-label="Collapse Plugins" title="Collapse Plugins"></button>
+      <button data-testid="project-invites-trigger" aria-label="2 project invitations"><span>2 invites</span></button>
+    </aside>
+
+    <div data-testid="onboarding-brand-shell"><h1 id="ob-welcome">Welcome to Antigravity</h1></div>
+
+    <div data-testid="select-plan-screen">
+      <button data-testid="select-plan-refresh" aria-label="Refresh plan and quota">Refresh</button>
+    </div>
+
+    <div aria-label="Settings" class="settings-modal-container">
+      <h1>Settings</h1>
+      <button data-testid="settings-nav-item-Import">Import</button>
+      <button data-testid="settings-account-refresh-button" aria-label="Refresh plan and quota"></button>
+      <h2 id="imp-h2">Import</h2>
+      <div data-testid="settings-import-section">
+        <p id="imp-desc">Bring rules, skills, MCP servers, and recent local chats from other coding apps into Antigravity.</p>
+        <span id="imp-scan">Scanning for other coding apps…</span>
+        <span id="imp-sel">3 items selected</span>
+        <span id="imp-done">Imported 5 items into Antigravity.</span>
+        <button data-testid="settings-import-submit">Import to Antigravity</button>
+        <button data-testid="settings-import-again">Import more</button>
+        <button data-testid="settings-import-back-home">Back to Home</button>
+      </div>
+    </div>
+
+    <div data-testid="overview-panel">
+      <div data-testid="overview-panel-host-header">
+        <button id="ov-browser" aria-label="Workspace Browser">Browser</button>
+        <button id="ov-files">Files</button>
+      </div>
+    </div>
+
+    <button id="scroll-top" aria-label="Scroll to Top"></button>
+    <button id="scroll-bottom" aria-label="Scroll to Bottom (3 unread)"></button>
+
+    <button data-testid="side-panel-tab-audio-toggle" title="Mute tab"></button>
+    <div data-testid="live-browser-point-to-prompt-notice">Click an element to add it to the chat. Press Esc to cancel.</div>
+    <button data-testid="fg-stage-exit-split-button" title="Exit side-by-side mode and restore layout">Exit split</button>
+    <div data-testid="file-viewer-reconnecting-banner">Connection lost. Showing the last loaded version while reconnecting…</div>
+
+    <div class="agy-selection-pill">
+      <button data-testid="html-selection-comment"><span>Comment</span></button>
+      <button data-testid="html-selection-add-to-chat"><span>Add to Chat</span></button>
+    </div>
+
+    <div data-testid="binary-file-no-preview">
+      <span id="bin-msg">Preview is not available for this file type.</span>
+      <div class="flex flex-wrap">
+        <span id="bin-name">Settings</span>
+        <button data-testid="binary-file-no-preview-reveal">Show in File Manager</button>
+      </div>
+    </div>
+
+    <div role="dialog">
+      <h2 id="ul-title">Too many files to upload</h2>
+      <p id="ul-body">The folder "Settings" exceeds the 1,000 file upload limit.</p>
+      <span id="ul-drive-h">Use Google Drive for large uploads</span>
+      <p id="ul-limits">Direct upload limits: up to 10 files and 20 MB per message, or 1,000 files per folder.</p>
+      <button data-testid="upload-limit-modal-dismiss">Not now</button>
+      <button data-testid="upload-limit-modal-drive-cta">Set up Google Drive</button>
+    </div>
+
+    <div data-testid="mcp-store-row">
+      <div>
+        <a class="group font-medium truncate" id="mcp-srv-name">Settings</a>
+        <span class="inline-flex font-medium" id="mcp-approved">Approved</span>
+        <span id="mcp-org">by Organization</span>
+        <span id="mcp-blocked">Blocked by Organization Policy</span>
+      </div>
+      <div class="line-clamp-2" id="mcp-srv-desc">Settings</div>
+    </div>
+
+    <div data-testid="customizations-marketplace">
+      <div data-testid="customization-card">
+        <div class="font-medium"><button id="partner-plugin">Firecrawl</button></div>
+      </div>
+    </div>
+
+    <div data-testid="home-migrate-card">
+      <h3 id="hm-title">Migrate your stuff?</h3>
+      <p id="hm-found">Found Claude Code, Cursor on this computer.</p>
+      <button data-testid="home-migrate-card-yes">Yes</button>
+      <button data-testid="home-migrate-card-dismiss">Dismiss</button>
+    </div>
+
+    <div data-testid="project-invites-popover">
+      <p id="pi-desc">Accept an invitation to add the project to your sidebar.</p>
+      <div data-testid="project-invite-row-a1">
+        <span class="truncate text-compact font-medium" id="pi-name">Settings</span>
+        <span id="pi-role">Admin</span>
+        <span id="pi-by">Invited by @alice</span>
+        <span class="truncate font-mono" id="pi-exec">Settings</span>
+        <button data-testid="project-invite-decline-a1">Decline</button>
+        <button data-testid="project-invite-accept-a1">Accept</button>
+      </div>
+    </div>
+
+    <div data-testid="input-box-notification-card">
+      <p id="plan-upd">Your models and quota now reflect your new plan.</p>
+      <button data-testid="input-box-notification-card-refresh">Refresh</button>
+    </div>
+
+    <div data-testid="remote-agents-admin-disabled-banner">Hosted remote agents are disabled by your organization administrator.</div>
+    <button data-testid="remote-swarm-board-pill">Open the Swarm UI</button>
+    <button data-testid="rewind-request-step">Rewind to before</button>
+
+    <div data-testid="automation-detail-page">
+      <div data-testid="automation-raw-args">
+        <span id="auto-args-hdr">Arguments</span>
+        <span data-testid="automation-raw-args-text" id="auto-args-val">Settings</span>
+      </div>
+    </div>
+
+    <div data-testid="thinking-collapsible-content" id="think-body">Settings</div>
+  `;
+
+  const dom = create(html);
+  const d = dom.window.document;
+  const get = (id) => d.getElementById(id);
+
+  assert.equal(get('ob-welcome').textContent, '欢迎使用 Antigravity');
+  assert.equal(d.querySelector('[data-testid="plugins-nav-collapse-button"]').getAttribute('aria-label'), '折叠插件');
+  assert.equal(d.querySelector('[data-testid="project-invites-trigger"]').textContent, '2 条邀请');
+  assert.equal(d.querySelector('[data-testid="project-invites-trigger"]').getAttribute('aria-label'), '2 条项目邀请');
+  assert.equal(d.querySelector('[data-testid="select-plan-refresh"]').getAttribute('aria-label'), '刷新套餐与配额');
+  assert.equal(d.querySelector('[data-testid="settings-account-refresh-button"]').getAttribute('aria-label'), '刷新套餐与配额');
+
+  assert.equal(get('imp-h2').textContent, '导入');
+  assert.equal(get('imp-scan').textContent, '正在扫描其他编程应用…');
+  assert.equal(get('imp-sel').textContent, '已选 3 项');
+  assert.equal(get('imp-done').textContent, '已将 5 项导入 Antigravity。');
+  assert.equal(d.querySelector('[data-testid="settings-import-submit"]').textContent, '导入到 Antigravity');
+  assert.equal(d.querySelector('[data-testid="settings-import-again"]').textContent, '继续导入');
+  assert.equal(d.querySelector('[data-testid="settings-import-back-home"]').textContent, '返回首页');
+
+  assert.equal(get('ov-browser').textContent, '浏览器');
+  assert.equal(get('ov-browser').getAttribute('aria-label'), '工作区浏览器');
+  assert.equal(get('scroll-top').getAttribute('aria-label'), '回到顶部');
+  assert.equal(get('scroll-bottom').getAttribute('aria-label'), '回到底部（3 条未读）');
+
+  assert.equal(d.querySelector('[data-testid="side-panel-tab-audio-toggle"]').getAttribute('title'), '静音标签页');
+  assert.equal(d.querySelector('[data-testid="live-browser-point-to-prompt-notice"]').textContent, '点击页面元素将其添加到对话，按 Esc 取消。');
+  assert.equal(d.querySelector('[data-testid="fg-stage-exit-split-button"]').textContent, '退出分屏');
+  assert.equal(d.querySelector('[data-testid="fg-stage-exit-split-button"]').getAttribute('title'), '退出并排模式并恢复布局');
+  assert.equal(d.querySelector('[data-testid="file-viewer-reconnecting-banner"]').textContent, '连接已断开，正在重连，当前显示上次加载的版本…');
+
+  assert.equal(d.querySelector('[data-testid="html-selection-comment"]').textContent, '评论');
+  assert.equal(d.querySelector('[data-testid="html-selection-add-to-chat"]').textContent, '添加到对话');
+
+  assert.equal(get('bin-msg').textContent, '此文件类型不支持预览。');
+  assert.equal(get('bin-name').textContent, 'Settings');
+  assert.equal(d.querySelector('[data-testid="binary-file-no-preview-reveal"]').textContent, '在文件管理器中显示');
+
+  assert.equal(get('ul-title').textContent, '上传文件数量过多');
+  assert.equal(get('ul-body').textContent, '文件夹“Settings”超出了 1,000 个文件的上传数量限制。');
+  assert.equal(get('ul-drive-h').textContent, '大文件上传请使用 Google Drive');
+  assert.equal(get('ul-limits').textContent, '直接上传限制：每条消息最多 10 个文件且总计不超过 20 MB，或单个文件夹最多 1,000 个文件。');
+  assert.equal(d.querySelector('[data-testid="upload-limit-modal-dismiss"]').textContent, '暂不');
+  assert.equal(d.querySelector('[data-testid="upload-limit-modal-drive-cta"]').textContent, '配置 Google Drive');
+
+  assert.equal(get('mcp-srv-name').textContent, 'Settings');
+  assert.equal(get('mcp-srv-desc').textContent, 'Settings');
+  assert.equal(get('mcp-approved').textContent, '已批准');
+  assert.equal(get('mcp-org').textContent, '由组织提供');
+  assert.equal(get('mcp-blocked').textContent, '已被组织策略阻止');
+  assert.equal(get('partner-plugin').textContent, 'Firecrawl');
+
+  assert.equal(get('hm-title').textContent, '迁移你的配置与数据？');
+  assert.equal(get('hm-found').textContent, '在此电脑上检测到 Claude Code, Cursor。');
+  assert.equal(get('pi-desc').textContent, '接受邀请以将该共享项目添加到侧边栏。');
+  assert.equal(get('pi-name').textContent, 'Settings');
+  assert.equal(get('pi-exec').textContent, 'Settings');
+  assert.equal(get('pi-role').textContent, '管理员');
+  assert.equal(get('pi-by').textContent, '由 @alice 邀请');
+
+  assert.equal(get('plan-upd').textContent, '你的模型与配额已更新为新套餐。');
+  assert.equal(d.querySelector('[data-testid="remote-agents-admin-disabled-banner"]').textContent, '托管远程智能体已被组织管理员禁用。');
+  assert.equal(d.querySelector('[data-testid="remote-swarm-board-pill"]').textContent, '打开 Swarm 面板');
+  assert.equal(d.querySelector('[data-testid="rewind-request-step"]').textContent, '回退到此前状态');
+
+  assert.equal(get('auto-args-hdr').textContent, '参数');
+  assert.equal(get('auto-args-val').textContent, 'Settings');
+  assert.equal(get('think-body').textContent, 'Settings');
+
+  // Native Electron context menu Mute Tab / Unmute Tab
+  const menuOut = dom.window.__antigravity_chinese_patch__.translateMenu([
+    { id: 'toggle-mute-tab', label: 'Mute Tab' },
+    { id: 'toggle-unmute-tab', label: 'Unmute Tab' },
+  ]);
+  assert.equal(menuOut[0].label, '静音标签页');
+  assert.equal(menuOut[1].label, '取消静音标签页');
+
+  // Full restore on disable
+  dom.window.__antigravity_chinese_patch__.setEnabled(false);
+  assert.equal(get('ob-welcome').textContent, 'Welcome to Antigravity');
+  assert.equal(get('scroll-top').getAttribute('aria-label'), 'Scroll to Top');
+  assert.equal(get('scroll-bottom').getAttribute('aria-label'), 'Scroll to Bottom (3 unread)');
+  assert.equal(d.querySelector('[data-testid="side-panel-tab-audio-toggle"]').getAttribute('title'), 'Mute tab');
+  assert.equal(d.querySelector('[data-testid="html-selection-add-to-chat"]').textContent, 'Add to Chat');
+  assert.equal(get('ul-title').textContent, 'Too many files to upload');
+  assert.equal(get('mcp-approved').textContent, 'Approved');
+  assert.equal(get('pi-by').textContent, 'Invited by @alice');
+  dom.window.close();
+});

@@ -109,8 +109,39 @@ export function extractStringLiterals(source) {
   return [...candidates];
 }
 
-export function analyzeSourceContent(source, translator) {
-  const candidates = extractStringLiterals(source);
+export function extractI18nCatalogLiterals(catalogObj) {
+  if (!catalogObj || typeof catalogObj !== 'object' || Array.isArray(catalogObj)) {
+    throw new Error('Invalid Chrome i18n catalog JSON');
+  }
+  const candidates = new Set();
+  const icuPluralRegex = /^\{[A-Za-z0-9_]+,\s*plural,\s*(?:=0\s*\{([^{}]*)\}\s*)?=1\s*\{([^{}]*)\}\s*other\s*\{([^{}]*)\}\}$/;
+  for (const entry of Object.values(catalogObj)) {
+    if (!entry || typeof entry.message !== 'string') continue;
+    const norm = normalizeWhitespace(entry.message);
+    if (!norm || norm.includes('$')) continue;
+    const icu = norm.match(icuPluralRegex);
+    if (icu) {
+      const branches = [
+        ['0', icu[1]],
+        ['1', icu[2]],
+        ['3', icu[3]],
+      ];
+      for (const [sampleCount, branch] of branches) {
+        if (typeof branch !== 'string') continue;
+        const expanded = normalizeWhitespace(branch.replace(/#/g, sampleCount));
+        if (!expanded.includes('{') && !expanded.includes('}') && isLikelyUIText(expanded)) {
+          candidates.add(expanded);
+        }
+      }
+      continue;
+    }
+    if (norm.includes('{') || norm.includes('}')) continue;
+    if (isLikelyUIText(norm)) candidates.add(norm);
+  }
+  return [...candidates];
+}
+
+export function analyzeCandidates(candidates, translator) {
   const exactMatched = [];
   const ruleMatched = [];
   const falsePositiveResidue = [];
@@ -143,6 +174,10 @@ export function analyzeSourceContent(source, translator) {
   };
 }
 
+export function analyzeSourceContent(source, translator) {
+  return analyzeCandidates(extractStringLiterals(source), translator);
+}
+
 export function runDriftScan(targetPath, bundleData) {
   const translator = createTranslator({
     dictionary: bundleData.exact || {},
@@ -150,33 +185,43 @@ export function runDriftScan(targetPath, bundleData) {
   });
 
   const stat = fs.statSync(targetPath);
-  const sources = [];
+  let filesScanned = 0;
+  let analysis;
 
-  if (stat.isFile() && targetPath.endsWith('.asar')) {
-    for (const entry of readAsarJsEntries(targetPath)) {
-      sources.push(entry);
-    }
-  } else if (stat.isFile()) {
-    sources.push({ name: path.basename(targetPath), content: fs.readFileSync(targetPath, 'utf8') });
-  } else if (stat.isDirectory()) {
-    const walk = (dir) => {
-      for (const item of fs.readdirSync(dir).sort()) {
-        if (item === 'node_modules' || item.startsWith('.')) continue;
-        const full = path.join(dir, item);
-        const st = fs.statSync(full);
-        if (st.isDirectory()) walk(full);
-        else if (st.isFile() && item.endsWith('.js')) {
-          sources.push({ name: path.relative(targetPath, full), content: fs.readFileSync(full, 'utf8') });
-        }
-      }
-    };
-    walk(targetPath);
+  if (stat.isFile() && targetPath.endsWith('.json')) {
+    const raw = fs.readFileSync(targetPath, 'utf8');
+    const parsed = JSON.parse(raw);
+    filesScanned = 1;
+    analysis = analyzeCandidates(extractI18nCatalogLiterals(parsed), translator);
   } else {
-    throw new Error(`不支持的目标路径: ${targetPath}`);
+    const sources = [];
+    if (stat.isFile() && targetPath.endsWith('.asar')) {
+      for (const entry of readAsarJsEntries(targetPath)) {
+        sources.push(entry);
+      }
+    } else if (stat.isFile()) {
+      sources.push({ name: path.basename(targetPath), content: fs.readFileSync(targetPath, 'utf8') });
+    } else if (stat.isDirectory()) {
+      const walk = (dir) => {
+        for (const item of fs.readdirSync(dir).sort()) {
+          if (item === 'node_modules' || item.startsWith('.')) continue;
+          const full = path.join(dir, item);
+          const st = fs.statSync(full);
+          if (st.isDirectory()) walk(full);
+          else if (st.isFile() && item.endsWith('.js')) {
+            sources.push({ name: path.relative(targetPath, full), content: fs.readFileSync(full, 'utf8') });
+          }
+        }
+      };
+      walk(targetPath);
+    } else {
+      throw new Error(`不支持的目标路径: ${targetPath}`);
+    }
+    filesScanned = sources.length;
+    const combinedSource = sources.map((s) => s.content).join('\n');
+    analysis = analyzeSourceContent(combinedSource, translator);
   }
 
-  const combinedSource = sources.map((s) => s.content).join('\n');
-  const analysis = analyzeSourceContent(combinedSource, translator);
   const coveredCount = analysis.exactMatched.length + analysis.ruleMatched.length;
   const coverageRatio = analysis.totalCandidates > 0
     ? Number((coveredCount / analysis.totalCandidates).toFixed(4))
@@ -184,7 +229,7 @@ export function runDriftScan(targetPath, bundleData) {
 
   return {
     target: targetPath,
-    filesScanned: sources.length,
+    filesScanned,
     dictionaryExactCount: Object.keys(bundleData.exact || {}).length,
     dictionaryPatternCount: (bundleData.patterns || []).length,
     totalCandidates: analysis.totalCandidates,
@@ -204,7 +249,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const reportIdx = args.indexOf('--report');
   const reportPath = reportIdx !== -1 ? args[reportIdx + 1] : null;
   if (!target || target.startsWith('--') || !fs.existsSync(target) || (reportIdx !== -1 && !reportPath)) {
-    console.error('用法: node tools/drift-detector.mjs <bundle.js|app.asar|js-dir> [--report <report.json>]');
+    console.error('用法: node tools/drift-detector.mjs <bundle.js|i18n.json|app.asar|js-dir> [--report <report.json>]');
     process.exit(2);
   }
   const bundlePath = path.join(ROOT, 'dist/zh-CN.bundle.json');
