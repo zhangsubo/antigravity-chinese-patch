@@ -1,5 +1,12 @@
 # 更新日志
 
+## [3.0.13] - 2026-12-17
+
+- 新增 Antigravity Desktop **2.41.2**（Build `2.41.2-6477684595884032`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e15441600d9bcd1e4237c83eed0981a77425f7ff1a51335685e08fb82e8bfe63`，同时完整保留 `2.41.0` 及全部历史已验证版本）：
+  - 核验 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/computer/desktopTrayController.js`、`dist/menu.js`、`dist/updater.js` 共 7 个目标 Electron 脚本与 `2.41.0` 逐字节一致，**31 条**替换规则（12 条核心 + 19 条可选）全部精确唯一命中、零跳过；
+  - 核验内置 `swarm_board.html`（`17,577` 字节）、内嵌 Web UI `/main.js`（`14,952,541` 字节）与 `/i18n/en.json`（`541,036` 字节）与 `2.41.0` 逐字节一致，`tools/drift-detector.mjs` 扫描 `app.asar`、`/i18n/en.json` 与 `/main.js` 均为 `falsePositiveCount: 0`（无新增未覆盖 UI 文案漂移），词库保持主界面 **3,163 条**精确词条 + **148 条**动态规则、Swarm **156 条**专用精确词条 + **11 条**规则。
+- Linux x64 已在授权 Instabox `box-57bcb3`（Debian GNU/Linux 13 trixie x86_64 · XFCE · `DISPLAY=:1`）完成 `2.41.2` 静态补丁全生命周期（`doctor` / 非 root 权限拦截 / `install` / 登录页与企业 SSO 展开表单中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 逐字节还原）、`agy-zh run` 动态守护模式（`run` / `doctor` / 中英文双向实时切换 / `stop` / 客户端关闭后自动退出）与 `.desktop` 快捷方式真实桌面实测；`2.41.2` 当前设置 `native_ui_tested: false`、`native_ui_tested_platforms: ["linux"]`，macOS 与 Windows 已核验官方发行包指纹与离线 `doctor`，真机桌面实测待主人手工测试验收。
+
 ## [3.0.12] - 2026-12-15
 
 - 新增 Antigravity Desktop **2.41.0**（Build `2.41.0-4809739280973824`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e74906a27ee3569ae9f6fc53dcbc7582edc030c72e53d7ee37a9a9835c388e0f`）：

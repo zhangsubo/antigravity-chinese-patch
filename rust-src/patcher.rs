@@ -1022,7 +1022,7 @@ mod tests {
     }
 
     fn fake_tray_bytes_for(version: &str) -> &'static [u8] {
-        if matches!(version, "2.39.0" | "2.41.0") {
+        if matches!(version, "2.39.0" | "2.41.0" | "2.41.2") {
             fake_tray_bytes_v239()
         } else {
             fake_tray_bytes()
@@ -1035,7 +1035,7 @@ mod tests {
         let main_hash = sha256_hex(fake_main_bytes());
         for ver in [
             "2.22.0", "2.23.0", "2.29.1", "2.31.2", "2.32.1", "2.32.2", "2.33.0", "2.33.1",
-            "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0", "2.39.0", "2.41.0",
+            "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0", "2.39.0", "2.41.0", "2.41.2",
         ] {
             let tray_hash = sha256_hex(fake_tray_bytes_for(ver));
             if let Some(rule) = m.verified_versions.get_mut(ver) {
@@ -1115,7 +1115,7 @@ mod tests {
 
         for ver in [
             "2.22.0", "2.23.0", "2.29.1", "2.31.2", "2.32.1", "2.32.2", "2.33.0", "2.33.1",
-            "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0", "2.39.0", "2.41.0",
+            "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0", "2.39.0", "2.41.0", "2.41.2",
         ] {
             let (_tmp, root) = canonical_temp_dir();
             let (app, orig_asar) = create_darwin_app(&root, ver);
