@@ -414,7 +414,7 @@ mod tests {
         }
         let v2412 = &m.verified_versions["2.41.2"];
         assert!(v2412.is_native_ui_tested(Platform::Linux));
-        assert!(!v2412.is_native_ui_tested(Platform::Darwin));
+        assert!(v2412.is_native_ui_tested(Platform::Darwin));
         assert!(!v2412.is_native_ui_tested(Platform::Win32));
         for platform in [Platform::Darwin, Platform::Linux, Platform::Win32] {
             assert!(m.verified_rule(platform, "2.41.2").unwrap().is_some());
