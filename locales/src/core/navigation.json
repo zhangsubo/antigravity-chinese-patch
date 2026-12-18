@@ -557,5 +557,22 @@
   "Opens the New Conversation screen for this workspace": "打开此工作区的新建对话界面",
   "Not now": "暂不",
   "You have a conversation in progress. Updating will interrupt it, and it will automatically resume once the update completes.": "当前有 1 个进行中的对话。更新将暂时中断对话，并在更新完成后自动恢复。",
-  "You have a conversation in progress. Updating will cancel it and you'll need to manually restart it.": "当前有 1 个进行中的对话。更新将取消对话，之后需要手动重新启动。"
+  "You have a conversation in progress. Updating will cancel it and you'll need to manually restart it.": "当前有 1 个进行中的对话。更新将取消对话，之后需要手动重新启动。",
+  "Preferences": "偏好设置",
+  "Keyboard Shortcuts": "快捷键",
+  "Agent Access": "智能体访问权限",
+  "Permissions & domains": "权限与域名",
+  "Settings → Permissions": "设置 → 权限",
+  "Back to Permissions": "返回权限设置",
+  "Open Browser Settings": "打开浏览器设置",
+  "Open Plugins": "打开插件",
+  "Remote Control settings": "远程控制设置",
+  "Start a conversation to open this view": "请先发起对话以打开此视图",
+  "Plugin view unavailable": "插件视图不可用",
+  "This plugin view runs inside a conversation. Start a new conversation, then open it again.": "此插件视图需在对话内运行。请新建对话后重新打开。",
+  "This plugin may be uninstalled, disabled, or unavailable in your current conversation.": "此插件可能已卸载、已禁用，或在当前对话中不可用。",
+  "Saved in unavailable projects": "保存在不可用的项目中",
+  "Project General": "项目常规",
+  "Project Folders": "项目文件夹",
+  "Project Agent": "项目智能体"
 }

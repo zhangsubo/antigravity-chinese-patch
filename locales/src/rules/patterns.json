@@ -886,5 +886,527 @@
     "regex": "^Found (.+) on this computer\\.$",
     "flags": "",
     "replacement": "在此电脑上检测到 $1。"
+  },
+  {
+    "id": "computer-browser-use-admin-disabled",
+    "regex": "^(.+) can't be controlled by Computer Use\\. Browser Use is disabled by your organization's administrator\\.$",
+    "flags": "",
+    "replacement": "电脑操控无法直接控制 $1。浏览器操控已被你的组织管理员禁用。"
+  },
+  {
+    "id": "computer-browser-use-unavailable",
+    "regex": "^(.+) can't be controlled by Computer Use\\. Browser Use isn't available to handle web pages right now\\.$",
+    "flags": "",
+    "replacement": "电脑操控无法直接控制 $1。浏览器操控功能当前暂不可用。"
+  },
+  {
+    "id": "computer-browser-use-setup",
+    "regex": "^(.+) can't be controlled by Computer Use\\. Set up Browser Use in Browser Settings to handle web pages\\.$",
+    "flags": "",
+    "replacement": "电脑操控无法直接控制 $1。请在「浏览器设置」中配置浏览器操控以处理网页。"
+  },
+  {
+    "id": "computer-app-no-always-standalone",
+    "regex": "^Always isn't offered for (.+): it runs as a standalone executable without an app bundle\\.$",
+    "flags": "",
+    "replacement": "无法为 $1 提供「始终允许」：它以独立可执行文件运行，缺少应用包标识。"
+  },
+  {
+    "id": "computer-confirm-action-in-app",
+    "regex": "^Confirm action in ([^.]{1,60})$",
+    "flags": "",
+    "replacement": "在 $1 中确认操作"
+  },
+  {
+    "id": "computer-foreground-action-in-app",
+    "regex": "^Foreground action in ([^.]{1,60})$",
+    "flags": "",
+    "replacement": "在 $1 中执行前台操作"
+  },
+  {
+    "id": "computer-delete-in-app",
+    "regex": "^Delete in ([^.]{1,60})$",
+    "flags": "",
+    "replacement": "在 $1 中删除"
+  },
+  {
+    "id": "computer-purchase-in-app",
+    "regex": "^Purchase in ([^.]{1,60})$",
+    "flags": "",
+    "replacement": "在 $1 中购买"
+  },
+  {
+    "id": "computer-send-in-app",
+    "regex": "^Send in ([^.]{1,60})$",
+    "flags": "",
+    "replacement": "在 $1 中发送"
+  },
+  {
+    "id": "computer-share-in-app",
+    "regex": "^Share in ([^.]{1,60})$",
+    "flags": "",
+    "replacement": "在 $1 中分享"
+  },
+  {
+    "id": "computer-signed-by",
+    "regex": "^Signed by ([^.]{1,80})$",
+    "flags": "",
+    "replacement": "签名机构：$1"
+  },
+  {
+    "id": "computer-using-thinking-seconds",
+    "regex": "^Using computer · Thinking \\((\\d+)s\\)…$",
+    "flags": "",
+    "replacement": "正在操控电脑 · 思考中（$1 秒）…"
+  },
+  {
+    "id": "computer-using-thinking",
+    "regex": "^Using computer · Thinking…$",
+    "flags": "",
+    "replacement": "正在操控电脑 · 思考中…"
+  },
+  {
+    "id": "computer-using-apps-thinking-seconds",
+    "regex": "^Using computer · (.+) · Thinking \\((\\d+)s\\)…$",
+    "flags": "",
+    "replacement": "正在操控电脑 · $1 · 思考中（$2 秒）…"
+  },
+  {
+    "id": "computer-using-apps-thinking",
+    "regex": "^Using computer · (.+) · Thinking…$",
+    "flags": "",
+    "replacement": "正在操控电脑 · $1 · 思考中…"
+  },
+  {
+    "id": "computer-using-seconds",
+    "regex": "^Using computer \\((\\d+)s\\)$",
+    "flags": "",
+    "replacement": "正在操控电脑（$1 秒）"
+  },
+  {
+    "id": "computer-using-apps-seconds",
+    "regex": "^Using computer · (.+) \\((\\d+)s\\)$",
+    "flags": "",
+    "replacement": "正在操控电脑 · $1（$2 秒）"
+  },
+  {
+    "id": "computer-using-apps",
+    "regex": "^Using computer · (.+)$",
+    "flags": "",
+    "replacement": "正在操控电脑 · $1"
+  },
+  {
+    "id": "computer-app-completed",
+    "regex": "^(.+), completed$",
+    "flags": "",
+    "replacement": "$1，已完成"
+  },
+  {
+    "id": "computer-app-live",
+    "regex": "^(.+), live$",
+    "flags": "",
+    "replacement": "$1，实时运行中"
+  },
+  {
+    "id": "custom-mcp-duplicate-url",
+    "regex": "^An MCP server with this URL is already configured: (.+)\\.$",
+    "flags": "",
+    "replacement": "已配置使用此 URL 的 MCP 服务器：$1。"
+  },
+  {
+    "id": "custom-mcp-added-failed",
+    "regex": "^Added (.+), but it failed to start$",
+    "flags": "",
+    "replacement": "已添加 $1，但启动失败"
+  },
+  {
+    "id": "custom-mcp-header-name",
+    "regex": "^Header (\\d+) name$",
+    "flags": "",
+    "replacement": "请求头 $1 名称"
+  },
+  {
+    "id": "custom-mcp-header-value",
+    "regex": "^Header (\\d+) value$",
+    "flags": "",
+    "replacement": "请求头 $1 值"
+  },
+  {
+    "id": "custom-mcp-remove-header",
+    "regex": "^Remove header (\\d+)$",
+    "flags": "",
+    "replacement": "移除请求头 $1"
+  },
+  {
+    "id": "plugin-update-available-count",
+    "regex": "^(\\d+) plugin updates? available$",
+    "flags": "",
+    "replacement": "$1 个插件有可用更新"
+  },
+  {
+    "id": "generic-update-available-count",
+    "regex": "^(\\d+) updates? available$",
+    "flags": "",
+    "replacement": "$1 个可用更新"
+  },
+  {
+    "id": "plugin-auto-updated-needs-setup-summary",
+    "regex": "^(\\d+) auto-updated · (\\d+) needs? setup$",
+    "flags": "",
+    "replacement": "已自动更新 $1 项 · $2 项需完成设置"
+  },
+  {
+    "id": "plugin-auto-updated-needs-setup",
+    "regex": "^(\\d+) auto-updated plugins? needs? setup$",
+    "flags": "",
+    "replacement": "$1 个已自动更新的插件需完成设置"
+  },
+  {
+    "id": "plugin-auto-updated-plugins",
+    "regex": "^(\\d+) plugins? auto-updated$",
+    "flags": "",
+    "replacement": "$1 个插件已自动更新"
+  },
+  {
+    "id": "plugin-auto-updated-count",
+    "regex": "^(\\d+) auto-updated$",
+    "flags": "",
+    "replacement": "已自动更新 $1 项"
+  },
+  {
+    "id": "plugin-update-all-count",
+    "regex": "^Update all (\\d+) plugins?$",
+    "flags": "",
+    "replacement": "全部更新（$1 个插件）"
+  },
+  {
+    "id": "plugin-updated-paused-count",
+    "regex": "^Updated (\\d+) plugins?; (\\d+) paused to review changes$",
+    "flags": "",
+    "replacement": "已更新 $1 个插件；$2 个已暂停以待审核变更"
+  },
+  {
+    "id": "plugin-updated-count",
+    "regex": "^Updated (\\d+) plugins?$",
+    "flags": "",
+    "replacement": "已更新 $1 个插件"
+  },
+  {
+    "id": "plugin-setup-required-count",
+    "regex": "^Setup required to finish updating (\\d+) plugins?$",
+    "flags": "",
+    "replacement": "需完成设置以结束 $1 个插件的更新"
+  },
+  {
+    "id": "plugin-setup-required-name",
+    "regex": "^Setup required to finish updating (.+)$",
+    "flags": "",
+    "replacement": "需完成设置以结束 $1 的更新"
+  },
+  {
+    "id": "plugin-review-setup-name",
+    "regex": "^Review setup for (.+)$",
+    "flags": "",
+    "replacement": "审核 $1 的设置"
+  },
+  {
+    "id": "plugin-retry-updating-name",
+    "regex": "^Retry updating (.+)$",
+    "flags": "",
+    "replacement": "重试更新 $1"
+  },
+  {
+    "id": "plugin-updated-name-version",
+    "regex": "^Updated (.+) to (v?\\d[\\w.+-]*)$",
+    "flags": "",
+    "replacement": "已将 $1 更新至 $2"
+  },
+  {
+    "id": "plugin-updated-name-paused",
+    "regex": "^Updated (.+); paused to review changes$",
+    "flags": "",
+    "replacement": "已更新 $1；已暂停以待审核变更"
+  },
+  {
+    "id": "plugin-new-version",
+    "regex": "^New version (v?\\d[\\w.+-]*)$",
+    "flags": "",
+    "replacement": "新版本 $1"
+  },
+  {
+    "id": "plugin-delta-added-removed",
+    "regex": "^\\+(\\d+) added · (\\d+) removed$",
+    "flags": "",
+    "replacement": "+$1 新增 · $2 移除"
+  },
+  {
+    "id": "plugin-delta-added",
+    "regex": "^\\+(\\d+) added$",
+    "flags": "",
+    "replacement": "+$1 新增"
+  },
+  {
+    "id": "plugin-delta-removed",
+    "regex": "^(\\d+) removed$",
+    "flags": "",
+    "replacement": "$1 移除"
+  },
+  {
+    "id": "plugin-update-failed-partial",
+    "regex": "^Updated (\\d+) of (\\d+), (\\d+) failed: (.+)$",
+    "flags": "",
+    "replacement": "已更新 $1 / $2 项，$3 项失败：$4"
+  },
+  {
+    "id": "plugin-update-failed-count",
+    "regex": "^(\\d+) updates? failed: (.+)$",
+    "flags": "",
+    "replacement": "$1 项更新失败：$2"
+  },
+  {
+    "id": "bundle-install-count-keep",
+    "regex": "^Add bundle installs (\\d+) plugins?; the ones you already have stay as they are\\.$",
+    "flags": "",
+    "replacement": "添加此合集将安装 $1 个插件，你已安装的插件将保持不变。"
+  },
+  {
+    "id": "bundle-install-count",
+    "regex": "^Add bundle installs (\\d+) plugins?\\.$",
+    "flags": "",
+    "replacement": "添加此合集将安装 $1 个插件。"
+  },
+  {
+    "id": "bundle-blocked-skipped-count",
+    "regex": "^(\\d+) plugins? blocked by organization policy (?:is|are) skipped\\.$",
+    "flags": "",
+    "replacement": "已跳过 $1 个被组织策略阻止的插件。"
+  },
+  {
+    "id": "bundle-all-blocked-count",
+    "regex": "^(\\d+) plugins?\\. All plugins in this bundle are blocked by organization policy\\.$",
+    "flags": "",
+    "replacement": "$1 个插件。此合集中的所有插件均已被组织策略阻止。"
+  },
+  {
+    "id": "bundle-remaining-blocked-count",
+    "regex": "^(\\d+) plugins?\\. Remaining plugins are blocked by organization policy\\.$",
+    "flags": "",
+    "replacement": "$1 个插件。其余插件已被组织策略阻止。"
+  },
+  {
+    "id": "bundle-all-blocked-reason",
+    "regex": "^All plugins in this bundle are blocked by organization policy: (.+)$",
+    "flags": "",
+    "replacement": "此合集中的所有插件均已被组织策略阻止：$1"
+  },
+  {
+    "id": "bundle-remaining-blocked-reason",
+    "regex": "^Remaining plugins in this bundle are blocked by organization policy: (.+)$",
+    "flags": "",
+    "replacement": "此合集中的其余插件已被组织策略阻止：$1"
+  },
+  {
+    "id": "rc-pairing-expires-in",
+    "regex": "^Expires in (.+)$",
+    "flags": "",
+    "replacement": "剩余有效期 $1"
+  },
+  {
+    "id": "rc-remote-active-count",
+    "regex": "^Remote active \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "远程已连接（$1）"
+  },
+  {
+    "id": "rc-remote-devices-connected-count",
+    "regex": "^(\\d+) remote devices? connected to this computer\\.$",
+    "flags": "",
+    "replacement": "有 $1 台远程设备已连接到此电脑。"
+  },
+  {
+    "id": "rc-device-connected-label",
+    "regex": "^(.+) connected to this computer\\.$",
+    "flags": "",
+    "replacement": "$1 已连接到此电脑。"
+  },
+  {
+    "id": "rc-connected-mins-ago",
+    "regex": "^Connected (\\d+) mins? ago$",
+    "flags": "",
+    "replacement": "$1 分钟前连接"
+  },
+  {
+    "id": "rc-connected-hrs-ago",
+    "regex": "^Connected (\\d+) hrs? ago$",
+    "flags": "",
+    "replacement": "$1 小时前连接"
+  },
+  {
+    "id": "rc-unpair-device-id",
+    "regex": "^Unpair (.+) \\(([^)]+)\\)$",
+    "flags": "",
+    "replacement": "取消配对 $1（$2）"
+  },
+  {
+    "id": "permission-allow-for-minutes",
+    "regex": "^Allow for (\\d+) minutes?$",
+    "flags": "",
+    "replacement": "允许 $1 分钟"
+  },
+  {
+    "id": "permission-allow-for-hours",
+    "regex": "^Allow for (\\d+) hours?$",
+    "flags": "",
+    "replacement": "允许 $1 小时"
+  },
+  {
+    "id": "permission-always-allow-pattern",
+    "regex": "^Always allow '(.+)'$",
+    "flags": "",
+    "replacement": "始终允许 '$1'"
+  },
+  {
+    "id": "composer-max-attachments",
+    "regex": "^Maximum (\\d+) attachments? reached$",
+    "flags": "",
+    "replacement": "已达附件数量上限（最多 $1 个）"
+  },
+  {
+    "id": "media-zoom-reset-percent",
+    "regex": "^Zoom (\\d+%), reset to fit$",
+    "flags": "",
+    "replacement": "缩放 $1，点击重置为适应窗口"
+  },
+  {
+    "id": "media-show-n-more",
+    "regex": "^Show (\\d+) [Mm]ore$",
+    "flags": "",
+    "replacement": "再显示 $1 项"
+  },
+  {
+    "id": "media-resume-env-load-item",
+    "regex": "^Resume environment to load (.+)$",
+    "flags": "",
+    "replacement": "恢复环境以加载 $1"
+  },
+  {
+    "id": "media-resuming-env-load-item",
+    "regex": "^Resuming environment to load (.+)$",
+    "flags": "",
+    "replacement": "正在恢复环境以加载 $1"
+  },
+  {
+    "id": "media-retry-loading-item",
+    "regex": "^Retry loading (.+)$",
+    "flags": "",
+    "replacement": "重试加载 $1"
+  },
+  {
+    "id": "media-unable-to-load-image",
+    "regex": "^Unable to load image: (.+)$",
+    "flags": "",
+    "replacement": "无法加载图片：$1"
+  },
+  {
+    "id": "automation-open-details",
+    "regex": "^Open (.+) automation details$",
+    "flags": "",
+    "replacement": "打开「$1」自动化详情"
+  },
+  {
+    "id": "cookie-count-short",
+    "regex": "^(\\d+) cookies?$",
+    "flags": "",
+    "replacement": "$1 个 Cookie"
+  },
+  {
+    "id": "app-count-short",
+    "regex": "^(\\d+) apps?$",
+    "flags": "",
+    "replacement": "$1 个应用"
+  },
+  {
+    "id": "cookie-updated-sites-count",
+    "regex": "^Updated (\\d+) sites?\\.$",
+    "flags": "",
+    "replacement": "已更新 $1 个网站。"
+  },
+  {
+    "id": "cookie-imported-count",
+    "regex": "^Imported (\\d+) cookies?\\.$",
+    "flags": "",
+    "replacement": "已导入 $1 个 Cookie。"
+  },
+  {
+    "id": "cookie-imported-from-chrome",
+    "regex": "^Imported (\\d+) cookies? from Chrome\\.$",
+    "flags": "",
+    "replacement": "已从 Chrome 导入 $1 个 Cookie。"
+  },
+  {
+    "id": "cookie-failed-sites-count",
+    "regex": "^Couldn't import cookies for (\\d+) sites?\\. Try again\\.$",
+    "flags": "",
+    "replacement": "无法为 $1 个网站导入 Cookie，请重试。"
+  },
+  {
+    "id": "cookie-failed-site-name",
+    "regex": "^Couldn't import cookies for (.+)\\. Try again\\.$",
+    "flags": "",
+    "replacement": "无法为 $1 导入 Cookie，请重试。"
+  },
+  {
+    "id": "voice-dictation-blocked-http2-tls",
+    "regex": "^Your network blocked voice dictation\\. Ask your admin to allow HTTP/2 to (.+) and exempt it from TLS inspection\\.$",
+    "flags": "",
+    "replacement": "你的网络阻止了语音听写。请联系管理员放行至 $1 的 HTTP/2 连接并将其排除在 TLS 审查之外。"
+  },
+  {
+    "id": "voice-dictation-blocked-http2",
+    "regex": "^Your network blocked voice dictation\\. Ask your admin to allow HTTP/2 to (.+)\\.$",
+    "flags": "",
+    "replacement": "你的网络阻止了语音听写。请联系管理员放行至 $1 的 HTTP/2 连接。"
+  },
+  {
+    "id": "voice-dictation-blocked-tls",
+    "regex": "^Your network blocked voice dictation\\. Ask your admin to exempt (.+) from TLS inspection\\.$",
+    "flags": "",
+    "replacement": "你的网络阻止了语音听写。请联系管理员将 $1 排除在 TLS 审查之外。"
+  },
+  {
+    "id": "voice-dictation-blocked-proxy",
+    "regex": "^Your network's proxy blocked voice dictation\\. Ask your admin to allow connections to (.+)\\.$",
+    "flags": "",
+    "replacement": "你的网络代理阻止了语音听写。请联系管理员放行至 $1 的连接。"
+  },
+  {
+    "id": "price-input-per-million",
+    "regex": "^Input: (.+) / 1M tokens$",
+    "flags": "",
+    "replacement": "输入：$1 / 百万 tokens"
+  },
+  {
+    "id": "price-output-per-million",
+    "regex": "^Output: (.+) / 1M tokens$",
+    "flags": "",
+    "replacement": "输出：$1 / 百万 tokens"
+  },
+  {
+    "id": "price-cache-per-million",
+    "regex": "^Cache: (.+) / 1M tokens$",
+    "flags": "",
+    "replacement": "缓存：$1 / 百万 tokens"
+  },
+  {
+    "id": "also-saved-in-project",
+    "regex": "^Also saved in (.+)$",
+    "flags": "",
+    "replacement": "同时保存在 $1 中"
+  },
+  {
+    "id": "project-archived-label",
+    "regex": "^(.+) \\(archived\\)$",
+    "flags": "",
+    "replacement": "$1（已归档）"
   }
 ]

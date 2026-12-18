@@ -70,7 +70,10 @@ export function createScanner(translator, options = {}) {
     const isSecondaryPill = Boolean(
       node.parentElement?.closest('.rounded-full.bg-secondary,[data-testid="customization-new-badge"]')
     );
-    const target = translator.translate(key, { normalized: true, isSecondaryPill });
+    const isSettingsSidebarHeading = Boolean(
+      node.parentElement?.matches('h2,h3') && node.parentElement.closest('[data-testid="settings-sidebar"]')
+    );
+    const target = translator.translate(key, { normalized: true, isSecondaryPill, isSettingsSidebarHeading });
     if (!target) return;
     const translated = current.replace(/\S[\s\S]*\S|\S/, target);
     records.set(node, { original: current, translated });
@@ -187,7 +190,10 @@ export function createScanner(translator, options = {}) {
     settingsRoot = roots.find((root) => {
       if (root.matches?.('[aria-label="Settings"].settings-modal-container')) return true;
       const names = [...root.querySelectorAll('button')].map(originalText);
-      return ['General', 'Application', 'Appearance'].every((name) => names.includes(name)) &&
+      const hasLegacyNav = ['General', 'Application', 'Appearance'].every((name) => names.includes(name));
+      const hasV242Nav = ['General', 'Appearance'].every((name) => names.includes(name)) &&
+        ['Voice', 'Keyboard Shortcuts', 'Shortcuts', 'Permissions', 'Notifications'].some((name) => names.includes(name));
+      return (hasLegacyNav || hasV242Nav) &&
         [...root.querySelectorAll('h1,h2')].some((h) => originalText(h) === 'Settings');
     });
     return settingsRoot;
@@ -236,7 +242,7 @@ export function createScanner(translator, options = {}) {
       if ((label && navigationLabels.has(label)) || (knownLink && navigationLabels.has(text)) ||
         (testId && sidebarTestIds.has(testId)) ||
         text === 'Provide Feedback' || text === 'Give Feedback' ||
-        (!rowChild && (/^See all \(\d+\)$/.test(text) || text === 'See all' || text === 'See less' || text === 'Show less'))) {
+        (!rowChild && (/^See all \(\d+\)$/.test(text) || /^Show \d+ [Mm]ore$/.test(text) || text === 'See all' || text === 'See less' || text === 'Show less'))) {
         translateTree(el);
       }
     }
@@ -363,8 +369,11 @@ export function createScanner(translator, options = {}) {
           for (const ed of card.querySelectorAll('[data-testid="permission-target-editor"]')) {
             if (ed.closest('[tabindex="-1"]') === card) translateAttrs(ed);
           }
-          for (const dt of card.querySelectorAll('[data-testid="permission-download-details"] dt')) {
+          for (const dt of card.querySelectorAll('[data-testid="permission-download-details"] dt,[data-testid="permission-upload-details"] dt')) {
             if (dt.closest('[tabindex="-1"]') === card) translateDownloadDetailTerm(dt);
+          }
+          for (const hint of card.querySelectorAll('[data-testid="permission-upload-scroll-hint"]')) {
+            if (hint.closest('[tabindex="-1"]') === card) translateTree(hint);
           }
           for (const span of card.querySelectorAll('span')) {
             if (span.closest('[tabindex="-1"]') === card && span.children.length === 0 &&
@@ -430,8 +439,11 @@ export function createScanner(translator, options = {}) {
       for (const el of card.querySelectorAll('[data-testid="permission-target-editor"],[role="radiogroup"]')) {
         translateAttrs(el);
       }
-      for (const dt of card.querySelectorAll('[data-testid="permission-download-details"] dt')) {
+      for (const dt of card.querySelectorAll('[data-testid="permission-download-details"] dt,[data-testid="permission-upload-details"] dt')) {
         translateDownloadDetailTerm(dt);
+      }
+      for (const hint of card.querySelectorAll('[data-testid="permission-upload-scroll-hint"]')) {
+        translateTree(hint);
       }
       for (const opt of card.querySelectorAll('[data-testid^="inline-permission-scope-"]')) {
         const spans = [...opt.querySelectorAll('span')].filter(
@@ -466,7 +478,9 @@ export function createScanner(translator, options = {}) {
         '[data-testid="inline-card-add-note"],[data-testid="inline-card-in-chat"],' +
         '[data-testid="inline-card-skip"],[data-testid="inline-card-next"],' +
         '[data-testid="inline-card-submit"],[data-testid="inline-card-retry"],' +
-        '[data-testid="inline-card-settled-label"],[data-testid="inline-card-freeform-submit"]'
+        '[data-testid="inline-card-settled-label"],[data-testid="inline-card-freeform-submit"],' +
+        '[data-testid="inline-card-recommended-badge"],' +
+        '[data-testid="mcp-elicitation-decline-button"],[data-testid="mcp-elicitation-submit-button"]'
       )) {
         translateTree(el);
       }
@@ -516,7 +530,18 @@ export function createScanner(translator, options = {}) {
       '[data-testid="computer-subagent-watch-live"],[data-testid="toast-notification-dismiss"],' +
       '.agy-selection-pill,[data-testid="html-selection-comment"],[data-testid="html-selection-add-to-chat"],' +
       '[data-testid="artifact-review-trigger"],[data-testid="artifact-review-popup"],' +
-      '[data-testid="markdown-table-expand"]'
+      '[data-testid="markdown-table-expand"],' +
+      '[data-testid="chat-automation-card"],[data-testid="chat-composer-context-folder"],' +
+      '[data-testid="chat-composer-zipping-folder"],[data-testid="compact-media-show-more"],' +
+      '[data-testid="context-usage-popover"],[data-testid="computer-browser-use-prompt"],' +
+      '[data-testid="computer-subagent-thinking"],[data-testid="running-items-computer-subagents"],' +
+      '[data-testid="dictation-native-audio-prompt"],[data-testid="environment-selector-trigger"],' +
+      '[data-testid="environment-selector-menu"],[data-testid="configure-branches-trigger"],' +
+      '[data-testid="inline-card-recommended-badge"],[data-testid="mcp-elicitation-decline-button"],' +
+      '[data-testid="mcp-elicitation-submit-button"],[data-testid="read-file-media-inline-resume"],' +
+      '[data-testid="revert-prefork-note"],[data-testid="suggested-input-tab-badge"],' +
+      '[data-testid="webview-picked-element-actions"],[data-testid="webview-picked-element-add-to-chat"],' +
+      '[data-testid="webview-picked-element-comment"],[data-testid="rc-status-pill"]'
     )) {
       translateTree(el);
       translateAttrs(el);
@@ -709,7 +734,11 @@ export function createScanner(translator, options = {}) {
       '[data-testid="fg-stage-exit-split-button"],[data-testid="file-viewer-reconnecting-banner"],' +
       '[data-testid="preview-slow-guard-banner"],[data-testid="preview-switch-to-workspace"],' +
       '[data-testid="browser-unembeddable-open-workspace"],[data-testid="artifact-no-preview"],' +
-      '[data-testid="binary-file-no-preview"],[data-testid="artifact-pdf-fallback"]'
+      '[data-testid="binary-file-no-preview"],[data-testid="artifact-pdf-fallback"],' +
+      '[data-testid="computer-live-window-clear-all"],[data-testid="computer-live-window-tab-dismiss"],' +
+      '[data-testid="file-tree-paused-notice"],[data-testid="media-modal-side-panel"],' +
+      '[data-testid="media-modal-side-panel-toggle"],[data-testid="media-zoom-controls"],' +
+      '[data-testid="url-security-chrome-import-profile-ineligible"]'
     )) {
       translateTree(el);
       translateAttrs(el);
@@ -746,7 +775,11 @@ export function createScanner(translator, options = {}) {
       '[data-testid="customizations-add-button"],[data-testid="customizations-add-menu"],' +
       '[data-testid="customizations-environment-switcher"],[data-testid="customizations-environment-menu"],' +
       '[data-testid="customizations-loading-state"],[data-testid="customizations-offline-state"],' +
-      '[data-testid="mcp-store-row"]'
+      '[data-testid="mcp-store-row"],[data-testid="add-custom-mcp-server-button"],' +
+      '[data-testid="customization-needs-review-badge"],[data-testid="declared-permissions-list"],' +
+      '[data-testid="declared-permissions-arg-list"],[data-testid="plugin-auth-scopes-toggle"],' +
+      '[data-testid="plugin-card-update-button"],[data-testid="plugin-detail-update-button"],' +
+      '[data-testid="plugin-updates-trigger"],[data-testid="plugin-updates-popover"]'
     )) {
       translateTree(el);
       for (const attrEl of el.querySelectorAll('[aria-label],[title]')) translateAttrs(attrEl);
@@ -795,7 +828,9 @@ export function createScanner(translator, options = {}) {
       '[data-testid="new-team-agents-popover"],[data-testid="select-plan-screen"],' +
       '[data-testid="upload-limit-modal-dismiss"],[data-testid="upload-limit-modal-drive-cta"],' +
       '[data-testid="update-confirm-modal-cancel"],[data-testid="update-confirm-modal-confirm"],' +
-      '[data-testid="markdown-table-modal"],[data-testid="project-invites-popover"]'
+      '[data-testid="markdown-table-modal"],[data-testid="project-invites-popover"],' +
+      '[data-testid="custom-mcp-server-form"],[data-testid="configure-branches-dialog"],' +
+      '[data-testid="rc-pairing-modal"],[data-testid="rc-status-popover"]'
     )) {
       const dialog = marker.closest('[role="dialog"],[role="group"]') || marker;
       if (dialog) {
@@ -825,7 +860,9 @@ export function createScanner(translator, options = {}) {
       '[data-testid="model-selector-header-refresh"],[data-testid="model-selector-mode-back"],' +
       '[data-testid="model-selector-mode-pill"],[data-testid="model-selector-mode-row"],' +
       '[data-testid="model-selector-picker-effort-box"],[data-testid="model-selector-picker-effort-pill"],' +
-      '[data-testid="model-selector-picker-quota"],[data-testid="title-bar-copy-link-menu-item"]'
+      '[data-testid="model-selector-picker-quota"],[data-testid="title-bar-copy-link-menu-item"],' +
+      '[data-testid="computer-app-policy-signer"],[data-testid="dictation-settings-native-audio"],' +
+      '[data-testid="rc-settings-pair-device-row"],[data-testid="rc-open-settings"]'
     )) {
       translateTree(el);
       for (const sub of el.querySelectorAll('[aria-label],[title]')) translateAttrs(sub);

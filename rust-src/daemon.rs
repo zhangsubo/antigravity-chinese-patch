@@ -1,8 +1,8 @@
 use crate::cdp::{fetch_targets, poll_and_inject};
 use crate::custom_dict::{load_custom_translations, LoadedCustomDict};
 use crate::platform::{
-    app_platform, default_app_path, is_main_app_running, lexically_abs, user_log_file,
-    user_runtime_dir, Platform, RealSystemOps,
+    app_platform, default_app_path, is_main_app_running, lexically_abs, resolve_executable_rel,
+    user_log_file, user_runtime_dir, Platform, RealSystemOps,
 };
 #[cfg(windows)]
 use crate::platform::terminate_daemon_pid_windows;
@@ -288,7 +288,7 @@ fn launch_app_with_cdp(app: &Path, platform: Platform, port: u16) -> Result<(), 
             Ok(())
         }
         Platform::Linux => {
-            let exe = app.join(platform.executable_rel());
+            let exe = app.join(resolve_executable_rel(app, platform));
             Command::new(&exe)
                 .arg(&port_flag)
                 .arg(addr_flag)
@@ -300,7 +300,7 @@ fn launch_app_with_cdp(app: &Path, platform: Platform, port: u16) -> Result<(), 
             Ok(())
         }
         Platform::Win32 => {
-            let exe = app.join(platform.executable_rel());
+            let exe = app.join(resolve_executable_rel(app, platform));
             let mut cmd = Command::new(&exe);
             cmd.arg(&port_flag)
                 .arg(addr_flag)
@@ -328,7 +328,7 @@ pub fn run_cdp(opts: RunOptions) -> Result<RunReport, String> {
     if !app.exists() {
         return Err(format!("Antigravity app not found at {}", app.display()));
     }
-    let exe_file = app.join(platform.executable_rel());
+    let exe_file = app.join(resolve_executable_rel(&app, platform));
     if !exe_file.exists() {
         return Err(format!(
             "Antigravity executable not found at {}",

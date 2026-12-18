@@ -50,6 +50,11 @@ export const SKIP_TESTIDS = new Set([
   'session-status-latest',
   'automation-raw-args-text', 'permission-mcp-server-header',
   'permission-tool-summary', 'mobile-deployment-name', 'live-browser-ime-preedit',
+  'compact-media-caption', 'computer-app-policy-path', 'custom-mcp-server-url-readonly',
+  'permission-upload-file-label', 'permission-upload-file-path', 'permission-upload-file-stem',
+  'permission-upload-file-tail', 'permission-upload-file-size', 'permission-tool-full-description',
+  'rc-pairing-code', 'sidebar-header-wordmark', 'configure-branches-folder-label',
+  'chat-automation-card-open', 'media-modal-video-callout', 'media-modal-video-hover-tooltip',
 ]);
 
 export const SKIP_SELECTOR =
@@ -81,7 +86,8 @@ export const SKIP_SELECTOR =
   '[data-testid="mcp-store-row"] .line-clamp-2,' +
   '[data-testid^="project-invite-row-"] span.truncate.font-medium,[data-testid^="project-invite-row-"] span.font-mono,' +
   '[data-testid="artifact-no-preview"] div.flex-wrap > span,[data-testid="binary-file-no-preview"] div.flex-wrap > span,' +
-  '[data-testid="artifact-pdf-fallback"] div.flex-wrap > span';
+  '[data-testid="artifact-pdf-fallback"] div.flex-wrap > span,' +
+  '[data-testid="plugin-updates-row"] span.font-medium.truncate,[data-testid="plugin-auto-updates-row"] span.font-medium.truncate';
 
 // Model/user data nodes, even when rendered inside a UI popup.
 export const CONTENT =
@@ -275,6 +281,38 @@ export const UI_TARGET_TESTIDS = new Set([
   'settings-import-again', 'settings-import-back-home', 'settings-import-success', 'settings-import-skipped-sessions',
   'banked-resets-use-button', 'banked-resets-vault-toggle', 'rewind-request-step',
   'title-bar-copy-link-menu-item', 'overview-panel-host-header', 'automation-raw-args',
+  'add-custom-mcp-server-button', 'custom-mcp-server-form', 'custom-mcp-server-own-client',
+  'custom-mcp-server-add-header', 'custom-mcp-server-back', 'custom-mcp-server-cancel',
+  'custom-mcp-server-continue', 'custom-mcp-server-submit',
+  'customization-needs-review-badge', 'declared-permissions-list', 'declared-permissions-arg-list',
+  'plugin-auth-scopes-toggle', 'plugin-auto-updates-clear-button', 'plugin-auto-updates-review-button',
+  'plugin-auto-updates-row', 'plugin-auto-updates-setup-warning', 'plugin-auto-updates-toggle',
+  'plugin-card-update-button', 'plugin-detail-update-button', 'plugin-updates-all-button',
+  'plugin-updates-error', 'plugin-updates-popover', 'plugin-updates-row', 'plugin-updates-trigger',
+  'rc-open-settings', 'rc-pairing-code-expiry', 'rc-pairing-code-replaced-note',
+  'rc-pairing-copy-code-button', 'rc-pairing-copy-link-row', 'rc-pairing-error',
+  'rc-pairing-expired-banner', 'rc-pairing-fallback-panel', 'rc-pairing-generate-new-code-button',
+  'rc-pairing-initializing', 'rc-pairing-loading', 'rc-pairing-modal', 'rc-pairing-new-code-button',
+  'rc-pairing-one-time-warning', 'rc-pairing-qr-section', 'rc-pairing-refresh-error',
+  'rc-pairing-refresh-error-dismiss', 'rc-pairing-retry-button',
+  'rc-settings-pair-device-button', 'rc-settings-pair-device-row',
+  'rc-status-pill', 'rc-status-popover',
+  'configure-branches-dialog', 'configure-branches-trigger',
+  'dictation-native-audio-prompt', 'dictation-native-audio-prompt-dismiss', 'dictation-native-audio-prompt-switch',
+  'dictation-settings-native-audio',
+  'computer-app-policy-signer', 'computer-browser-use-prompt', 'computer-browser-use-primary',
+  'computer-browser-use-dismiss', 'computer-live-window-clear-all', 'computer-live-window-tab-dismiss',
+  'computer-subagent-thinking', 'running-items-computer-subagents',
+  'chat-automation-card', 'chat-automation-card-enable', 'chat-composer-context-folder',
+  'chat-composer-zipping-folder', 'compact-media-show-more', 'context-usage-popover',
+  'environment-selector-trigger', 'environment-selector-menu', 'file-tree-paused-notice',
+  'inline-card-recommended-badge', 'mcp-elicitation-decline-button', 'mcp-elicitation-submit-button',
+  'media-modal-side-panel', 'media-modal-side-panel-toggle', 'media-zoom-controls',
+  'media-zoom-in', 'media-zoom-out', 'media-zoom-reset',
+  'permission-upload-details', 'permission-upload-scroll-hint',
+  'read-file-media-inline-resume', 'revert-prefork-note', 'suggested-input-tab-badge',
+  'url-security-chrome-import-profile-ineligible',
+  'webview-picked-element-actions', 'webview-picked-element-add-to-chat', 'webview-picked-element-comment',
 ]);
 
 export const UI_TARGETS_SELECTOR =
@@ -327,28 +365,32 @@ export function hasUiTargetDescendant(root, isAllowedCandidate) {
 }
 
 export const settingsNavIds = new Set([
-  'General', 'App', 'Appearance', 'Browser', 'Project 4K',
-  'Interface Layout', 'Shortcuts', 'Notifications', 'Models', 'Customizations', 'Credentials', 'Developer',
-  'Running', 'Provide Feedback', 'Give Feedback', 'Account', 'Conversations', 'Import',
-  'Projects', 'Environments',
+  'General', 'App', 'Appearance', 'Voice', 'Browser', 'Project 4K',
+  'Interface Layout', 'Shortcuts', 'Notifications', 'Models', 'Permissions', 'Agents', 'AgentAccess',
+  'Customizations', 'Credentials', 'Developer',
+  'Running', 'Jetski Chat', 'Provide Feedback', 'Give Feedback', 'Account', 'Conversations', 'Import',
+  'Projects', 'Environments', 'Project General', 'Project Folders', 'Project Agent',
 ]);
 
 export const supportedSettingsHeadings = [
-  'General', 'Application', 'Appearance', 'Browser', 'Approved Sites',
-  'Browser Actuation Permissions', 'Computer Use', 'Models & Usage', 'Shortcuts', 'Account',
-  'Provide Feedback', 'Give Feedback', 'Customizations', 'Credentials', 'Notifications', 'Import',
-  'Project 4K', 'Interface Layout', 'Permissions', 'Global Permissions',
+  'General', 'Application', 'Appearance', 'Voice', 'Browser', 'Approved Sites',
+  'Browser Actuation Permissions', 'Computer Use', 'Models & Usage', 'Shortcuts', 'Keyboard Shortcuts', 'Account',
+  'Provide Feedback', 'Give Feedback', 'Customizations', 'Plugins', 'Credentials', 'Notifications', 'Import',
+  'Project 4K', 'Interface Layout', 'Permissions', 'Permissions & domains', 'Global Permissions',
   'GitHub Permissions', 'File Permissions', 'Network Permissions',
   'Terminal Commands', 'Tool Permissions', 'Commands Outside Sandbox', 'MCP Tools', 'Add MCP Servers', 'Manage Hooks', 'Plugin permissions',
   'Build With Google Plugins', 'Select your license', 'Developer',
+  'Agents', 'Agent Access', 'Jetski Chat',
   'Workspaces', 'Projects', 'Not in Project', 'Environments', 'Running (Dev only)',
+  'Project General', 'Project Folders', 'Project Agent',
+  'Workspace General', 'Workspace Folders', 'Workspace Agent',
 ];
 
 export const fallbackSettingsTexts = new Set([
-  'Settings', 'General', 'Application', 'Appearance', 'Browser', 'Approved Sites',
-  'Browser Actuation Permissions', 'Computer Use', 'Models', 'Conversations', 'Shortcuts', 'Import',
-  'Provide Feedback', 'Give Feedback', 'Account', 'Customizations', 'Credentials',
-  'Notifications', 'Project 4K', 'Interface Layout', 'Permissions',
+  'Settings', 'Preferences', 'Agent', 'System', 'General', 'Application', 'Appearance', 'Voice', 'Browser', 'Approved Sites',
+  'Browser Actuation Permissions', 'Computer Use', 'Models', 'Conversations', 'Shortcuts', 'Keyboard Shortcuts', 'Import',
+  'Provide Feedback', 'Give Feedback', 'Customizations', 'Plugins', 'Credentials',
+  'Notifications', 'Project 4K', 'Interface Layout', 'Permissions', 'Permissions & domains', 'Agents', 'Agent Access',
   'Global Permissions', 'GitHub Permissions', 'Tool Permissions', 'Commands Outside Sandbox', 'Plugin permissions', 'Developer', 'Back',
   'Workspaces', 'Projects', 'Not in Project', 'Environments',
   'Settings for conversations outside of projects.',
@@ -442,10 +484,13 @@ export const permissionOptionSafeTexts = new Set([
 
 export const permissionDownloadLabels = {
   File: '文件',
+  Files: '文件',
   From: '来源',
   'Redirected from': '重定向自',
   Type: '类型',
   'Save to': '保存至',
+  To: '目标',
+  Destination: '目标位置',
 };
 
 export const approvalButtonSafeTexts = new Set([
