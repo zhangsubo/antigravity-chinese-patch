@@ -1,5 +1,18 @@
 # 更新日志
 
+## [3.0.13] - 2026-12-19
+
+- 新增 Antigravity Desktop **2.42.0**（Build `2.42.0-6194469217894400`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `8,260,069` 字节，SHA-256 `bbf8e02cfd449ce29ea0f3276dfc536150321ea5c385bf1d95a436a464961d05`）：
+  - 核验 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/computer/desktopTrayController.js`、`dist/menu.js`、`dist/updater.js` 共 31 条规则（12 核心 + 19 可选）全部精确唯一命中，零跳过；内置 `swarm_board.html`（`17,577` 字节）与 `2.41.0` / `2.39.0` 逐字节一致。
+- **Linux `2.42.0` 主程序更名兼容（`antigravity-app` / `antigravity`）**：
+  - 上游 Linux `2.42.0` 将主可执行文件由 `antigravity` 更名为 `antigravity-app`；更新 `rust-src/platform.rs`、`rust-src/daemon.rs`、`rust-src/patcher.rs` 及 `tools/compatibility.json`（新增 `linux_executables: ["antigravity-app", "antigravity"]`），全面兼容新旧 Linux 目录自动探测、路径校验、静态安装/备份校验/无损还原、CDP 启动与运行态进程拦截（补齐 Rust 单测至 **34 / 34** 通过）。
+- 全面适配 Desktop `2.42.0` 新增 Web 界面与防误译边界保护（主界面精确词条由 3,163 条增至 **3,355 条**，动态规则由 148 条增至 **235 条**；Swarm 面板保持 **156 条**精确词条 + **11 条**规则）：
+  - **新版设置中心布局与语音/语言项**：适配 `2.42.0` 设置中心精简侧边栏（`Preferences` / `Agent` / `System` 分组、`Application` 并入 `General`、`Shortcuts` 标题更新为 `Keyboard Shortcuts`、新增 `Voice` / `Permissions` / `Agent Access` / `Plugins` / `Language` 显示语言与 `Native audio dictation` 原生音频听写设置），保持向后兼容旧版设置页；
+  - **自定义 MCP 服务器与插件自动更新**：适配自定义 MCP 服务器向导（`add-custom-mcp-server-button`、`custom-mcp-server-form`，严格保护 `custom-mcp-server-url-readonly`）及插件更新与自动更新审核浮层（`plugin-updates-*`、`plugin-auto-updates-*`、`customization-needs-review-badge`，严格保护插件原名）；
+  - **远程控制设备配对与状态胶囊**：适配 `rc-pairing-modal`、`rc-status-pill`、`rc-status-popover`、`rc-settings-pair-device-*`（严格保护一次性 10 位配对码 `rc-pairing-code`）；
+  - **电脑操控、上传详情与媒体查看器**：适配浏览器操控建议卡片（`computer-browser-use-prompt`）、电脑操控实时窗口清理与签名信息（`computer-app-policy-signer`，保护应用路径 `computer-app-policy-path`）、对话自动化卡片（`chat-automation-card`，保护自定义自动化名称 `chat-automation-card-open`）、上传文件权限详情（`permission-upload-details`，保护文件名/路径/大小 `permission-upload-file-*`）、分支配置弹窗（`configure-branches-dialog`，保护文件夹名）、环境暂停恢复与媒体查看器缩放控制（`media-zoom-controls`、`media-modal-side-panel`，保护标题 `compact-media-caption`）、内置浏览器元素拾取浮条与分叉前回退提示（`revert-prefork-note`）；补充 2.42.0 自动化回归测试（JS 测试 **54 / 54** 通过，`drift-detector` 全量扫描 `app.asar` / `/i18n/en.json` / `/main.js` 零误报）。
+- Linux x64 已在 Instabox `box-57bcb3`（Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）完成 `2.42.0` 静态补丁全生命周期（免 `--app` 自动探测 `antigravity-app` / 非 root 权限拦截 / `install` / 登录页与企业 SSO 中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 逐字节还原）、`agy-zh run` 动态守护模式（`run` / `doctor` / 中英文双向切换 / `stop` / 客户端关闭后 `~2s` 自动退出）与 `.desktop` 快捷方式实测；`2.42.0` 当前设置 `native_ui_tested: false`、`native_ui_tested_platforms: ["linux"]`，macOS 与 Windows 已核验发行包指纹与离线 `doctor`，真机桌面实测待手工验收。
+
 ## [3.0.12] - 2026-12-15
 
 - 新增 Antigravity Desktop **2.41.0**（Build `2.41.0-4809739280973824`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e74906a27ee3569ae9f6fc53dcbc7582edc030c72e53d7ee37a9a9835c388e0f`）：

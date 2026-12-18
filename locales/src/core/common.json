@@ -747,5 +747,11 @@
   "⌥⏎ Queues after the turn": "⌥⏎ 当前轮次结束后排队发送",
   "⌥⏎ Sends immediately": "⌥⏎ 立即发送",
   "⏎ Queues after the turn": "⏎ 当前轮次结束后排队发送",
-  "⏎ Sends immediately": "⏎ 立即发送"
+  "⏎ Sends immediately": "⏎ 立即发送",
+  "Update required": "需要更新",
+  "Dismiss Tip": "关闭提示",
+  "Dismiss artifact update notice": "关闭产物更新通知",
+  "Dismiss attachment error": "关闭附件错误提示",
+  "Dismiss service announcement": "关闭服务公告",
+  "Sign in to finish setting up this plugin.": "请登录以完成此插件的设置。"
 }

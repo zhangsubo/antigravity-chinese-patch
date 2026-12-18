@@ -344,7 +344,7 @@ pub fn stale_backup_version(
     }
 
     let platform = app_platform(app);
-    let exe_rel = platform.executable_rel();
+    let exe_rel = crate::platform::resolve_executable_rel(backup, platform);
     let required = if platform == Platform::Darwin {
         ["Contents/Info.plist", "Contents/Resources/app.asar"]
     } else {
@@ -668,7 +668,8 @@ pub fn install_app_with(
             tool_version: Some(TOOL_VERSION.to_string()),
         }
     } else {
-        let exe_bytes = fs::read(app.join(platform.executable_rel()))
+        let exe_rel = crate::platform::resolve_executable_rel(&app, platform);
+        let exe_bytes = fs::read(app.join(exe_rel))
             .map_err(|e| format!("Failed to read original executable: {e}"))?;
         StateMetadata {
             schema: 2,
@@ -825,9 +826,9 @@ pub fn restore_app_with(app: &Path, ops: &dyn SystemOps) -> Result<RestoreReport
     ensure_writable(&targets, platform, ops)?;
     ensure_stopped(&app, platform, ops)?;
 
-    let exe_rel = platform.executable_rel();
     if !backup.exists() && app.exists() {
         assert_app_path(&app)?;
+        let app_exe_rel = crate::platform::resolve_executable_rel(&app, platform);
         if platform == Platform::Darwin {
             let cur_asar = fs::read(app.join("Contents/Resources/app.asar"))
                 .map_err(|e| format!("Failed to read app.asar: {e}"))?;
@@ -849,7 +850,7 @@ pub fn restore_app_with(app: &Path, ops: &dyn SystemOps) -> Result<RestoreReport
         } else {
             let cur_asar = fs::read(app.join("resources/app.asar"))
                 .map_err(|e| format!("Failed to read app.asar: {e}"))?;
-            let cur_exe = fs::read(app.join(exe_rel))
+            let cur_exe = fs::read(app.join(app_exe_rel))
                 .map_err(|e| format!("Failed to read executable: {e}"))?;
             if sha256_hex(&cur_asar) == metadata.original_asar
                 && Some(sha256_hex(&cur_exe)) == metadata.original_executable
@@ -885,7 +886,8 @@ pub fn restore_app_with(app: &Path, ops: &dyn SystemOps) -> Result<RestoreReport
         if !backup.is_dir() {
             return Err("Backup directory is missing".to_string());
         }
-        for relative in [exe_rel, "resources/app.asar"] {
+        let backup_exe_rel = crate::platform::resolve_executable_rel(&backup, platform);
+        for relative in [backup_exe_rel, "resources/app.asar"] {
             let bf = backup.join(relative);
             if !bf.is_file()
                 || is_link(&bf)
@@ -900,7 +902,7 @@ pub fn restore_app_with(app: &Path, ops: &dyn SystemOps) -> Result<RestoreReport
         if sha256_hex(&bak_asar) != metadata.original_asar {
             return Err("Backup archive checksum mismatch".to_string());
         }
-        let bak_exe = fs::read(backup.join(exe_rel))
+        let bak_exe = fs::read(backup.join(backup_exe_rel))
             .map_err(|e| format!("Failed to read backup executable: {e}"))?;
         if Some(sha256_hex(&bak_exe)) != metadata.original_executable {
             return Err("Backup executable checksum mismatch".to_string());
@@ -1022,7 +1024,7 @@ mod tests {
     }
 
     fn fake_tray_bytes_for(version: &str) -> &'static [u8] {
-        if matches!(version, "2.39.0" | "2.41.0") {
+        if matches!(version, "2.39.0" | "2.41.0" | "2.42.0") {
             fake_tray_bytes_v239()
         } else {
             fake_tray_bytes()
@@ -1036,6 +1038,7 @@ mod tests {
         for ver in [
             "2.22.0", "2.23.0", "2.29.1", "2.31.2", "2.32.1", "2.32.2", "2.33.0", "2.33.1",
             "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0", "2.39.0", "2.41.0",
+            "2.42.0",
         ] {
             let tray_hash = sha256_hex(fake_tray_bytes_for(ver));
             if let Some(rule) = m.verified_versions.get_mut(ver) {
@@ -1116,6 +1119,7 @@ mod tests {
         for ver in [
             "2.22.0", "2.23.0", "2.29.1", "2.31.2", "2.32.1", "2.32.2", "2.33.0", "2.33.1",
             "2.34.0", "2.35.0", "2.35.2", "2.36.0", "2.37.0", "2.38.0", "2.39.0", "2.41.0",
+            "2.42.0",
         ] {
             let (_tmp, root) = canonical_temp_dir();
             let (app, orig_asar) = create_darwin_app(&root, ver);
@@ -1454,5 +1458,39 @@ mod tests {
 
         restore_app_with(&app, &ops).unwrap();
         assert_eq!(fs::read(app.join("resources/app.asar")).unwrap(), orig_asar);
+    }
+
+    #[test]
+    fn linux_v242_antigravity_app_install_and_restore() {
+        let m = test_manifest();
+        let ops = MockInstallerOps::default();
+        let dict = LoadedCustomDict::empty();
+        let (_tmp, root) = canonical_temp_dir();
+        let app = root.join("Antigravity-x64");
+        fs::create_dir_all(app.join("resources")).unwrap();
+        fs::write(app.join("antigravity-app"), b"\x7fELF-fake-2.42.0").unwrap();
+        let orig_asar = build_test_archive(&[
+            (
+                "package.json",
+                br#"{"name":"antigravity","productName":"Antigravity","version":"2.42.0"}"#,
+            ),
+            ("dist/preload.js", fake_preload_bytes()),
+            ("dist/main.js", fake_main_bytes()),
+            ("dist/tray.js", fake_tray_bytes_for("2.42.0")),
+            ("asset", b"linux-242-unchanged"),
+        ]);
+        fs::write(app.join("resources/app.asar"), &orig_asar).unwrap();
+
+        let rep = install_app_with(&app, InstallOptions::default(), &dict, &m, &ops).unwrap();
+        assert!(rep.patched);
+        assert_eq!(rep.platform, "linux");
+        assert_eq!(rep.version, "2.42.0");
+
+        restore_app_with(&app, &ops).unwrap();
+        assert_eq!(fs::read(app.join("resources/app.asar")).unwrap(), orig_asar);
+        assert_eq!(
+            fs::read(app.join("antigravity-app")).unwrap(),
+            b"\x7fELF-fake-2.42.0"
+        );
     }
 }

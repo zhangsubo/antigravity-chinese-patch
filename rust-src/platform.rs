@@ -60,6 +60,14 @@ impl Platform {
         }
     }
 
+    pub fn executable_rel_candidates(self) -> &'static [&'static str] {
+        match self {
+            Platform::Darwin => &["Contents/MacOS/Antigravity"],
+            Platform::Linux => &["antigravity-app", "antigravity"],
+            Platform::Win32 => &["Antigravity.exe"],
+        }
+    }
+
     pub fn asar_rel(self) -> &'static str {
         match self {
             Platform::Darwin => "Contents/Resources/app.asar",
@@ -479,7 +487,11 @@ pub fn app_platform(app: &Path) -> Platform {
     if abs.join("Antigravity.exe").exists() || backup.join("Antigravity.exe").exists() {
         return Platform::Win32;
     }
-    if abs.join("antigravity").exists() || backup.join("antigravity").exists() {
+    if abs.join("antigravity-app").exists()
+        || backup.join("antigravity-app").exists()
+        || abs.join("antigravity").exists()
+        || backup.join("antigravity").exists()
+    {
         return Platform::Linux;
     }
     if state.is_file() && !is_link(&state) {
@@ -505,6 +517,15 @@ pub fn app_platform(app: &Path) -> Platform {
 
 pub fn asar_path(app: &Path, platform: Platform) -> PathBuf {
     app.join(platform.asar_rel())
+}
+
+pub fn resolve_executable_rel(dir: &Path, platform: Platform) -> &'static str {
+    for candidate in platform.executable_rel_candidates() {
+        if dir.join(candidate).is_file() {
+            return candidate;
+        }
+    }
+    platform.executable_rel()
 }
 
 pub fn default_app_path() -> PathBuf {
@@ -539,8 +560,13 @@ pub fn default_app_path() -> PathBuf {
                     h.join("Antigravity"),
                 ]);
             }
-            detect_app_from_candidates(&candidates, "antigravity", path_env.as_deref(), 1)
-                .unwrap_or_else(|| candidates[0].clone())
+            detect_app_from_candidates_any(
+                &candidates,
+                Platform::Linux.executable_rel_candidates(),
+                path_env.as_deref(),
+                1,
+            )
+            .unwrap_or_else(|| candidates[0].clone())
         }
         Platform::Win32 => {
             let local_appdata = env::var_os("LOCALAPPDATA")
@@ -579,24 +605,37 @@ pub fn detect_app_from_candidates(
     path_env: Option<&std::ffi::OsStr>,
     max_ancestors: usize,
 ) -> Option<PathBuf> {
+    detect_app_from_candidates_any(candidates, &[exe_name], path_env, max_ancestors)
+}
+
+pub fn detect_app_from_candidates_any(
+    candidates: &[PathBuf],
+    exe_names: &[&str],
+    path_env: Option<&std::ffi::OsStr>,
+    max_ancestors: usize,
+) -> Option<PathBuf> {
     for candidate in candidates {
-        if candidate.join("resources/app.asar").is_file() && candidate.join(exe_name).is_file() {
+        if candidate.join("resources/app.asar").is_file()
+            && exe_names.iter().any(|name| candidate.join(name).is_file())
+        {
             return Some(candidate.clone());
         }
     }
     if let Some(raw_path) = path_env {
         for dir in env::split_paths(raw_path) {
-            let bin = dir.join(exe_name);
-            if bin.is_file() && !is_link(&bin) {
-                let mut cur = bin.parent();
-                for _ in 0..max_ancestors {
-                    if let Some(p) = cur {
-                        if p.join("resources/app.asar").is_file() && p.join(exe_name).is_file() {
-                            return Some(p.to_path_buf());
+            for exe_name in exe_names {
+                let bin = dir.join(exe_name);
+                if bin.is_file() && !is_link(&bin) {
+                    let mut cur = bin.parent();
+                    for _ in 0..max_ancestors {
+                        if let Some(p) = cur {
+                            if p.join("resources/app.asar").is_file() && p.join(exe_name).is_file() {
+                                return Some(p.to_path_buf());
+                            }
+                            cur = p.parent();
+                        } else {
+                            break;
                         }
-                        cur = p.parent();
-                    } else {
-                        break;
                     }
                 }
             }
@@ -679,7 +718,8 @@ pub fn assert_app_path(app: &Path) -> Result<PathBuf, String> {
         if !abs.is_dir() {
             return Err("Select an existing Antigravity application directory".to_string());
         }
-        for relative in [platform.executable_rel(), "resources/app.asar"] {
+        let exe_rel = resolve_executable_rel(&abs, platform);
+        for relative in [exe_rel, "resources/app.asar"] {
             let p = abs.join(relative);
             if !p.is_file() || is_link(&p) || !resolved_without_symlinks(&p).unwrap_or(false) {
                 return Err(format!("Expected regular application files: {relative}"));
@@ -987,8 +1027,15 @@ pub fn is_app_running_with_scope(
         Platform::Linux => {
             let out = run_checked(ops, "/bin/ps", &["-axo", "pid=,command="])?;
             let app_norm = app.to_string_lossy().replace('\\', "/");
-            let exe_target = format!("{app_norm}/antigravity");
-            let exe_space = format!("{exe_target} ");
+            let exe_targets: Vec<(String, String)> = platform
+                .executable_rel_candidates()
+                .iter()
+                .map(|rel| {
+                    let target = format!("{app_norm}/{rel}");
+                    let space = format!("{target} ");
+                    (target, space)
+                })
+                .collect();
             let res_target = format!("{app_norm}/resources/");
             for line in out.stdout.lines() {
                 let (pid_opt, rest) = split_optional_pid_ws(line);
@@ -999,14 +1046,13 @@ pub fn is_app_running_with_scope(
                 if norm.contains("patcher.py") || is_self_tool_command(&norm) {
                     continue;
                 }
+                let matches_main = exe_targets
+                    .iter()
+                    .any(|(target, space)| norm == *target || norm.starts_with(space));
                 let matched = match scope {
-                    ProcessMatchScope::MainExecutableOnly => {
-                        norm == exe_target || norm.starts_with(&exe_space)
-                    }
+                    ProcessMatchScope::MainExecutableOnly => matches_main,
                     ProcessMatchScope::AllAppProcesses => {
-                        norm == exe_target
-                            || norm.starts_with(&exe_space)
-                            || norm.starts_with(&res_target)
+                        matches_main || norm.starts_with(&res_target)
                     }
                 };
                 if matched {
@@ -1391,6 +1437,37 @@ mod tests {
             writable: true,
         };
         assert!(is_main_app_running(&linux_app, Platform::Linux, &linux_main).unwrap());
+
+        let linux_main_v242 = MockPsOps {
+            stdout: "202 /opt/Antigravity/antigravity-app --type=renderer\n".to_string(),
+            writable: true,
+        };
+        assert!(is_main_app_running(&linux_app, Platform::Linux, &linux_main_v242).unwrap());
+        assert!(is_app_running(&linux_app, Platform::Linux, &linux_main_v242).unwrap());
+    }
+
+    #[test]
+    fn linux_v242_antigravity_app_executable_detected_and_validated() {
+        let (_tmp, root) = canonical_temp_dir();
+        let app = root.join("Antigravity-x64");
+        fs::create_dir_all(app.join("resources")).unwrap();
+        fs::write(app.join("resources/app.asar"), b"fake").unwrap();
+        fs::write(app.join("antigravity-app"), b"elf").unwrap();
+
+        assert_eq!(app_platform(&app), Platform::Linux);
+        assert_eq!(
+            resolve_executable_rel(&app, Platform::Linux),
+            "antigravity-app"
+        );
+        assert!(assert_app_path(&app).is_ok());
+
+        let detected = detect_app_from_candidates_any(
+            &[root.join("missing"), app.clone()],
+            Platform::Linux.executable_rel_candidates(),
+            None,
+            1,
+        );
+        assert_eq!(detected.as_ref(), Some(&app));
     }
 
     #[test]

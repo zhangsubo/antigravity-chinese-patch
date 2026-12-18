@@ -3267,3 +3267,169 @@ test('v3.0.12 translates 2.40.0-2.41.0 plan refresh, overview browser, scroll-to
   assert.equal(get('pi-by').textContent, 'Invited by @alice');
   dom.window.close();
 });
+
+test('2.42.0 settings layout, custom MCP wizard, plugin auto-updates, remote control pairing, browser use prompt, and upload details protect dynamic data', () => {
+  const html = `
+    <div role="dialog" aria-label="Settings">
+      <h1>Settings</h1>
+      <nav>
+        <div>Preferences</div>
+        <button data-testid="settings-nav-item-General">General</button>
+        <button data-testid="settings-nav-item-Appearance">Appearance</button>
+        <button data-testid="settings-nav-item-Voice">Voice</button>
+        <button data-testid="settings-nav-item-Shortcuts">Keyboard Shortcuts</button>
+        <button data-testid="settings-nav-item-Permissions">Permissions</button>
+      </nav>
+      <section>
+        <h2 id="v242-ks-h2">Keyboard Shortcuts</h2>
+        <div>
+          <span id="v242-lang">Language</span>
+          <span id="v242-lang-desc">Display language for the application interface</span>
+        </div>
+        <div data-testid="dictation-settings-native-audio">
+          <span id="v242-na-label">Native audio dictation</span>
+          <span id="v242-na-desc">Send the recorded audio clip alongside unedited dictated text for Gemini models.</span>
+        </div>
+        <div data-testid="rc-settings-pair-device-row">
+          <span id="v242-pair-lbl">Pair a new device</span>
+          <button data-testid="rc-settings-pair-device-button">Generate new code</button>
+        </div>
+        <div data-testid="computer-app-policies">
+          <span data-testid="computer-app-policy-path" id="v242-app-path">/Applications/Settings.app</span>
+          <span data-testid="computer-app-policy-signer" id="v242-app-signer">Signed by Apple Development</span>
+        </div>
+      </section>
+    </div>
+
+    <div role="dialog">
+      <form data-testid="custom-mcp-server-form">
+        <h2 id="v242-mcp-title">Add custom MCP server</h2>
+        <span data-testid="custom-mcp-server-url-readonly" id="v242-mcp-url">https://settings.example.com/mcp</span>
+        <label id="v242-mcp-cid">Client ID</label>
+        <label id="v242-mcp-csec">Client secret (optional)</label>
+        <button data-testid="custom-mcp-server-add-header">Add extra header</button>
+        <button data-testid="custom-mcp-server-cancel">Cancel</button>
+        <button data-testid="custom-mcp-server-continue">Continue</button>
+      </form>
+    </div>
+
+    <div data-testid="plugin-updates-popover">
+      <span id="v242-pu-hdr">2 plugin updates available</span>
+      <button data-testid="plugin-updates-all-button">Update all</button>
+      <div data-testid="plugin-updates-row" data-plugin-name="Settings">
+        <span class="font-medium truncate" id="v242-pu-name">Settings</span>
+        <span id="v242-pu-ver">New version 1.2.3</span>
+      </div>
+      <div data-testid="plugin-auto-updates-row" data-plugin-name="Settings">
+        <span class="font-medium truncate" id="v242-pau-name">Settings</span>
+        <span data-testid="customization-needs-review-badge" id="v242-pau-badge">Needs review</span>
+        <span id="v242-pau-status">Paused: review changes to re-enable.</span>
+      </div>
+    </div>
+
+    <div role="dialog">
+      <div data-testid="rc-pairing-modal">
+        <h2 id="v242-rc-title">Pair a new device</h2>
+        <span data-testid="rc-pairing-code-expiry" id="v242-rc-exp">Expires in 4:59</span>
+        <div data-testid="rc-pairing-code" id="v242-rc-code">Settings</div>
+        <p data-testid="rc-pairing-one-time-warning" id="v242-rc-warn">One-time link — don't share in chat</p>
+        <button data-testid="rc-pairing-new-code-button">New code</button>
+      </div>
+    </div>
+
+    <button data-testid="rc-status-pill" id="v242-rc-pill">Remote active (2)</button>
+
+    <div data-testid="computer-browser-use-prompt">
+      <span id="v242-bu-title">Browser Use suggestion</span>
+      <p id="v242-bu-body">Chrome can't be controlled by Computer Use. Set up Browser Use in Browser Settings to handle web pages.</p>
+      <button data-testid="computer-browser-use-primary">Open Browser Settings</button>
+    </div>
+
+    <div data-testid="chat-automation-card">
+      <button data-testid="chat-automation-card-open" id="v242-auto-name">Settings</button>
+      <button data-testid="chat-automation-card-enable" id="v242-auto-open">Open automation</button>
+    </div>
+
+    <div data-testid="inline-permission-card">
+      <dl data-testid="permission-upload-details">
+        <dt id="v242-up-dt1">Files</dt>
+        <dd>
+          <span data-testid="permission-upload-file-label" id="v242-up-file">Settings</span>
+          <span data-testid="permission-upload-file-path" id="v242-up-path">/tmp/Settings</span>
+          <span data-testid="permission-upload-scroll-hint" id="v242-up-hint">Scroll to view more files</span>
+        </dd>
+        <dt id="v242-up-dt2">Destination</dt>
+        <dd><span data-testid="permission-upload-file-tail" id="v242-up-dest">Settings</span></dd>
+      </dl>
+    </div>
+
+    <div data-testid="media-zoom-controls">
+      <button data-testid="media-zoom-reset" id="v242-zoom" aria-label="Zoom 125%, reset to fit">125%</button>
+    </div>
+    <span data-testid="compact-media-caption" id="v242-media-cap">Settings</span>
+    <p data-testid="revert-prefork-note" id="v242-prefork">File changes before the fork point can't be reverted because they belong to the original conversation.</p>
+  `;
+
+  const dom = create(html);
+  const d = dom.window.document;
+  const get = (id) => d.getElementById(id);
+
+  assert.equal(get('v242-ks-h2').textContent, '快捷键');
+  assert.equal(get('v242-lang').textContent, '语言');
+  assert.equal(get('v242-lang-desc').textContent, '应用程序界面的显示语言');
+  assert.equal(get('v242-na-label').textContent, '原生音频听写');
+  assert.equal(get('v242-pair-lbl').textContent, '配对新设备');
+  assert.equal(d.querySelector('[data-testid="rc-settings-pair-device-button"]').textContent, '生成新配对码');
+  assert.equal(get('v242-app-path').textContent, '/Applications/Settings.app');
+  assert.equal(get('v242-app-signer').textContent, '签名机构：Apple Development');
+
+  assert.equal(get('v242-mcp-title').textContent, '添加自定义 MCP 服务器');
+  assert.equal(get('v242-mcp-url').textContent, 'https://settings.example.com/mcp');
+  assert.equal(get('v242-mcp-cid').textContent, '客户端 ID');
+  assert.equal(get('v242-mcp-csec').textContent, '客户端密钥（可选）');
+  assert.equal(d.querySelector('[data-testid="custom-mcp-server-add-header"]').textContent, '添加自定义请求头');
+
+  assert.equal(get('v242-pu-hdr').textContent, '2 个插件有可用更新');
+  assert.equal(d.querySelector('[data-testid="plugin-updates-all-button"]').textContent, '全部更新');
+  assert.equal(get('v242-pu-name').textContent, 'Settings');
+  assert.equal(get('v242-pu-ver').textContent, '新版本 1.2.3');
+  assert.equal(get('v242-pau-name').textContent, 'Settings');
+  assert.equal(get('v242-pau-badge').textContent, '待审核');
+  assert.equal(get('v242-pau-status').textContent, '已暂停：请审核变更以重新启用。');
+
+  assert.equal(get('v242-rc-title').textContent, '配对新设备');
+  assert.equal(get('v242-rc-exp').textContent, '剩余有效期 4:59');
+  assert.equal(get('v242-rc-code').textContent, 'Settings');
+  assert.equal(get('v242-rc-warn').textContent, '一次性链接——请勿在聊天中分享');
+  assert.equal(d.querySelector('[data-testid="rc-pairing-new-code-button"]').textContent, '新配对码');
+  assert.equal(get('v242-rc-pill').textContent, '远程已连接（2）');
+
+  assert.equal(get('v242-bu-title').textContent, '浏览器操控建议');
+  assert.equal(get('v242-bu-body').textContent, '电脑操控无法直接控制 Chrome。请在「浏览器设置」中配置浏览器操控以处理网页。');
+  assert.equal(d.querySelector('[data-testid="computer-browser-use-primary"]').textContent, '打开浏览器设置');
+
+  assert.equal(get('v242-auto-name').textContent, 'Settings');
+  assert.equal(get('v242-auto-open').textContent, '打开自动化');
+
+  assert.equal(get('v242-up-dt1').textContent, '文件');
+  assert.equal(get('v242-up-dt2').textContent, '目标位置');
+  assert.equal(get('v242-up-file').textContent, 'Settings');
+  assert.equal(get('v242-up-path').textContent, '/tmp/Settings');
+  assert.equal(get('v242-up-hint').textContent, '向下滚动查看更多文件');
+  assert.equal(get('v242-up-dest').textContent, 'Settings');
+
+  assert.equal(get('v242-zoom').getAttribute('aria-label'), '缩放 125%，点击重置为适应窗口');
+  assert.equal(get('v242-media-cap').textContent, 'Settings');
+  assert.equal(get('v242-prefork').textContent, '分叉点之前的文件修改属于原对话，无法回退。');
+
+  // Full restore on disable
+  dom.window.__antigravity_chinese_patch__.setEnabled(false);
+  assert.equal(get('v242-ks-h2').textContent, 'Keyboard Shortcuts');
+  assert.equal(get('v242-mcp-title').textContent, 'Add custom MCP server');
+  assert.equal(get('v242-pu-hdr').textContent, '2 plugin updates available');
+  assert.equal(get('v242-rc-pill').textContent, 'Remote active (2)');
+  assert.equal(get('v242-bu-title').textContent, 'Browser Use suggestion');
+  assert.equal(get('v242-up-dt1').textContent, 'Files');
+  assert.equal(get('v242-zoom').getAttribute('aria-label'), 'Zoom 125%, reset to fit');
+  dom.window.close();
+});

@@ -17,7 +17,7 @@ const ALLOWED_EN_IN_ZH = new Set([
   'alt', 'shift', 'enter', 'esc', 'tab', 'space', 'pro', 'ultra', 'flash', 'nano',
   'lite', 'argon', 'carbon', 'turbo', 'default', 'auto', 'swarm', 'btw', 'plan',
   'diff', 'hub', 'sidecar', 'sidecars', 'worktree', 'worktrees', 'citc', 'cider',
-  'electron', 'asar', 'node', 'npm', 'npx', 'rust', 'cargo', 'main', 'zip', 'tar', 'dmg',
+  'electron', 'asar', 'node', 'npm', 'npx', 'rust', 'cargo', 'main', 'zip', 'tar', 'dmg', 'cookie',
 ]);
 
 export function readAsarJsEntries(asarPath) {
