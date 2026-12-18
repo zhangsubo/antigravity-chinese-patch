@@ -1279,7 +1279,7 @@
   },
   {
     "id": "media-show-n-more",
-    "regex": "^Show (\\d+) more$",
+    "regex": "^Show (\\d+) [Mm]ore$",
     "flags": "",
     "replacement": "再显示 $1 项"
   },

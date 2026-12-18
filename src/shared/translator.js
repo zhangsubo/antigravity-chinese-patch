@@ -228,6 +228,9 @@ export function createTranslator(options = {}) {
     if (key === 'New' && context.isSecondaryPill) {
       return '新';
     }
+    if (key === 'System' && context.isSettingsSidebarHeading) {
+      return '系统';
+    }
 
     if (cache.has(key)) {
       return cache.get(key);

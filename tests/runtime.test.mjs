@@ -3270,18 +3270,31 @@ test('v3.0.12 translates 2.40.0-2.41.0 plan refresh, overview browser, scroll-to
 
 test('2.42.0 settings layout, custom MCP wizard, plugin auto-updates, remote control pairing, browser use prompt, and upload details protect dynamic data', () => {
   const html = `
+    <aside aria-label="Sidebar">
+      <button id="v242-show-more">Show 185 More</button>
+    </aside>
     <div role="dialog" aria-label="Settings">
       <h1>Settings</h1>
-      <nav>
-        <div>Preferences</div>
+      <nav data-testid="settings-sidebar">
+        <h2 id="v242-sec-pref">Preferences</h2>
         <button data-testid="settings-nav-item-General">General</button>
         <button data-testid="settings-nav-item-Appearance">Appearance</button>
         <button data-testid="settings-nav-item-Voice">Voice</button>
         <button data-testid="settings-nav-item-Shortcuts">Keyboard Shortcuts</button>
+        <h2 id="v242-sec-agent">Agent</h2>
         <button data-testid="settings-nav-item-Permissions">Permissions</button>
+        <h2 id="v242-sec-sys">System</h2>
+        <button data-testid="settings-nav-item-Credentials">Environments</button>
       </nav>
       <section>
         <h2 id="v242-ks-h2">Keyboard Shortcuts</h2>
+        <h3 id="v242-input-box">Input Box</h3>
+        <span id="v242-search-settings">Search Settings</span>
+        <span id="v242-side-q">Side Question Selection</span>
+        <span id="v242-env-desc">Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.</span>
+        <span id="v242-device-name">Device name</span>
+        <span id="v242-proxy-note">Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.</span>
+        <button id="v242-theme-sys">System</button>
         <div>
           <span id="v242-lang">Language</span>
           <span id="v242-lang-desc">Display language for the application interface</span>
@@ -3374,6 +3387,17 @@ test('2.42.0 settings layout, custom MCP wizard, plugin auto-updates, remote con
   const d = dom.window.document;
   const get = (id) => d.getElementById(id);
 
+  assert.equal(get('v242-show-more').textContent, '再显示 185 项');
+  assert.equal(get('v242-sec-pref').textContent, '偏好设置');
+  assert.equal(get('v242-sec-agent').textContent, '智能体');
+  assert.equal(get('v242-sec-sys').textContent, '系统');
+  assert.equal(get('v242-theme-sys').textContent, '跟随系统');
+  assert.equal(get('v242-input-box').textContent, '输入框');
+  assert.equal(get('v242-search-settings').textContent, '搜索设置');
+  assert.equal(get('v242-side-q').textContent, '针对选中内容发起追问');
+  assert.equal(get('v242-env-desc').textContent, '配置本地和远程环境的远程控制、网络密钥、环境变量与运行环境设置。');
+  assert.equal(get('v242-device-name').textContent, '设备名称');
+  assert.equal(get('v242-proxy-note').textContent, '绝不会暴露在运行环境中，代理仅在向允许的主机发起请求时注入此密钥。');
   assert.equal(get('v242-ks-h2').textContent, '快捷键');
   assert.equal(get('v242-lang').textContent, '语言');
   assert.equal(get('v242-lang-desc').textContent, '应用程序界面的显示语言');
@@ -3424,6 +3448,13 @@ test('2.42.0 settings layout, custom MCP wizard, plugin auto-updates, remote con
 
   // Full restore on disable
   dom.window.__antigravity_chinese_patch__.setEnabled(false);
+  assert.equal(get('v242-show-more').textContent, 'Show 185 More');
+  assert.equal(get('v242-sec-sys').textContent, 'System');
+  assert.equal(get('v242-theme-sys').textContent, 'System');
+  assert.equal(get('v242-input-box').textContent, 'Input Box');
+  assert.equal(get('v242-search-settings').textContent, 'Search Settings');
+  assert.equal(get('v242-side-q').textContent, 'Side Question Selection');
+  assert.equal(get('v242-device-name').textContent, 'Device name');
   assert.equal(get('v242-ks-h2').textContent, 'Keyboard Shortcuts');
   assert.equal(get('v242-mcp-title').textContent, 'Add custom MCP server');
   assert.equal(get('v242-pu-hdr').textContent, '2 plugin updates available');

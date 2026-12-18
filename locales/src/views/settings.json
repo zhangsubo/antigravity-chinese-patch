@@ -618,5 +618,11 @@
   "Your network blocked voice dictation. Ask your admin to allow HTTP/2 to the voice dictation service and exempt it from TLS inspection.": "你的网络阻止了语音听写。请联系管理员放行至语音听写服务的 HTTP/2 连接并将其排除在 TLS 审查之外。",
   "The voice dictation quota for this account is used up. Try again later.": "此账号的语音听写配额已用完，请稍后再试。",
   "Couldn't start signing in. Try again.": "无法启动登录流程，请重试。",
-  "Your browser blocked the sign-in page. Select Sign in on the bundle's page to try again.": "浏览器拦截了登录页面。请在合集页面选择「登录」重试。"
+  "Your browser blocked the sign-in page. Select Sign in on the bundle's page to try again.": "浏览器拦截了登录页面。请在合集页面选择「登录」重试。",
+  "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.": "配置本地和远程环境的远程控制、网络密钥、环境变量与运行环境设置。",
+  "Device name": "设备名称",
+  "Input Box": "输入框",
+  "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "绝不会暴露在运行环境中，代理仅在向允许的主机发起请求时注入此密钥。",
+  "Search Settings": "搜索设置",
+  "Side Question Selection": "针对选中内容发起追问"
 }

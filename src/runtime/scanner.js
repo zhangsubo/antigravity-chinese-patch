@@ -70,7 +70,10 @@ export function createScanner(translator, options = {}) {
     const isSecondaryPill = Boolean(
       node.parentElement?.closest('.rounded-full.bg-secondary,[data-testid="customization-new-badge"]')
     );
-    const target = translator.translate(key, { normalized: true, isSecondaryPill });
+    const isSettingsSidebarHeading = Boolean(
+      node.parentElement?.matches('h2,h3') && node.parentElement.closest('[data-testid="settings-sidebar"]')
+    );
+    const target = translator.translate(key, { normalized: true, isSecondaryPill, isSettingsSidebarHeading });
     if (!target) return;
     const translated = current.replace(/\S[\s\S]*\S|\S/, target);
     records.set(node, { original: current, translated });
@@ -239,7 +242,7 @@ export function createScanner(translator, options = {}) {
       if ((label && navigationLabels.has(label)) || (knownLink && navigationLabels.has(text)) ||
         (testId && sidebarTestIds.has(testId)) ||
         text === 'Provide Feedback' || text === 'Give Feedback' ||
-        (!rowChild && (/^See all \(\d+\)$/.test(text) || text === 'See all' || text === 'See less' || text === 'Show less'))) {
+        (!rowChild && (/^See all \(\d+\)$/.test(text) || /^Show \d+ [Mm]ore$/.test(text) || text === 'See all' || text === 'See less' || text === 'Show less'))) {
         translateTree(el);
       }
     }

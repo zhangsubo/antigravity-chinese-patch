@@ -873,7 +873,7 @@
       "preload_sha256": "dd9d29caf3b5d9c31bb5bb31101cf0909a71681519069862f82c0ae963d71cd8",
       "entry": "dist/preload.js",
       "native_ui_tested": false,
-      "native_ui_tested_platforms": ["linux"],
+      "native_ui_tested_platforms": ["darwin", "linux"],
       "main_swarm_hook": true,
       "text_patches": {
         "dist/preload.js": {
