@@ -574,5 +574,18 @@
   "Saved in unavailable projects": "保存在不可用的项目中",
   "Project General": "项目常规",
   "Project Folders": "项目文件夹",
-  "Project Agent": "项目智能体"
+  "Project Agent": "项目智能体",
+  "Create Workspace": "创建工作区",
+  "Not in Workspace": "未归入工作区",
+  "Remote Project": "远程项目",
+  "Open Search": "打开搜索",
+  "Side panel": "侧边栏",
+  "New Conversation in Separate Cloud Environment": "在独立云端环境中新建对话",
+  "Archive Cloud Conversation": "归档云端对话",
+  "Switched to Custom Order": "已切换为自定义排序",
+  "Switched to Manual Order": "已切换为手动排序",
+  "Your previous custom workspace order was replaced.": "已替换你之前的工作区自定义排序。",
+  "Your previous manual workspace order was replaced.": "已替换你之前的工作区手动排序。",
+  "Your previous custom project order was replaced.": "已替换你之前的项目自定义排序。",
+  "Your previous manual project order was replaced.": "已替换你之前的项目手动排序。"
 }

@@ -3464,3 +3464,167 @@ test('2.42.0 settings layout, custom MCP wizard, plugin auto-updates, remote con
   assert.equal(get('v242-zoom').getAttribute('aria-label'), 'Zoom 125%, reset to fit');
   dom.window.close();
 });
+
+test('v3.0.14 translates 2.43.0 Usage/Devices settings, light/dark toggle, holiday reset card, voice speed, conversation navigator, declared permissions, webview chooser/prompt, and add marketplace while protecting user data', async () => {
+  const html = `
+    <div aria-label="Settings" class="settings-modal-container">
+      <h1>Settings</h1>
+      <nav data-testid="settings-sidebar">
+        <button data-testid="settings-nav-item-General">General</button>
+        <button data-testid="settings-nav-item-Appearance">Appearance</button>
+        <button data-testid="settings-nav-item-Usage" id="v243-nav-usage">Usage</button>
+        <button data-testid="settings-nav-item-Devices" id="v243-nav-devices">Devices</button>
+        <button data-testid="settings-nav-item-Notifications">Notifications</button>
+      </nav>
+      <section>
+        <h2 id="v243-h2-devices">Devices</h2>
+        <p id="v243-dev-paired">Paired devices</p>
+        <span id="v243-dev-allow">Allow cloud conversations to access this device</span>
+        <span id="v243-resp-lang">Response Language</span>
+        <span id="v243-memory">Memory</span>
+        <span id="v243-badge">Notification badge</span>
+        <button id="v243-theme-btn" aria-label="Switch to Dark Mode" title="Dark Mode"></button>
+      </section>
+    </div>
+
+    <div data-testid="holiday-hat-card-wrapper" role="region" aria-label="Holiday reset gift" id="v243-hat-wrap">
+      <div data-testid="holiday-hat-card">
+        <div data-testid="holiday-hat-title" id="v243-hat-title">A holiday reset, on us</div>
+        <div data-testid="holiday-hat-subtitle" id="v243-hat-sub">Your Gemini usage limits have been reset!</div>
+        <button data-testid="holiday-hat-close-button" id="v243-hat-close" aria-label="Hide holiday hat"></button>
+      </div>
+    </div>
+
+    <div data-testid="voice-speed-panel" role="group" aria-label="Voice speed" id="v243-vs-panel">
+      <div id="v243-vs-lbl">Voice speed</div>
+    </div>
+    <button data-testid="voice-live-pill" id="v243-v-pill" aria-label="Live chat, 01:23">Start Live Chat</button>
+    <button data-testid="voice-mute-button" id="v243-v-mute" aria-label="Mute mic (Cmd+M)"></button>
+
+    <div data-testid="conversation-navigator">
+      <div data-testid="conversation-navigator-group-card">
+        <button data-testid="conversation-navigator-group-card-header">
+          <span id="v243-nav-chap">Settings</span>
+          <span id="v243-nav-turn-meta">Turn 2 of 5</span>
+        </button>
+      </div>
+      <button data-testid="conversation-navigator-card" id="v243-nav-card" aria-label="Go to turn 2 of 5">
+        <span class="line-clamp-3" id="v243-nav-user">Settings</span>
+        <span class="line-clamp-3" id="v243-nav-agent">Appearance</span>
+        <span id="v243-nav-loading">Loading…</span>
+      </button>
+    </div>
+
+    <div role="dialog" data-testid="declared-permissions-dialog">
+      <div data-testid="declared-permissions-modal">
+        <h2 id="v243-dp-title">Review permissions for MyBot</h2>
+        <span id="v243-dp-grants">Access grants</span>
+        <span data-testid="declared-permissions-arg-folder" id="v243-dp-empty">No folder selected</span>
+        <span data-testid="declared-permissions-arg-folder" id="v243-dp-chosen">/Users/me/Settings</span>
+        <input data-testid="declared-permissions-arg-input" id="v243-dp-input" value="Settings" />
+        <button data-testid="declared-permissions-confirm" id="v243-dp-confirm">Confirm &amp; Save</button>
+      </div>
+    </div>
+
+    <div role="dialog" data-testid="webview-device-chooser-bubble" class="z-[6000]">
+      <div data-testid="webview-device-chooser-option" id="v243-dev-opt">Settings</div>
+      <div id="v243-dev-empty">No compatible devices found.</div>
+      <button data-testid="webview-device-chooser-connect" id="v243-dev-conn">Connect</button>
+    </div>
+
+    <div role="dialog" data-testid="webview-prompt-card" class="z-[6000]">
+      <div data-testid="webview-prompt-origin" id="v243-wp-origin">https://example.com says</div>
+      <div data-testid="webview-prompt-message" id="v243-wp-msg">Settings</div>
+      <input data-testid="webview-prompt-input" id="v243-wp-input" aria-label="Settings" value="Settings" />
+      <button data-testid="webview-prompt-ok" id="v243-wp-ok">OK</button>
+      <button data-testid="webview-prompt-cancel" id="v243-wp-cancel">Cancel</button>
+    </div>
+
+    <div role="dialog" id="v243-mp-dlg">
+      <h2 id="v243-mp-title">Add a marketplace</h2>
+      <label for="add-marketplace-source" id="v243-mp-addr">Marketplace address</label>
+      <input data-testid="add-marketplace-source" id="v243-mp-input" value="https://github.com/org/Settings" />
+      <details data-testid="add-marketplace-advanced">
+        <summary id="v243-mp-adv">Advanced (Git ref, sparse paths)</summary>
+      </details>
+      <div data-testid="add-marketplace-preview" id="v243-mp-prev">Settings</div>
+      <button data-testid="add-marketplace-fetch" id="v243-mp-fetch">Fetch marketplace</button>
+    </div>
+  `;
+
+  const dom = create(html);
+  const d = dom.window.document;
+  const get = (id) => d.getElementById(id);
+
+  assert.equal(get('v243-nav-usage').textContent, '用量');
+  assert.equal(get('v243-nav-devices').textContent, '设备');
+  assert.equal(get('v243-h2-devices').textContent, '设备');
+  assert.equal(get('v243-dev-paired').textContent, '已配对设备');
+  assert.equal(get('v243-dev-allow').textContent, '允许云端对话访问此设备');
+  assert.equal(get('v243-resp-lang').textContent, '回复语言');
+  assert.equal(get('v243-memory').textContent, '记忆');
+  assert.equal(get('v243-badge').textContent, '通知徽章');
+  assert.equal(get('v243-theme-btn').getAttribute('aria-label'), '切换至深色模式');
+  assert.equal(get('v243-theme-btn').getAttribute('title'), '深色模式');
+
+  assert.equal(get('v243-hat-wrap').getAttribute('aria-label'), '节日额度重置礼');
+  assert.equal(get('v243-hat-title').textContent, '节日专属额度重置');
+  assert.equal(get('v243-hat-sub').textContent, '你的 Gemini 用量额度已重置！');
+  assert.equal(get('v243-hat-close').getAttribute('aria-label'), '隐藏节日礼帽');
+
+  assert.equal(get('v243-vs-panel').getAttribute('aria-label'), '语速');
+  assert.equal(get('v243-vs-lbl').textContent, '语速');
+  assert.equal(get('v243-v-pill').textContent, '开启实时语音对话');
+  assert.equal(get('v243-v-pill').getAttribute('aria-label'), '实时语音对话，01:23');
+  assert.equal(get('v243-v-mute').getAttribute('aria-label'), '将麦克风静音（Cmd+M）');
+
+  // Conversation navigator translates chrome/aria-label while protecting chapter heading & turn previews
+  assert.equal(get('v243-nav-chap').textContent, 'Settings');
+  assert.equal(get('v243-nav-turn-meta').textContent, '第 2 轮（共 5 轮）');
+  assert.equal(get('v243-nav-card').getAttribute('aria-label'), '转到第 2 轮（共 5 轮）');
+  assert.equal(get('v243-nav-user').textContent, 'Settings');
+  assert.equal(get('v243-nav-agent').textContent, 'Appearance');
+  assert.equal(get('v243-nav-loading').textContent, '正在加载…');
+
+  // Declared permissions dialog translates chrome while protecting user folder path & input value
+  assert.equal(get('v243-dp-title').textContent, '审核 MyBot 的权限');
+  assert.equal(get('v243-dp-grants').textContent, '访问授权');
+  assert.equal(get('v243-dp-empty').textContent, '未选择文件夹');
+  assert.equal(get('v243-dp-chosen').textContent, '/Users/me/Settings');
+  assert.equal(get('v243-dp-input').value, 'Settings');
+  assert.equal(get('v243-dp-confirm').textContent, '确认并保存');
+
+  // Webview chooser & prompt protect device names, prompt message, and prompt input aria-label/value
+  assert.equal(get('v243-dev-opt').textContent, 'Settings');
+  assert.equal(get('v243-dev-empty').textContent, '未找到兼容设备。');
+  assert.equal(get('v243-dev-conn').textContent, '连接');
+  assert.equal(get('v243-wp-origin').textContent, 'https://example.com 显示');
+  assert.equal(get('v243-wp-msg').textContent, 'Settings');
+  assert.equal(get('v243-wp-input').getAttribute('aria-label'), 'Settings');
+  assert.equal(get('v243-wp-input').value, 'Settings');
+  assert.equal(get('v243-wp-ok').textContent, '确定');
+  assert.equal(get('v243-wp-cancel').textContent, '取消');
+
+  // Add marketplace modal translates chrome while protecting preview & input
+  assert.equal(get('v243-mp-title').textContent, '添加插件市场');
+  assert.equal(get('v243-mp-addr').textContent, '插件市场地址');
+  assert.equal(get('v243-mp-adv').textContent, '高级（Git 引用、稀疏路径）');
+  assert.equal(get('v243-mp-prev').textContent, 'Settings');
+  assert.equal(get('v243-mp-fetch').textContent, '获取插件市场');
+
+  // Full restore on disable
+  dom.window.__antigravity_chinese_patch__.setEnabled(false);
+  assert.equal(get('v243-nav-usage').textContent, 'Usage');
+  assert.equal(get('v243-nav-devices').textContent, 'Devices');
+  assert.equal(get('v243-theme-btn').getAttribute('aria-label'), 'Switch to Dark Mode');
+  assert.equal(get('v243-hat-title').textContent, 'A holiday reset, on us');
+  assert.equal(get('v243-hat-close').getAttribute('aria-label'), 'Hide holiday hat');
+  assert.equal(get('v243-v-pill').getAttribute('aria-label'), 'Live chat, 01:23');
+  assert.equal(get('v243-nav-card').getAttribute('aria-label'), 'Go to turn 2 of 5');
+  assert.equal(get('v243-nav-turn-meta').textContent, 'Turn 2 of 5');
+  assert.equal(get('v243-dp-title').textContent, 'Review permissions for MyBot');
+  assert.equal(get('v243-dp-empty').textContent, 'No folder selected');
+  assert.equal(get('v243-wp-origin').textContent, 'https://example.com says');
+  assert.equal(get('v243-mp-title').textContent, 'Add a marketplace');
+  dom.window.close();
+});

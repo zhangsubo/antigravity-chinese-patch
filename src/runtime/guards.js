@@ -55,6 +55,7 @@ export const SKIP_TESTIDS = new Set([
   'permission-upload-file-tail', 'permission-upload-file-size', 'permission-tool-full-description',
   'rc-pairing-code', 'sidebar-header-wordmark', 'configure-branches-folder-label',
   'chat-automation-card-open', 'media-modal-video-callout', 'media-modal-video-hover-tooltip',
+  'add-marketplace-preview',
 ]);
 
 export const SKIP_SELECTOR =
@@ -87,7 +88,8 @@ export const SKIP_SELECTOR =
   '[data-testid^="project-invite-row-"] span.truncate.font-medium,[data-testid^="project-invite-row-"] span.font-mono,' +
   '[data-testid="artifact-no-preview"] div.flex-wrap > span,[data-testid="binary-file-no-preview"] div.flex-wrap > span,' +
   '[data-testid="artifact-pdf-fallback"] div.flex-wrap > span,' +
-  '[data-testid="plugin-updates-row"] span.font-medium.truncate,[data-testid="plugin-auto-updates-row"] span.font-medium.truncate';
+  '[data-testid="plugin-updates-row"] span.font-medium.truncate,[data-testid="plugin-auto-updates-row"] span.font-medium.truncate,' +
+  '[data-testid="conversation-navigator-card"] .line-clamp-3,[data-testid="conversation-navigator-group-card-header"] > span:first-child';
 
 // Model/user data nodes, even when rendered inside a UI popup.
 export const CONTENT =
@@ -313,6 +315,18 @@ export const UI_TARGET_TESTIDS = new Set([
   'read-file-media-inline-resume', 'revert-prefork-note', 'suggested-input-tab-badge',
   'url-security-chrome-import-profile-ineligible',
   'webview-picked-element-actions', 'webview-picked-element-add-to-chat', 'webview-picked-element-comment',
+  'holiday-hat-card-wrapper', 'holiday-hat-card', 'holiday-hat-close-button',
+  'holiday-hat-celebrate-button', 'holiday-hat-blog-link', 'holiday-hat-hide-menu-item',
+  'voice-speed-panel', 'voice-speed-button', 'voice-live-pill', 'voice-mute-button',
+  'voice-start-button', 'voice-end-button', 'voice-error-tip',
+  'conversation-navigator', 'conversation-navigator-group-card', 'conversation-navigator-card',
+  'declared-permissions-dialog', 'declared-permissions-modal',
+  'declared-permissions-confirm', 'declared-permissions-next',
+  'webview-device-chooser-bubble', 'webview-prompt-card',
+  'add-marketplace-source', 'add-marketplace-fetch', 'add-marketplace-submit',
+  'add-marketplace-advanced', 'add-marketplace-error',
+  'marketplace-switcher', 'marketplace-switcher-menu', 'marketplace-switcher-add',
+  'marketplace-switcher-manage', 'marketplace-unsynced',
 ]);
 
 export const UI_TARGETS_SELECTOR =
@@ -366,33 +380,35 @@ export function hasUiTargetDescendant(root, isAllowedCandidate) {
 
 export const settingsNavIds = new Set([
   'General', 'App', 'Appearance', 'Voice', 'Browser', 'Project 4K',
-  'Interface Layout', 'Shortcuts', 'Notifications', 'Models', 'Permissions', 'Agents', 'AgentAccess',
+  'Interface Layout', 'Shortcuts', 'Notifications', 'Models', 'Usage', 'Permissions', 'Agents', 'AgentAccess',
   'Customizations', 'Credentials', 'Developer',
   'Running', 'Jetski Chat', 'Provide Feedback', 'Give Feedback', 'Account', 'Conversations', 'Import',
-  'Projects', 'Environments', 'Project General', 'Project Folders', 'Project Agent',
+  'Projects', 'Environments', 'Devices', 'Not in Project', 'Not in Workspace',
+  'Project General', 'Project Folders', 'Project Agent',
+  'Workspace General', 'Workspace Folders', 'Workspace Agent',
 ]);
 
 export const supportedSettingsHeadings = [
   'General', 'Application', 'Appearance', 'Voice', 'Browser', 'Approved Sites',
-  'Browser Actuation Permissions', 'Computer Use', 'Models & Usage', 'Shortcuts', 'Keyboard Shortcuts', 'Account',
+  'Browser Actuation Permissions', 'Computer Use', 'Models & Usage', 'Usage', 'Shortcuts', 'Keyboard Shortcuts', 'Account',
   'Provide Feedback', 'Give Feedback', 'Customizations', 'Plugins', 'Credentials', 'Notifications', 'Import',
   'Project 4K', 'Interface Layout', 'Permissions', 'Permissions & domains', 'Global Permissions',
   'GitHub Permissions', 'File Permissions', 'Network Permissions',
   'Terminal Commands', 'Tool Permissions', 'Commands Outside Sandbox', 'MCP Tools', 'Add MCP Servers', 'Manage Hooks', 'Plugin permissions',
   'Build With Google Plugins', 'Select your license', 'Developer',
   'Agents', 'Agent Access', 'Jetski Chat',
-  'Workspaces', 'Projects', 'Not in Project', 'Environments', 'Running (Dev only)',
+  'Workspaces', 'Projects', 'Not in Project', 'Not in Workspace', 'Environments', 'Devices', 'Running (Dev only)',
   'Project General', 'Project Folders', 'Project Agent',
   'Workspace General', 'Workspace Folders', 'Workspace Agent',
 ];
 
 export const fallbackSettingsTexts = new Set([
   'Settings', 'Preferences', 'Agent', 'System', 'General', 'Application', 'Appearance', 'Voice', 'Browser', 'Approved Sites',
-  'Browser Actuation Permissions', 'Computer Use', 'Models', 'Conversations', 'Shortcuts', 'Keyboard Shortcuts', 'Import',
+  'Browser Actuation Permissions', 'Computer Use', 'Models', 'Usage', 'Conversations', 'Shortcuts', 'Keyboard Shortcuts', 'Import',
   'Provide Feedback', 'Give Feedback', 'Customizations', 'Plugins', 'Credentials',
   'Notifications', 'Project 4K', 'Interface Layout', 'Permissions', 'Permissions & domains', 'Agents', 'Agent Access',
   'Global Permissions', 'GitHub Permissions', 'Tool Permissions', 'Commands Outside Sandbox', 'Plugin permissions', 'Developer', 'Back',
-  'Workspaces', 'Projects', 'Not in Project', 'Environments',
+  'Workspaces', 'Projects', 'Not in Project', 'Not in Workspace', 'Environments', 'Devices',
   'Settings for conversations outside of projects.',
   'Settings for conversations outside of workspaces.',
   'Agent settings and permissions for conversations outside of projects.',
@@ -536,6 +552,8 @@ export function createGuards(state) {
     if (worktreeLabel && !['Local', 'New Worktree', 'Unknown Worktree'].includes(state.originalText(worktreeLabel))) return true;
     const titleMenuItem = element.closest('[data-testid="title-menu-bar-item"]');
     if (titleMenuItem && !['Workspace', 'View', 'Window'].includes(state.originalText(titleMenuItem))) return true;
+    const declaredFolder = element.closest('[data-testid="declared-permissions-arg-folder"]');
+    if (declaredFolder && state.originalText(declaredFolder) !== 'No folder selected') return true;
     const button = element.closest('button');
     if (!button) return false;
     if (/[^\s]+@[^\s]+/.test(button.textContent)) return true;

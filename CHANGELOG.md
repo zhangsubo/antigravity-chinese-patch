@@ -1,5 +1,18 @@
 # 更新日志
 
+## [3.0.14] - 2026-12-23
+
+- 新增 Antigravity Desktop **2.43.0**（Build `2.43.0-5263520628080640`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `8,688,903` 字节，SHA-256 `817d08c3ddaf271b6f024dab73c15f6f2b05b65a6e88f840603c5c2a3b3b850f`）：
+  - 核验 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/computer/desktopTrayController.js`、`dist/menu.js`、`dist/updater.js` 共 31 条规则（12 核心 + 19 可选）全部精确唯一命中，零跳过；内置 `swarm_board.html`（`17,577` 字节）与 `2.39.0`–`2.42.0` 逐字节一致。
+- 全面适配 Desktop `2.43.0` 新增 Web 界面与防误译边界保护（主界面精确词条由 3,361 条增至 **3,559 条**，动态规则由 235 条增至 **272 条**；Swarm 面板保持 **156 条**精确词条 + **11 条**规则）：
+  - **设置中心与外观切换**：适配设置中心新增的 `Usage`（用量）、`Devices`（设备）、`Memory`（记忆）、`Response Language`（回复语言）与 `Notification badge`（通知角标）等设置项，并补齐浅色/深色主题切换词条（`Switch to Light Mode` / `Switch to Dark Mode`），使全量漂移扫描保持零误报；
+  - **节日点缀、语音控件与对话目录导航器**：适配 `holiday-hat-*` 节日重置提示卡片、`voice-speed-*` / `voice-live-pill` / `voice-mute-button` 语音倍速与静音控件，以及 `conversation-navigator-*` 对话导航器（严格保护 `.line-clamp-3` 轮次内容预览与章节标题原文）；
+  - **声明式权限弹窗、内置浏览器提示与市场管理**：适配 `declared-permissions-dialog` / `declared-permissions-modal` 声明式权限弹窗（严格保护用户选择的目录路径 `declared-permissions-arg-folder` 与输入框）、`webview-device-chooser-bubble` / `webview-prompt-card` 内置 WebView 设备选择与弹窗提示卡（跳过 `webview-prompt-input` 属性翻译）、`add-marketplace-*` / `marketplace-switcher*` 插件市场管理与切换浮层（保护 `add-marketplace-preview` 预览区），以及媒体音视频播放器控件与云端对话删除/归档提示；
+  - 补充 `2.43.0` JSDOM 自动化回归测试（JS 测试 **55 / 55** 通过、Rust 测试 **34 / 34** 通过，`drift-detector` 全量扫描 `app.asar` / `/i18n/en.json` / `/main.js` 零误报）。
+- Linux x64（Instabox `box-57bcb3`，Debian GNU/Linux 13 x86_64 · XFCE · `DISPLAY=:1`）与 macOS arm64（隔离 APFS CoW 克隆副本，未改动或中断运行中的 `/Applications/Antigravity.app`）均已完成 `2.43.0` 静态补丁全生命周期（`doctor` / 权限与签名确认护栏拦截 / `install` / UI 中英文双向切换 / 运行期 `restore` 拦截 / 重启保持中文 / `restore` 逐字节无损还原及 macOS `codesign` 与 `spctl` Google LLC 公证恢复）与 `agy-zh run` 动态守护模式（`run` / 幂等 `already_running` / `doctor` / 中英文双向实时切换 / `stop` / 客户端退出后自动退出）实测，Linux 与 macOS 静态补丁产物 `app.asar` SHA-256 逐字节一致（`8676b66ef393d018275d609cac21e035f656a03b4714e9ddf7d04a6a0b998a94`）。
+- `2.43.0` 已启用 `native_ui_tested_platforms: ["darwin", "linux"]`（`native_ui_tested: false`）；Windows 已核验官方包指纹与离线 `doctor`，真机桌面实测待手工验收。
+- 本次发版同时汇总包含此前未单独发布 GitHub Release 的 `3.0.12` / `3.0.13` 更新（涵盖 Antigravity Desktop **2.41.0 / 2.41.1 / 2.41.2 / 2.42.0** 精确指纹、Linux `2.42.0+` 主程序更名 `antigravity-app` 兼容、Chrome `i18n` 漂移检测与对应界面汉化，详见 `CHANGELOG.md` 中 `[3.0.13]` 与 `[3.0.12]` 记录）。
+
 ## [3.0.13] - 2026-12-19
 
 - 收录 Antigravity Desktop **2.41.1**（Build `2.41.1-6030960702128128`，跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e9b27e4583b0809d7a9b209b09553bb65b31beb0e8b9ebc1857ca0a85fe1f123`）与 **2.41.2**（Build `2.41.2-6477684595884032`，跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e15441600d9bcd1e4237c83eed0981a77425f7ff1a51335685e08fb82e8bfe63`）macOS、Linux、Windows 三平台精确指纹（7 个目标脚本 31 条规则全命中，macOS arm64 与 Linux x64 均已完成静态与动态实测，启用 `native_ui_tested_platforms: ["darwin", "linux"]`）。

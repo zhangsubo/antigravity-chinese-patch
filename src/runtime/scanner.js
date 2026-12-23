@@ -132,7 +132,7 @@ export function createScanner(translator, options = {}) {
   function translateAttrs(el) {
     if (!el || protectedContent(el) || skippedControl(el) ||
       (el.matches('[data-testid="title-menu-bar-item"]') && !['Workspace', 'View', 'Window'].includes(originalText(el))) ||
-      el.matches('[data-testid="ssh-config-file-name"],[data-testid="ssh-connect-host-option"],[data-testid="ssh-host-label"],[data-testid="branch-pill-trigger"],[data-testid="external-link-confirm-uri"]')) return;
+      el.matches('[data-testid="ssh-config-file-name"],[data-testid="ssh-connect-host-option"],[data-testid="ssh-host-label"],[data-testid="branch-pill-trigger"],[data-testid="external-link-confirm-uri"],[data-testid="webview-prompt-input"]')) return;
     let entry = attrRecords.get(el);
     for (const attr of ['title', 'aria-label']) {
       const current = el.getAttribute(attr);
@@ -223,8 +223,13 @@ export function createScanner(translator, options = {}) {
   }
 
   function scanVoicePicker() {
-    for (const vp of document.querySelectorAll('[data-testid="voice-picker"]')) {
+    for (const vp of document.querySelectorAll(
+      '[data-testid="voice-picker"],[data-testid="voice-speed-panel"],[data-testid="voice-live-pill"],' +
+      '[data-testid="voice-mute-button"],[data-testid="voice-start-button"],[data-testid="voice-end-button"],' +
+      '[data-testid="voice-error-tip"]'
+    )) {
       translateTree(vp);
+      translateAttrs(vp);
       for (const el of vp.querySelectorAll('[aria-label],[title]')) translateAttrs(el);
     }
   }
@@ -541,7 +546,9 @@ export function createScanner(translator, options = {}) {
       '[data-testid="mcp-elicitation-submit-button"],[data-testid="read-file-media-inline-resume"],' +
       '[data-testid="revert-prefork-note"],[data-testid="suggested-input-tab-badge"],' +
       '[data-testid="webview-picked-element-actions"],[data-testid="webview-picked-element-add-to-chat"],' +
-      '[data-testid="webview-picked-element-comment"],[data-testid="rc-status-pill"]'
+      '[data-testid="webview-picked-element-comment"],[data-testid="rc-status-pill"],' +
+      '[data-testid="holiday-hat-card-wrapper"],[data-testid="holiday-hat-card"],[data-testid="holiday-hat-hide-menu-item"],' +
+      '[data-testid="conversation-navigator"],[data-testid="conversation-navigator-group-card"],[data-testid="conversation-navigator-card"]'
     )) {
       translateTree(el);
       translateAttrs(el);
@@ -779,7 +786,8 @@ export function createScanner(translator, options = {}) {
       '[data-testid="customization-needs-review-badge"],[data-testid="declared-permissions-list"],' +
       '[data-testid="declared-permissions-arg-list"],[data-testid="plugin-auth-scopes-toggle"],' +
       '[data-testid="plugin-card-update-button"],[data-testid="plugin-detail-update-button"],' +
-      '[data-testid="plugin-updates-trigger"],[data-testid="plugin-updates-popover"]'
+      '[data-testid="plugin-updates-trigger"],[data-testid="plugin-updates-popover"],' +
+      '[data-testid="marketplace-switcher"],[data-testid="marketplace-switcher-menu"],[data-testid="marketplace-unsynced"]'
     )) {
       translateTree(el);
       for (const attrEl of el.querySelectorAll('[aria-label],[title]')) translateAttrs(attrEl);
@@ -830,7 +838,10 @@ export function createScanner(translator, options = {}) {
       '[data-testid="update-confirm-modal-cancel"],[data-testid="update-confirm-modal-confirm"],' +
       '[data-testid="markdown-table-modal"],[data-testid="project-invites-popover"],' +
       '[data-testid="custom-mcp-server-form"],[data-testid="configure-branches-dialog"],' +
-      '[data-testid="rc-pairing-modal"],[data-testid="rc-status-popover"]'
+      '[data-testid="rc-pairing-modal"],[data-testid="rc-status-popover"],' +
+      '[data-testid="declared-permissions-dialog"],[data-testid="declared-permissions-modal"],' +
+      '[data-testid="webview-device-chooser-bubble"],[data-testid="webview-prompt-card"],' +
+      '[data-testid="add-marketplace-source"]'
     )) {
       const dialog = marker.closest('[role="dialog"],[role="group"]') || marker;
       if (dialog) {

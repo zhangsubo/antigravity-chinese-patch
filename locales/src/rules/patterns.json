@@ -1408,5 +1408,227 @@
     "regex": "^(.+) \\(archived\\)$",
     "flags": "",
     "replacement": "$1（已归档）"
+  },
+  {
+    "id": "voice-live-chat-elapsed",
+    "regex": "^Live chat, (\\d+:\\d+(?::\\d+)?)$",
+    "flags": "",
+    "replacement": "实时语音对话，$1"
+  },
+  {
+    "id": "voice-mode-elapsed",
+    "regex": "^Voice mode, (\\d+:\\d+(?::\\d+)?)$",
+    "flags": "",
+    "replacement": "语音模式，$1"
+  },
+  {
+    "id": "voice-mute-mic-shortcut",
+    "regex": "^Mute mic \\((.+)\\)$",
+    "flags": "",
+    "replacement": "将麦克风静音（$1）"
+  },
+  {
+    "id": "voice-unmute-mic-shortcut",
+    "regex": "^Unmute mic \\((.+)\\)$",
+    "flags": "",
+    "replacement": "取消麦克风静音（$1）"
+  },
+  {
+    "id": "conv-nav-go-to-turn",
+    "regex": "^Go to turn (\\d+) of (\\d+)$",
+    "flags": "",
+    "replacement": "转到第 $1 轮（共 $2 轮）"
+  },
+  {
+    "id": "conv-nav-turn-of-total",
+    "regex": "^Turn (\\d+) of (\\d+)$",
+    "flags": "",
+    "replacement": "第 $1 轮（共 $2 轮）"
+  },
+  {
+    "id": "declared-permissions-set-up",
+    "regex": "^Set up (.+)$",
+    "flags": "",
+    "replacement": "设置 $1"
+  },
+  {
+    "id": "declared-permissions-review",
+    "regex": "^Review permissions for (.+)$",
+    "flags": "",
+    "replacement": "审核 $1 的权限"
+  },
+  {
+    "id": "declared-permissions-needs-details",
+    "regex": "^(.+) needs a few details from you before it can run\\.$",
+    "flags": "",
+    "replacement": "$1 需要你先提供一些详细信息才能运行。"
+  },
+  {
+    "id": "declared-permissions-workspace-extra",
+    "regex": "^Agents created by (.+) run in a dedicated workspace with its own permissions, which you can change anytime in the workspace settings page\\. On top of those defaults, (.+) requests the access below\\.$",
+    "flags": "",
+    "replacement": "由 $1 创建的智能体会在具有独立权限的专用工作区中运行，你随时可在工作区设置页更改权限。除默认权限外，$2 还请求以下访问权限。"
+  },
+  {
+    "id": "declared-permissions-workspace-only",
+    "regex": "^Agents created by (.+) run in a dedicated workspace with its own permissions, which you can change anytime in the workspace settings page\\.$",
+    "flags": "",
+    "replacement": "由 $1 创建的智能体会在具有独立权限的专用工作区中运行，你随时可在工作区设置页更改权限。"
+  },
+  {
+    "id": "declared-permissions-project-extra",
+    "regex": "^Agents created by (.+) run in a dedicated project with its own permissions, which you can change anytime in the project settings page\\. On top of those defaults, (.+) requests the access below\\.$",
+    "flags": "",
+    "replacement": "由 $1 创建的智能体会在具有独立权限的专用项目中运行，你随时可在项目设置页更改权限。除默认权限外，$2 还请求以下访问权限。"
+  },
+  {
+    "id": "declared-permissions-project-only",
+    "regex": "^Agents created by (.+) run in a dedicated project with its own permissions, which you can change anytime in the project settings page\\.$",
+    "flags": "",
+    "replacement": "由 $1 创建的智能体会在具有独立权限的专用项目中运行，你随时可在项目设置页更改权限。"
+  },
+  {
+    "id": "webview-embedded-page-says",
+    "regex": "^An embedded page at (https?://\\S+|file://\\S+|[a-z0-9.-]+\\.[a-z]{2,}(?::\\d+)?) says$",
+    "flags": "i",
+    "replacement": "$1 上的嵌入式页面显示"
+  },
+  {
+    "id": "webview-origin-says",
+    "regex": "^(https?://\\S+|file://\\S+|[a-z0-9.-]+\\.[a-z]{2,}(?::\\d+)?) says$",
+    "flags": "i",
+    "replacement": "$1 显示"
+  },
+  {
+    "id": "count-plugins-paren",
+    "regex": "^Plugins \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "插件（$1）"
+  },
+  {
+    "id": "count-subagents-paren",
+    "regex": "^Subagents \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "子智能体（$1）"
+  },
+  {
+    "id": "count-rules-paren",
+    "regex": "^Rules \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "规则（$1）"
+  },
+  {
+    "id": "count-prompts-paren",
+    "regex": "^Prompts \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "提示词（$1）"
+  },
+  {
+    "id": "count-skills-paren",
+    "regex": "^Skills \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "技能（$1）"
+  },
+  {
+    "id": "count-commands-paren",
+    "regex": "^Commands \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "命令（$1）"
+  },
+  {
+    "id": "count-chat-sessions-paren",
+    "regex": "^Chat sessions \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "聊天会话（$1）"
+  },
+  {
+    "id": "count-mcp-servers-paren",
+    "regex": "^MCP servers \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "MCP 服务器（$1）"
+  },
+  {
+    "id": "count-tools-setup-paren",
+    "regex": "^Tools & setup \\((\\d+)\\)$",
+    "flags": "",
+    "replacement": "工具与配置（$1）"
+  },
+  {
+    "id": "stop-all-items-count",
+    "regex": "^Stop all (\\d+) items?$",
+    "flags": "",
+    "replacement": "停止全部 $1 项"
+  },
+  {
+    "id": "media-playback-speed",
+    "regex": "^Playback speed (\\d+(?:\\.\\d+)?x?)$",
+    "flags": "",
+    "replacement": "播放速度 $1"
+  },
+  {
+    "id": "media-loaded-image-host",
+    "regex": "^Loaded image from (\\S+)$",
+    "flags": "",
+    "replacement": "已从 $1 加载图片"
+  },
+  {
+    "id": "media-loaded-video-host",
+    "regex": "^Loaded video from (\\S+)$",
+    "flags": "",
+    "replacement": "已从 $1 加载视频"
+  },
+  {
+    "id": "media-loaded-audio-host",
+    "regex": "^Loaded audio from (\\S+)$",
+    "flags": "",
+    "replacement": "已从 $1 加载音频"
+  },
+  {
+    "id": "media-click-load-from-host",
+    "regex": "^Click to load from (\\S+)$",
+    "flags": "",
+    "replacement": "点击从 $1 加载"
+  },
+  {
+    "id": "media-click-load-video-host",
+    "regex": "^Click to load video from (\\S+)$",
+    "flags": "",
+    "replacement": "点击从 $1 加载视频"
+  },
+  {
+    "id": "media-click-load-audio-host",
+    "regex": "^Click to load audio from (\\S+)$",
+    "flags": "",
+    "replacement": "点击从 $1 加载音频"
+  },
+  {
+    "id": "marketplace-label-prefix",
+    "regex": "^Marketplace: (.+)$",
+    "flags": "",
+    "replacement": "插件市场：$1"
+  },
+  {
+    "id": "marketplace-not-synced-yet",
+    "regex": "^(.+) has not synced yet\\. Its plugins show up here once it has\\.$",
+    "flags": "",
+    "replacement": "$1 尚未同步，同步完成后其插件将显示在此处。"
+  },
+  {
+    "id": "import-from-app-choose",
+    "regex": "^Choose what to bring over from (.+)\\. Your existing setup won't be affected\\.$",
+    "flags": "",
+    "replacement": "选择要从 $1 导入的内容，你现有的配置不会受到影响。"
+  },
+  {
+    "id": "import-from-app-title",
+    "regex": "^Import from (.+)$",
+    "flags": "",
+    "replacement": "从 $1 导入"
+  },
+  {
+    "id": "authorize-in-app",
+    "regex": "^Authorize in (.+)$",
+    "flags": "",
+    "replacement": "在 $1 中授权"
   }
 ]
