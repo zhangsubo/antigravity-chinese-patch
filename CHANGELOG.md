@@ -2,6 +2,7 @@
 
 ## [3.0.13] - 2026-12-19
 
+- 收录 Antigravity Desktop **2.41.1**（Build `2.41.1-6030960702128128`，跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e9b27e4583b0809d7a9b209b09553bb65b31beb0e8b9ebc1857ca0a85fe1f123`）与 **2.41.2**（Build `2.41.2-6477684595884032`，跨平台 `resources/app.asar` `7,675,748` 字节，SHA-256 `e15441600d9bcd1e4237c83eed0981a77425f7ff1a51335685e08fb82e8bfe63`）macOS、Linux、Windows 三平台精确指纹（7 个目标脚本 31 条规则全命中，macOS arm64 与 Linux x64 均已完成静态与动态实测，启用 `native_ui_tested_platforms: ["darwin", "linux"]`）。
 - 新增 Antigravity Desktop **2.42.0**（Build `2.42.0-6194469217894400`）macOS、Linux、Windows 三平台精确指纹（跨平台 `resources/app.asar` `8,260,069` 字节，SHA-256 `bbf8e02cfd449ce29ea0f3276dfc536150321ea5c385bf1d95a436a464961d05`）：
   - 核验 `dist/preload.js`、`dist/main.js`、`dist/tray.js`、`dist/cablev2.js`、`dist/computer/desktopTrayController.js`、`dist/menu.js`、`dist/updater.js` 共 31 条规则（12 核心 + 19 可选）全部精确唯一命中，零跳过；内置 `swarm_board.html`（`17,577` 字节）与 `2.41.0` / `2.39.0` 逐字节一致。
 - **Linux `2.42.0` 主程序更名兼容（`antigravity-app` / `antigravity`）**：
